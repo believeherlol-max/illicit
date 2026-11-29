@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Illicit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #14181d;
+      --bg-surface: #1c2128;
+      --bg-surface-hover: #232932;
+      --bg-elevated: #171b20;
+      --border-subtle: #2c343f;
+      --border-hover: #3f4a59;
+      --text-primary: #f4f6f9;
+      --text-secondary: #aeb8c4;
+      --text-muted: #7c8794;
+      --accent-green: #22c55e;
+      --accent-pink: #ff85c0;
+      --scrollbar-track: #111519;
+      --scrollbar-thumb: #2f3743;
+      --scrollbar-thumb-hover: #434e5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    *::selection,
+    *::-moz-selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      transition: background 150ms ease;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb-hover);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 20px 72px;
+      animation: pageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .thread-header-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .thread-header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+    }
+
+    .thread-header-author-group {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .back-arrow-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      color: #e5e7eb;
+      text-decoration: none;
+      transition: color 140ms ease, transform 140ms ease;
+    }
+
+    .back-arrow-link:hover {
+      color: #ffffff;
+      transform: translateX(-2px);
+    }
+
+    .avatar-box {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      background-color: #262c35;
+      border: 1px solid #3c4654;
+      pointer-events: none;
+    }
+
+    .thread-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f4f6f9;
+      line-height: 1.3;
+    }
+
+    .thread-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Glowing name effect on Azez */
+    .author-glow-pink {
+      font-weight: 700;
+      color: #ff85c0;
+      text-shadow:
+        0 0 6px rgba(255, 105, 180, 0.85),
+        0 0 14px rgba(255, 45, 149, 0.55);
+      animation: azezNameGlow 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes azezNameGlow {
+      0% {
+        color: #ff85c0;
+        text-shadow:
+          0 0 5px rgba(255, 105, 180, 0.7),
+          0 0 12px rgba(255, 45, 149, 0.45);
+      }
+      100% {
+        color: #ffc2e2;
+        text-shadow:
+          0 0 8px rgba(255, 133, 192, 1),
+          0 0 18px rgba(255, 45, 149, 0.8),
+          0 0 26px rgba(244, 114, 182, 0.45);
+      }
+    }
+
+    .thread-header-stats {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    .stat-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .stat-cell + .stat-cell {
+      border-left: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      margin-top: 16px;
+    }
+
+    .section-bar__title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #eef2f6;
+      line-height: 1;
+    }
+
+    /* Aligned media grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .media-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .media-card:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #0e1115;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      transition: transform 220ms ease;
+    }
+
+    .media-card:hover .media-frame img {
+      transform: scale(1.02);
+    }
+
+    /* Custom overlay viewer (not browser fullscreen) */
+    #custom-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: rgba(10, 12, 15, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+
+    #custom-lightbox.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lightbox-box img {
+      display: block;
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      cursor: pointer;
+      z-index: 10001;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+    }
+
+    /* Discord-style custom right-click context menu */
+    #custom-context-menu {
+      position: fixed;
+      z-index: 10002;
+      width: 196px;
+      background-color: #111214;
+      border: 1px solid #26282c;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    #custom-context-menu.is-open {
+      display: flex;
+    }
+
+    .ctx-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      background-color: transparent;
+      border: none;
+      color: #b5bac1;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: background-color 100ms ease, color 100ms ease;
+    }
+
+    .ctx-btn:hover {
+      background-color: #5865f2;
+      color: #ffffff;
+    }
+
+    @media (max-width: 920px) {
+      .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page-wrapper {
+        padding: 14px 12px 52px;
+      }
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+      .thread-header-main {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body onselectstart="return false;" ondragstart="return false;">
+  <div class="page-wrapper">
+    <header class="thread-header-card">
+      <div class="thread-header-main">
+        <div class="thread-header-author-group">
+          <a href="http://illicit.me" class="back-arrow-link" aria-label="Back to illicit.me" title="Back to illicit.me">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </a>
+          <img id="op-avatar" alt="Azez avatar" class="avatar-box" draggable="false" />
+          <div>
+            <div class="thread-title-row">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
+                <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
+              </svg>
+              <span>loli</span>
+            </div>
+            <div class="thread-sub-row">
+              <span>by</span>
+              <span class="author-glow-pink">Azez</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="thread-header-stats">
+          <div class="stat-cell">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb8c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>427</span>
+          </div>
+          <div class="stat-cell">4/17/2025</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="section-bar" style="margin-top: 0;">
+      <span class="section-bar__title">PICTURES</span>
+    </div>
+
+    <section class="media-grid" aria-label="Pictures">
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576678908894384409/image.png?ex=6b0dcc29&is=6b0c7aa9&hm=87293916810588b080806f6cc710fbf65840ffe4495b672acfebb3e3fcc5bc77&format=webp&quality=lossless&width=640&height=400"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576679159315300522/image.png?ex=6b0dcc64&is=6b0c7ae4&hm=beb15e39be3631305617d807e771790e3f9b2153c1e66cf1b5441008f58e523c&format=webp&quality=lossless&width=1024&height=640"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576679729954562169/image.png?ex=6b0dccec&is=6b0c7b6c&hm=a0cabbc880f5bc10e82622dbbf27022f9f93b95d49635a0e908cc060db69fec5&format=webp&quality=lossless&width=1024&height=642"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576679970250694866/image.png?ex=6b0dcd26&is=6b0c7ba6&hm=329126747460a4828a4528a733209f312ffa041a84c6fb6cba8a46c75bc0926e&format=webp&quality=lossless&width=1024&height=636"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576679970623725730/image.png?ex=6b0dcd26&is=6b0c7ba6&hm=abcf396cd79c0de2fa1ac4ff3b9e5e0f8a4e951401f6ec1d369d54870624eca2&format=webp&quality=lossless&width=1024&height=639"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576680503254458408/image.png?ex=6b0dcda5&is=6b0c7c25&hm=5d37672dc41ff13ccf538f4a7eced404834767ce9130156c0f41540945874db7&format=webp&quality=lossless&width=1024&height=638"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576680503728152726/image.png?ex=6b0dcda5&is=6b0c7c25&hm=a005b547f691a433388d12fe192a52f2ce0f0c0cafd25ab61ab3c9976c6f59ef&format=webp&quality=lossless&width=1024&height=641"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576680504235790426/image.png?ex=6b0dcda5&is=6b0c7c25&hm=512891ad830d9ba07e2b8e21c4cc5131860933e70adb1286af650bf069a8c2ce&format=webp&quality=lossless&width=1024&height=643"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576680504713805995/image.png?ex=6b0dcda5&is=6b0c7c25&hm=3628bc3b4c52303ad933da6f97b639964c8938c3cf0d300024d2837083c7d760&format=webp&quality=lossless&width=1024&height=641"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576680808369098762/image.png?ex=6b0dcdee&is=6b0c7c6e&hm=d205d8e4184ee7cbddc06e4ae0c1969c52ca68699fcf2ba97fb3fb362b7140ab&format=webp&quality=lossless&width=1024&height=633"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576680832070979724/image.png?ex=6b0dcdf3&is=6b0c7c73&hm=6851217ea61ebfeb04a2d0accc668b48a1200f37d936c1daba56b5dff96a9ab3&format=webp&quality=lossless&width=1024&height=639"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576680849947230228/image.png?ex=6b0dcdf7&is=6b0c7c77&hm=11c3a335e6afea468488dd2a32581607b7f3cd8010552cca5c3a2a71e553e5a5&format=webp&quality=lossless&width=640&height=400"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681232308117594/image.png?ex=6b0dce53&is=6b0c7cd3&hm=dd11b60f414a0f5a505aed29dfb19f6c38f3e2018d84d1035f666fdd7bb224a6&format=webp&quality=lossless&width=1024&height=645"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681232861896894/image.png?ex=6b0dce53&is=6b0c7cd3&hm=25de4e1712dc655a5dc479cd74fe712c2ac36336630295240938f99f4e5db645&format=webp&quality=lossless&width=1024&height=637"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681233285382215/image.png?ex=6b0dce53&is=6b0c7cd3&hm=d6acd935c34c797b89eb14e278729bc22d99324e72ec9a1f31e7d1d2a4488326&format=webp&quality=lossless&width=1024&height=639"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681233751220234/image.png?ex=6b0dce53&is=6b0c7cd3&hm=f231773582be04261e499f39b36c625a34ea49fec0853b511fd9df5b47caf154&format=webp&quality=lossless&width=1024&height=642"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681234233557190/image.png?ex=6b0dce53&is=6b0c7cd3&hm=91ebb113b27e65010c42cd00840ce62515b64c12774439c8c49df02dce0beeb2&format=webp&quality=lossless&width=1024&height=638"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681234636087396/image.png?ex=6b0dce53&is=6b0c7cd3&hm=5fa2df359bc78dbe834801ff9b79143c1d7db374300ba42145206500775efd46&format=webp&quality=lossless&width=768&height=585"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681235265364189/image.png?ex=6b0dce53&is=6b0c7cd3&hm=c999a4ba16d98d7dc30930a13034114185873f86e61fbafc956709a2c65b41b5&format=webp&quality=lossless&width=1024&height=639"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681236192165979/image.png?ex=6b0dce54&is=6b0c7cd4&hm=6c806ae6414f2b51eb152d5c3abbd7ca73aa75eb9c139077d0d34455719b1679&format=webp&quality=lossless"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681235651231826/image.png?ex=6b0dce53&is=6b0c7cd3&hm=cc941e27235ff8dcda8f31b42afb26e334355f2ef6ebf2fe7f52bf4530e752c2&format=webp&quality=lossless"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681725449343147/image.png?ex=6b0dcec8&is=6b0c7d48&hm=dc81dfd3accd0446d8cfc4b67d3109a5c0b4a3bc4c25fb583132e3f7f6d72e73&format=webp&quality=lossless"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+
+      <article class="media-card">
+        <div class="media-frame">
+          <img
+            src="https://media.discordapp.net/attachments/1572249517531594854/1576681725894074408/image.png?ex=6b0dcec8&is=6b0c7d48&hm=8c30f8d7e34cba9acdd8627c7e09647ad6bc4ef197a3f2d93b9ee7178daeb4e6&format=webp&quality=lossless&width=1024&height=641"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Custom overlay modal -->
+  <div id="custom-lightbox" role="dialog" aria-modal="true">
+    <button type="button" id="lightbox-close" class="lightbox-close">Close</button>
+    <div class="lightbox-box">
+      <img id="lightbox-img" alt="" draggable="false" />
+    </div>
+  </div>
+
+  <!-- Discord-style custom right-click context menu -->
+  <div id="custom-context-menu" role="menu">
+    <button type="button" id="ctx-copy" class="ctx-btn" role="menuitem">
+      <span>Copy Image</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    </button>
+    <button type="button" id="ctx-save" class="ctx-btn" role="menuitem">
+      <span>Save Image</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+    </button>
+    <button type="button" id="ctx-copy-link" class="ctx-btn" role="menuitem">
+      <span>Copy Media Link</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      document.addEventListener('selectstart', (e) => e.preventDefault());
+      document.addEventListener('dragstart', (e) => e.preventDefault());
+
+      const SIMPLE_PFP_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <rect width="64" height="64" fill="#2b313a"/>
+          <circle cx="32" cy="24" r="10" fill="#94a0ae"/>
+          <path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#94a0ae"/>
+        </svg>
+      `)}`;
+
+      document.getElementById('op-avatar').src = SIMPLE_PFP_SVG;
+
+      const lightbox = document.getElementById('custom-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openCustomFullscreen(src) {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightbox.classList.add('is-open');
+      }
+
+      function closeCustomFullscreen() {
+        lightbox.classList.remove('is-open');
+      }
+
+      lightboxClose.addEventListener('click', closeCustomFullscreen);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeCustomFullscreen();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCustomFullscreen();
+      });
+
+      const ctxMenu = document.getElementById('custom-context-menu');
+      const ctxSave = document.getElementById('ctx-save');
+      const ctxCopy = document.getElementById('ctx-copy');
+      const ctxCopyLink = document.getElementById('ctx-copy-link');
+      let targetImgEl = null;
+
+      function hideContextMenu() {
+        ctxMenu.classList.remove('is-open');
+      }
+
+      document.addEventListener('contextmenu', (e) => {
+        const card = e.target.closest('.media-card');
+        const img = card ? card.querySelector('.media-frame img') : null;
+        if (img && img.src) {
+          e.preventDefault();
+          targetImgEl = img;
+          const menuW = 204;
+          const menuH = 106;
+          const left = Math.min(window.innerWidth - menuW - 8, Math.max(8, e.clientX));
+          const top = Math.min(window.innerHeight - menuH - 8, Math.max(8, e.clientY));
+          ctxMenu.style.left = `${left}px`;
+          ctxMenu.style.top = `${top}px`;
+          ctxMenu.classList.add('is-open');
+        } else {
+          e.preventDefault();
+          hideContextMenu();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!ctxMenu.contains(e.target)) {
+          hideContextMenu();
+        }
+      });
+
+      ctxSave.addEventListener('click', async () => {
+        if (!targetImgEl || !targetImgEl.src) return;
+        const url = targetImgEl.src;
+        hideContextMenu();
+        try {
+          const res = await fetch(url);
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = 'image.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+        } catch (_) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'image.png';
+          a.target = '_blank';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      });
+
+      ctxCopy.addEventListener('click', async () => {
+        if (!targetImgEl || !targetImgEl.src) return;
+        const url = targetImgEl.src;
+        hideContextMenu();
+        try {
+          const res = await fetch(url);
+          const blob = await res.blob();
+          const pngBlob = blob.type === 'image/png' ? blob : await new Promise((resolve) => {
+            const c = document.createElement('canvas');
+            c.width = targetImgEl.naturalWidth || 640;
+            c.height = targetImgEl.naturalHeight || 400;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(targetImgEl, 0, 0);
+            c.toBlob((b) => resolve(b || blob), 'image/png');
+          });
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ [pngBlob.type || 'image/png']: pngBlob })]);
+          }
+        } catch (_) {}
+      });
+
+      ctxCopyLink.addEventListener('click', async () => {
+        if (!targetImgEl || !targetImgEl.src) return;
+        const url = targetImgEl.src;
+        hideContextMenu();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          }
+        } catch (_) {}
+      });
+
+      document.querySelectorAll('.media-card').forEach((card) => {
+        const frame = card.querySelector('.media-frame');
+        const img = frame ? frame.querySelector('img') : null;
+
+        if (frame && img) {
+          frame.addEventListener('click', () => {
+            openCustomFullscreen(img.src);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
