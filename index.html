@@ -1944,6 +1944,12 @@
         }
       }
 
+      Object.keys(persistedStore.byIp).forEach((ipKey) => {
+        if (persistedStore.byIp[ipKey] && typeof persistedStore.byIp[ipKey] === 'object') {
+          persistedStore.byIp[ipKey].revealed = {};
+        }
+      });
+
       function getCurrentIpBucket() {
         if (!persistedStore.byIp[clientIpKey]) {
           persistedStore.byIp[clientIpKey] = {
@@ -1952,6 +1958,7 @@
             revealed: {}
           };
         }
+        persistedStore.byIp[clientIpKey].revealed = {};
         return persistedStore.byIp[clientIpKey];
       }
 
@@ -1971,6 +1978,7 @@
             if (!persistedStore.byIp[clientIpKey] && oldBucket) {
               persistedStore.byIp[clientIpKey] = oldBucket;
             }
+            getCurrentIpBucket().revealed = {};
             savePersistedStore();
             applySavedMediaState();
           }
@@ -2003,11 +2011,7 @@
         if (typeof bucket.liked[mediaId] !== 'boolean') {
           bucket.liked[mediaId] = false;
         }
-        if (isVideoCard) {
-          bucket.revealed[mediaId] = false;
-        } else if (typeof bucket.revealed[mediaId] !== 'boolean') {
-          bucket.revealed[mediaId] = false;
-        }
+        bucket.revealed[mediaId] = false;
 
         const footer = document.createElement('div');
         footer.className = 'media-footer';
@@ -2029,12 +2033,10 @@
           if (typeof currentBucket.hearts[mediaId] !== 'number') {
             currentBucket.hearts[mediaId] = randomHeartCount(idx);
           }
-          if (isVideoCard) {
-            currentBucket.revealed[mediaId] = false;
-          }
+          currentBucket.revealed[mediaId] = false;
           const isLiked = Boolean(currentBucket.liked[mediaId]);
           const count = currentBucket.hearts[mediaId];
-          const isRevealed = isVideoCard ? false : Boolean(currentBucket.revealed[mediaId]);
+          const isRevealed = Boolean(currentBucket.revealed[mediaId]);
 
           heartBtn.classList.toggle('is-liked', isLiked);
           const countSpan = heartBtn.querySelector('.heart-count');
@@ -2567,8 +2569,6 @@
           frame.addEventListener('click', () => {
             if (!frame.classList.contains('is-revealed')) {
               frame.classList.add('is-revealed');
-              getCurrentIpBucket().revealed[item.mediaId] = true;
-              savePersistedStore();
               return;
             }
             openCustomFullscreenImage(img);
