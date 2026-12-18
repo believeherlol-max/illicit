@@ -467,6 +467,34 @@
       padding: calc(36px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
     }
 
+    .top-warning-strip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      background-color: var(--bg-elevated);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      border-left: 3px solid var(--xmas-gold);
+      padding: 8px 13px;
+      margin-bottom: 10px;
+      color: #e5e7eb;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      animation: barSlideIn 380ms var(--ease-snappy) both;
+      transition: border-color 200ms var(--ease-out-smooth), background-color 200ms var(--ease-out-smooth);
+    }
+
+    .top-warning-strip:hover {
+      background-color: var(--bg-surface);
+      border-color: rgba(245, 158, 11, 0.58);
+    }
+
+    .top-warning-strip svg {
+      flex-shrink: 0;
+      color: var(--xmas-gold);
+    }
+
     .section-bar {
       position: relative;
       display: flex;
@@ -1492,6 +1520,14 @@
 
   <div id="main-site">
     <main class="forum-wrapper" aria-label="Forum Thread Listing">
+      <div class="top-warning-strip" role="note" aria-label="Warning">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.</span>
+      </div>
       <div id="listing-view">
         <div class="section-bar" role="heading" aria-level="2">
           <div class="section-bar__left">
@@ -1564,7 +1600,7 @@
           </div>
         </div>
 
-        <section class="nitro-info-box" aria-label="Информация о заказе">
+        <section class="nitro-info-box" id="thread-view-body" aria-label="Информация о заказе">
           <div class="nitro-price">$4.75</div>
           <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
           <div class="nitro-tg-row">
@@ -1948,6 +1984,40 @@
         document.getElementById('thread-view-replies').textContent = String(replyCount);
         document.getElementById('thread-view-time').textContent = thread.timestamp || '4/17/2025';
 
+        const infoBox = document.querySelector('.nitro-info-box');
+        if (infoBox) {
+          if (typeof thread.contentHtml === 'string' && thread.contentHtml.trim()) {
+            infoBox.innerHTML = thread.contentHtml;
+          } else if (thread.id === 'custom-post') {
+            infoBox.innerHTML = `
+              <p class="nitro-text">
+                Свяжитесь со мной, чтобы разместить собственный пост — он будет опубликован мгновенно, без каких-либо правил и ограничений.
+              </p>
+              <div class="nitro-tg-row">
+                <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                  Contact Me
+                </a>
+              </div>
+            `;
+          } else {
+            infoBox.innerHTML = `
+              <div class="nitro-price">$4.75</div>
+              <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
+              <div class="nitro-tg-row">
+                <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                  Contact Me
+                </a>
+              </div>
+              <p class="nitro-text">
+                Отправьте оплату, и я приобрету подписку с помощью банковской карты и отправлю её в подарок прямо на ваш аккаунт.
+              </p>
+              <p class="nitro-text">
+                Гарантия 5 дней от возврата платежа банком.
+              </p>
+            `;
+          }
+        }
+
         applySavedMediaState();
         listingView.classList.add('is-hidden');
         threadView.classList.remove('is-active');
@@ -2094,8 +2164,10 @@
       };
 
       const fakeComments = generateFakeComments(427);
+      const customPostComments = generateFakeComments(162);
 
       window.ForumUI.addThread({
+        id: 'nitro-gift',
         section: 'sticky',
         title: '1 месяц Nitro — ссылка-подарок',
         author: 'Иллитид',
@@ -2105,6 +2177,19 @@
         comments: fakeComments,
         timestamp: '4/17/2025',
         url: '#thread-nitro'
+      });
+
+      window.ForumUI.addThread({
+        id: 'custom-post',
+        section: 'sticky',
+        title: 'Хотите разместить собственный пост на форуме?',
+        author: 'Иллитид',
+        avatar: SIMPLE_PFP_SVG,
+        glowPink: true,
+        replies: customPostComments.length,
+        comments: customPostComments,
+        timestamp: '4/17/2025',
+        url: '#thread-custom-post'
       });
 
       const lightbox = document.getElementById('custom-lightbox');
