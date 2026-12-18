@@ -1587,9 +1587,9 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb8c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
-                <span id="thread-view-replies">427</span>
+                <span id="thread-view-replies"></span>
               </div>
-              <div class="stat-cell" id="thread-view-time">4/17/2025</div>
+              <div class="stat-cell" id="thread-view-time">11/29/2026</div>
             </div>
           </div>
         </header>
@@ -1936,8 +1936,8 @@
       ].filter((w) => w.length >= 2 && w.length <= 5 && /^[a-z]+$/i.test(w));
 
       function generateRandomDateAfterApr17_2025(seed) {
-        const start = new Date(2025, 3, 18).getTime();
-        const end = new Date(2026, 10, 29).getTime();
+        const start = new Date(2026, 10, 29).getTime();
+        const end = new Date(2026, 11, 17).getTime();
         const span = end - start;
         const hash = ((seed * 2654435761) >>> 0) % 1000003;
         const offset = Math.floor((hash / 1000003) * span);
@@ -1974,15 +1974,14 @@
       }
 
       function showThreadView(thread) {
-        const commentList = Array.isArray(thread.comments) ? thread.comments : [];
-        const replyCount = commentList.length > 0 ? commentList.length : Number(thread.replies || 0);
+        const replyCount = '';
         const viewTitleEl = document.getElementById('thread-view-title');
         viewTitleEl.textContent = thread.title || '1 месяц Nitro — ссылка-подарок';
         const authorEl = document.getElementById('thread-view-author');
         authorEl.textContent = thread.author || 'Иллитид';
         authorEl.className = thread.glowPink ? 'author-glow-pink' : 'author-name';
-        document.getElementById('thread-view-replies').textContent = String(replyCount);
-        document.getElementById('thread-view-time').textContent = thread.timestamp || '4/17/2025';
+        document.getElementById('thread-view-replies').textContent = replyCount;
+        document.getElementById('thread-view-time').textContent = thread.timestamp || '11/29/2026';
 
         const infoBox = document.querySelector('.nitro-info-box');
         if (infoBox) {
@@ -2060,9 +2059,8 @@
           ? `<span class="author-glow-pink">${safeAuthor}</span>`
           : `<span class="author-name">${safeAuthor}</span>`;
 
-        const commentList = Array.isArray(thread.comments) ? thread.comments : [];
-        const replyCount = commentList.length > 0 ? commentList.length : Number(thread.replies || 0);
-        const postTimestamp = thread.timestamp || '4/17/2025';
+        const replyCount = '';
+        const postTimestamp = thread.timestamp || '11/29/2026';
 
         row.innerHTML = `
           <a href="${escapeHtml(targetUrl)}" class="thread-row__main" draggable="false">
@@ -2081,10 +2079,9 @@
             type="button"
             class="thread-row__replies"
             aria-expanded="false"
-            title="Toggle comments (${replyCount.toLocaleString()})"
+            title="Toggle comments"
           >
             ${CHAT_SVG}
-            <span>${replyCount}</span>
           </button>
           <div class="thread-row__time">
             ${escapeHtml(postTimestamp)}
@@ -2143,7 +2140,7 @@
           const section = threadData.section === 'sticky' ? 'sticky' : 'normal';
           const entry = {
             pinned: section === 'sticky',
-            timestamp: '4/17/2025',
+            timestamp: '11/29/2026',
             comments: [],
             ...threadData
           };
@@ -2175,7 +2172,7 @@
         glowPink: true,
         replies: fakeComments.length,
         comments: fakeComments,
-        timestamp: '4/17/2025',
+        timestamp: '11/29/2026',
         url: '#thread-nitro'
       });
 
@@ -2188,7 +2185,7 @@
         glowPink: true,
         replies: customPostComments.length,
         comments: customPostComments,
-        timestamp: '4/17/2025',
+        timestamp: '12/14/2026',
         url: '#thread-custom-post'
       });
 
