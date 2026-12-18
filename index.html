@@ -1709,7 +1709,7 @@
                 </div>
                 <div class="thread-sub-row">
                   <span data-i18n="byPrefix">от</span>
-                  <span class="author-glow-pink" id="thread-view-author">illicit</span>
+                  <span class="author-glow-red-black" id="thread-view-author">asfjhgkl</span>
                 </div>
               </div>
             </div>
@@ -1792,131 +1792,10 @@
       const LANG_STORAGE_KEY = 'illicit_lang_v1';
       let currentLang = 'ru';
       try {
-        const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
-        if (savedLang === 'en' || savedLang === 'ru') {
-          currentLang = savedLang;
-        }
+        window.localStorage.setItem(LANG_STORAGE_KEY, 'ru');
       } catch (_) {}
 
-      const PRIMORDIAL_BODY_RU = `
-        <div class="nitro-price">Добро пожаловать в primordial</div>
-        <p class="nitro-text">Ваш центр игровых продуктов, специализированных инструментов и новых релизов.</p>
-        <p class="nitro-text">
-          primordial — растущий маркетплейс, ориентированный на полезные игровые продукты по конкурентным ценам. Сейчас мы специализируемся на продуктах для Rocket League и планируем расширение на другие игры и категории.
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Текущий каталог</p>
-        <p class="nitro-text">
-          - Наборы ИИ-ботов для Rocket League<br />
-          - Эмулятор EAC для Rocket League<br />
-          - Специализированные инструменты для Rocket League<br />
-          - Дополнительные игровые утилиты
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Почему выбирают primordial?</p>
-        <p class="nitro-text">
-          - Конкурентные и доступные цены<br />
-          - Растущий каталог продуктов<br />
-          - Надёжная поддержка клиентов<br />
-          - Быстрая и удобная покупка<br />
-          - Регулярные обновления и новые релизы<br />
-          - Активное Discord-сообщество<br />
-          - Новые продукты постоянно в разработке
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Что дальше?</p>
-        <p class="nitro-text">
-          Мы постоянно расширяем каталог и добавляем новые продукты.<br />
-          В ближайших планах:<br />
-          - Продукты и инструменты для Fortnite<br />
-          - Временный спуфер<br />
-          - Продукты для других игр<br />
-          - Новые инструменты и эксклюзивные релизы
-        </p>
-        <p class="nitro-text">
-          Наша цель — создать надёжный и постоянно развивающийся центр игровых продуктов и инструментов.
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Связаться с нами</p>
-        <p class="nitro-text">Заинтересовал продукт или есть вопрос?</p>
-        <div class="nitro-tg-row">
-          <a href="https://t.me/dataplugss" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
-            Telegram: https://t.me/dataplugss
-          </a>
-        </div>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Присоединяйтесь к нашему Discord</p>
-        <p class="nitro-text">Следите за новыми релизами, анонсами, продуктами и новостями сообщества.</p>
-        <div class="nitro-tg-row">
-          <a href="https://discord.gg/primordialrl" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
-            Discord: https://discord.gg/primordialrl
-          </a>
-        </div>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">
-          primordial — Больше продуктов. Больше возможностей. Всегда в развитии.
-        </p>
-      `;
-
-      const PRIMORDIAL_BODY_EN = `
-        <div class="nitro-price">Welcome to primordial</div>
-        <p class="nitro-text">Your destination for gaming products, specialised tools, and new releases.</p>
-        <p class="nitro-text">
-          primordial is a growing marketplace focused on providing useful gaming products at competitive prices. We currently specialise in Rocket League products, with plans to expand into additional games and categories.
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Our Current Catalogue</p>
-        <p class="nitro-text">
-          - Rocket League AI Bot Bundles<br />
-          - Rocket League EAC Emulator<br />
-          - Specialised Rocket League Tools<br />
-          - Additional Gaming Utilities
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Why Choose primordial?</p>
-        <p class="nitro-text">
-          - Competitive and affordable pricing<br />
-          - Growing product catalogue<br />
-          - Reliable customer support<br />
-          - Fast and convenient purchasing<br />
-          - Regular updates and new releases<br />
-          - Dedicated Discord community<br />
-          - New products constantly in development
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">What's Coming Next?</p>
-        <p class="nitro-text">
-          We're continuously working to expand our catalogue and introduce new products.<br />
-          Upcoming additions include:<br />
-          - Fortnite products and tools<br />
-          - Temporary Spoofer<br />
-          - Products for additional games<br />
-          - New tools and exclusive releases
-        </p>
-        <p class="nitro-text">
-          Our goal is to build a reliable, constantly expanding destination for gaming products and tools.
-        </p>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Contact Us</p>
-        <p class="nitro-text">Interested in a product or have a question?</p>
-        <div class="nitro-tg-row">
-          <a href="https://t.me/dataplugss" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
-            Telegram: https://t.me/dataplugss
-          </a>
-        </div>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">Join Our Discord</p>
-        <p class="nitro-text">Stay updated with new releases, announcements, products, and community updates.</p>
-        <div class="nitro-tg-row">
-          <a href="https://discord.gg/primordialrl" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
-            Discord: https://discord.gg/primordialrl
-          </a>
-        </div>
-
-        <p class="nitro-text" style="color: #f4f6f9; font-weight: 700;">
-          primordial — More products. More possibilities. Always expanding.
-        </p>
-      `;
+      const AUTHOR_NAME = 'asfjhgkl';
 
       const TRANSLATIONS = {
         ru: {
@@ -1939,11 +1818,11 @@
           ctxSave: 'Сохранить изображение',
           ctxCopyLink: 'Копировать ссылку на медиа',
           copiedBtn: 'Скопировано',
-          authorIllithid: 'illicit',
+          authorIllithid: AUTHOR_NAME,
           threads: {
             'nitro-gift': {
               title: '1 месяц Nitro — ссылка-подарок',
-              author: 'illicit',
+              author: AUTHOR_NAME,
               bodyHtml: `
                 <div class="nitro-price">$4.75</div>
                 <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
@@ -1962,7 +1841,7 @@
             },
             'custom-post': {
               title: 'Хотите разместить собственный пост на форуме?',
-              author: 'illicit',
+              author: AUTHOR_NAME,
               bodyHtml: `
                 <p class="nitro-text">
                   Свяжитесь со мной, чтобы разместить собственный пост — он будет опубликован мгновенно, без каких-либо правил и ограничений.
@@ -1974,10 +1853,24 @@
                 </div>
               `
             },
-            'primordial-hub': {
-              title: 'primordial — Ваш маркетплейс игровых продуктов и инструментов',
-              author: 'Dark',
-              bodyHtml: PRIMORDIAL_BODY_RU
+            'discord-boosts-14': {
+              title: 'Discord — 14 бустов сервера на 1 месяц',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <div class="nitro-price">$1.30</div>
+                <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Связаться со мной
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Отправьте оплату, и я выдам бусты вручную в течение 30 секунд после оплаты.
+                </p>
+                <p class="nitro-text">
+                  Гарантия 2 недели.
+                </p>
+              `
             }
           }
         },
@@ -2001,11 +1894,11 @@
           ctxSave: 'Save Image',
           ctxCopyLink: 'Copy Media Link',
           copiedBtn: 'Copied',
-          authorIllithid: 'illicit',
+          authorIllithid: AUTHOR_NAME,
           threads: {
             'nitro-gift': {
               title: '1 Month Nitro — Gift Link',
-              author: 'illicit',
+              author: AUTHOR_NAME,
               bodyHtml: `
                 <div class="nitro-price">$4.75</div>
                 <p class="nitro-text">To order, contact me on Telegram:</p>
@@ -2024,7 +1917,7 @@
             },
             'custom-post': {
               title: 'Want to post your own thread on the forum?',
-              author: 'illicit',
+              author: AUTHOR_NAME,
               bodyHtml: `
                 <p class="nitro-text">
                   Contact me to post your own thread — it will be published immediately, with no rules or restrictions.
@@ -2036,10 +1929,24 @@
                 </div>
               `
             },
-            'primordial-hub': {
-              title: 'primordial — Your Gaming Marketplace & Tools Hub',
-              author: 'Dark',
-              bodyHtml: PRIMORDIAL_BODY_EN
+            'discord-boosts-14': {
+              title: 'Discord - 14 Server Boosts 1 Month',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <div class="nitro-price">$1.30</div>
+                <p class="nitro-text">To order, contact me on Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Send payment and I will deliver the boosts manually within 30 seconds after payment is made.
+                </p>
+                <p class="nitro-text">
+                  Warranty 2 weeks.
+                </p>
+              `
             }
           }
         }
@@ -2050,7 +1957,7 @@
         const localized = thread && thread.id && dict.threads[thread.id];
         return {
           title: (localized && localized.title) || thread.title || TRANSLATIONS.ru.threads['nitro-gift'].title,
-          author: thread.section === 'sticky' ? 'illicit' : (thread.keepAuthorExact ? thread.author : ((localized && localized.author) || thread.author || dict.authorIllithid)),
+          author: AUTHOR_NAME,
           bodyHtml: (localized && localized.bodyHtml) || TRANSLATIONS.ru.threads['nitro-gift'].bodyHtml
         };
       }
@@ -2392,7 +2299,7 @@
         viewTitleEl.textContent = localized.title;
 
         const authorEl = document.getElementById('thread-view-author');
-        authorEl.textContent = localized.author;
+        authorEl.textContent = AUTHOR_NAME;
         authorEl.className = getAuthorClass(thread);
 
         document.getElementById('thread-view-replies').textContent = '';
@@ -2448,7 +2355,7 @@
         row.className = 'thread-row';
 
         const targetUrl = thread.url || '#thread-nitro';
-        const safeAuthor = escapeHtml(localized.author);
+        const safeAuthor = escapeHtml(AUTHOR_NAME);
 
         let prefixHtml = '';
         if (thread.pinned) prefixHtml += PIN_SVG;
@@ -2575,7 +2482,8 @@
             pinned: section === 'sticky',
             timestamp: '11/29/2026',
             comments: [],
-            ...threadData
+            ...threadData,
+            author: AUTHOR_NAME
           };
           state[section].push(entry);
           renderAll();
@@ -2595,14 +2503,15 @@
 
       const fakeComments = generateFakeComments(427);
       const customPostComments = generateFakeComments(162);
+      const boostsComments = generateFakeComments(94);
 
       window.ForumUI.addThread({
         id: 'nitro-gift',
         section: 'sticky',
         title: '1 месяц Nitro — ссылка-подарок',
-        author: 'illicit',
+        author: AUTHOR_NAME,
         avatar: SIMPLE_PFP_SVG,
-        glowPink: true,
+        glowRedBlack: true,
         replies: fakeComments.length,
         comments: fakeComments,
         timestamp: '11/29/2026',
@@ -2611,11 +2520,11 @@
 
       window.ForumUI.addThread({
         id: 'custom-post',
-        section: 'sticky',
+        section: 'normal',
         title: 'Хотите разместить собственный пост на форуме?',
-        author: 'illicit',
+        author: AUTHOR_NAME,
         avatar: SIMPLE_PFP_SVG,
-        glowPink: true,
+        glowRedBlack: true,
         replies: customPostComments.length,
         comments: customPostComments,
         timestamp: '12/14/2026',
@@ -2623,20 +2532,19 @@
       });
 
       window.ForumUI.addThread({
-        id: 'primordial-hub',
-        section: 'normal',
-        title: 'primordial — Ваш маркетплейс игровых продуктов и инструментов',
-        author: 'Dark',
-        keepAuthorExact: true,
+        id: 'discord-boosts-14',
+        section: 'sticky',
+        title: 'Discord — 14 бустов сервера на 1 месяц',
+        author: AUTHOR_NAME,
         avatar: SIMPLE_PFP_SVG,
         glowRedBlack: true,
-        replies: 0,
-        comments: [],
+        replies: boostsComments.length,
+        comments: boostsComments,
         timestamp: '12/17/2026',
-        url: '#thread-primordial'
+        url: '#thread-discord-boosts-14'
       });
 
-      applyLanguage(currentLang);
+      applyLanguage('ru');
 
       const lightbox = document.getElementById('custom-lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
