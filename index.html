@@ -526,10 +526,53 @@
     .lang-bar {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
+      gap: 10px;
       width: 100%;
       margin-bottom: 10px;
       animation: barSlideIn 360ms var(--ease-snappy) both;
+    }
+
+    .dashboard-link-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #f4f6f9;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 7px 13px;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      overflow: hidden;
+      transition: background-color 180ms var(--ease-out-smooth), border-color 180ms var(--ease-out-smooth), color 180ms var(--ease-out-smooth), transform 240ms var(--ease-spring), box-shadow 240ms var(--ease-out-smooth);
+    }
+
+    .dashboard-link-btn::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.7), rgba(226, 238, 255, 0.75), rgba(239, 68, 68, 0.55));
+      pointer-events: none;
+    }
+
+    .dashboard-link-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 12px rgba(34, 197, 94, 0.14);
+    }
+
+    .dashboard-link-btn:active {
+      transform: scale(0.96);
     }
 
     .lang-switch-btn {
@@ -1597,6 +1640,13 @@
   <div id="main-site">
     <main class="forum-wrapper" aria-label="Forum Thread Listing">
       <div class="lang-bar">
+        <a href="https://illicit.me/dashboard/" target="_blank" rel="noopener noreferrer" class="dashboard-link-btn">
+          <span data-i18n="dashboardBtn">Публичный дашборд</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
         <button type="button" id="lang-toggle-btn" class="lang-switch-btn" aria-live="polite">
           <span id="lang-toggle-label">Switch to English</span>
         </button>
@@ -1659,7 +1709,7 @@
                 </div>
                 <div class="thread-sub-row">
                   <span data-i18n="byPrefix">от</span>
-                  <span class="author-glow-pink" id="thread-view-author">Иллитид</span>
+                  <span class="author-glow-pink" id="thread-view-author">illicit</span>
                 </div>
               </div>
             </div>
@@ -1871,6 +1921,7 @@
       const TRANSLATIONS = {
         ru: {
           langButton: 'Switch to English',
+          dashboardBtn: 'Публичный дашборд',
           verifyTitle: 'Проверка вашего браузера',
           verifySub: 'Это займёт всего несколько секунд.',
           warningStrip: 'Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.',
@@ -1888,11 +1939,11 @@
           ctxSave: 'Сохранить изображение',
           ctxCopyLink: 'Копировать ссылку на медиа',
           copiedBtn: 'Скопировано',
-          authorIllithid: 'Иллитид',
+          authorIllithid: 'illicit',
           threads: {
             'nitro-gift': {
               title: '1 месяц Nitro — ссылка-подарок',
-              author: 'Иллитид',
+              author: 'illicit',
               bodyHtml: `
                 <div class="nitro-price">$4.75</div>
                 <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
@@ -1911,7 +1962,7 @@
             },
             'custom-post': {
               title: 'Хотите разместить собственный пост на форуме?',
-              author: 'Иллитид',
+              author: 'illicit',
               bodyHtml: `
                 <p class="nitro-text">
                   Свяжитесь со мной, чтобы разместить собственный пост — он будет опубликован мгновенно, без каких-либо правил и ограничений.
@@ -1932,6 +1983,7 @@
         },
         en: {
           langButton: 'Переключить на Русский',
+          dashboardBtn: 'Public Dashboard',
           verifyTitle: 'Verifying your browser',
           verifySub: 'This should only take a few seconds.',
           warningStrip: 'There were issues loading comments. Be sure to include your Telegram, Discord, or WhatsApp in your post so people can contact you.',
@@ -1949,11 +2001,11 @@
           ctxSave: 'Save Image',
           ctxCopyLink: 'Copy Media Link',
           copiedBtn: 'Copied',
-          authorIllithid: 'Illithid',
+          authorIllithid: 'illicit',
           threads: {
             'nitro-gift': {
               title: '1 Month Nitro — Gift Link',
-              author: 'Illithid',
+              author: 'illicit',
               bodyHtml: `
                 <div class="nitro-price">$4.75</div>
                 <p class="nitro-text">To order, contact me on Telegram:</p>
@@ -1972,7 +2024,7 @@
             },
             'custom-post': {
               title: 'Want to post your own thread on the forum?',
-              author: 'Illithid',
+              author: 'illicit',
               bodyHtml: `
                 <p class="nitro-text">
                   Contact me to post your own thread — it will be published immediately, with no rules or restrictions.
@@ -1998,7 +2050,7 @@
         const localized = thread && thread.id && dict.threads[thread.id];
         return {
           title: (localized && localized.title) || thread.title || TRANSLATIONS.ru.threads['nitro-gift'].title,
-          author: thread.keepAuthorExact ? thread.author : ((localized && localized.author) || thread.author || dict.authorIllithid),
+          author: thread.section === 'sticky' ? 'illicit' : (thread.keepAuthorExact ? thread.author : ((localized && localized.author) || thread.author || dict.authorIllithid)),
           bodyHtml: (localized && localized.bodyHtml) || TRANSLATIONS.ru.threads['nitro-gift'].bodyHtml
         };
       }
@@ -2548,7 +2600,7 @@
         id: 'nitro-gift',
         section: 'sticky',
         title: '1 месяц Nitro — ссылка-подарок',
-        author: 'Иллитид',
+        author: 'illicit',
         avatar: SIMPLE_PFP_SVG,
         glowPink: true,
         replies: fakeComments.length,
@@ -2561,7 +2613,7 @@
         id: 'custom-post',
         section: 'sticky',
         title: 'Хотите разместить собственный пост на форуме?',
-        author: 'Иллитид',
+        author: 'illicit',
         avatar: SIMPLE_PFP_SVG,
         glowPink: true,
         replies: customPostComments.length,
