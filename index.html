@@ -1953,6 +1953,20 @@
                 </div>
               `
             },
+            'tiktok-accounts-auto': {
+              title: 'Продайте нам свои аккаунты TikTok мгновенно | Автоматический листинг',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Автоматический листинг для мгновенной продажи аккаунтов TikTok:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/tiktok/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/tiktok/
+                  </a>
+                </div>
+              `
+            },
             'discord-boosts-14': {
               title: 'Discord — 14 бустов сервера на 1 месяц',
               author: AUTHOR_NAME,
@@ -2039,6 +2053,20 @@
                 <div class="nitro-tg-row">
                   <a href="https://illicit.me/telegram/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
                     https://illicit.me/telegram/
+                  </a>
+                </div>
+              `
+            },
+            'tiktok-accounts-auto': {
+              title: 'Sell us your tiktok accounts instantly | Automated Listing',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Automated listing for instant TikTok account sales:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/tiktok/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/tiktok/
                   </a>
                 </div>
               `
@@ -2650,6 +2678,7 @@
       const fakeComments = generateFakeComments(427);
       const customPostComments = generateFakeComments(162);
       const telegramUsernamesComments = generateFakeComments(218);
+      const tiktokAccountsComments = generateFakeComments(218);
       const boostsComments = generateFakeComments(94);
 
       window.ForumUI.addThread({
@@ -2690,6 +2719,20 @@
         timestamp: '12/18/2026',
         url: 'https://illicit.me/telegram/',
         externalUrl: 'https://illicit.me/telegram/'
+      });
+
+      window.ForumUI.addThread({
+        id: 'tiktok-accounts-auto',
+        section: 'normal',
+        title: 'Продайте нам свои аккаунты TikTok мгновенно | Автоматический листинг',
+        author: ADMIN_AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowGreenBlackLightning: true,
+        replies: tiktokAccountsComments.length,
+        comments: tiktokAccountsComments,
+        timestamp: '12/18/2026',
+        url: 'https://illicit.me/tiktok/',
+        externalUrl: 'https://illicit.me/tiktok/'
       });
 
       window.ForumUI.addThread({
