@@ -410,6 +410,61 @@
       }
     }
 
+    @keyframes adminGreenBlackLightning {
+      0% {
+        background-position: 0% 50%;
+        text-shadow:
+          0 0 7px rgba(34, 197, 94, 0.95),
+          0 0 16px rgba(22, 163, 74, 0.8),
+          0 1px 2px rgba(0, 0, 0, 0.98);
+        filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.65));
+      }
+      22% {
+        background-position: 55% 50%;
+        text-shadow:
+          0 0 14px rgba(134, 239, 172, 1),
+          0 0 26px rgba(34, 197, 94, 0.95),
+          0 0 38px rgba(0, 0, 0, 0.98);
+        filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.95));
+      }
+      38% {
+        background-position: 45% 50%;
+        text-shadow:
+          0 0 5px rgba(21, 128, 61, 0.75),
+          0 0 10px rgba(0, 0, 0, 0.95);
+        filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.35));
+      }
+      56% {
+        background-position: 100% 50%;
+        text-shadow:
+          0 0 16px rgba(187, 247, 208, 1),
+          0 0 30px rgba(34, 197, 94, 1),
+          0 0 42px rgba(20, 83, 45, 0.95);
+        filter: drop-shadow(0 0 16px rgba(134, 239, 172, 1));
+      }
+      100% {
+        background-position: 0% 50%;
+        text-shadow:
+          0 0 7px rgba(34, 197, 94, 0.95),
+          0 0 16px rgba(22, 163, 74, 0.8),
+          0 1px 2px rgba(0, 0, 0, 0.98);
+        filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.65));
+      }
+    }
+
+    @keyframes lightningBoltFlash {
+      0%, 19%, 21%, 23%, 54%, 56%, 100% {
+        opacity: 0.35;
+        transform: scale(0.92);
+        filter: drop-shadow(0 0 2px rgba(74, 222, 128, 0.4));
+      }
+      20%, 22%, 55% {
+        opacity: 1;
+        transform: scale(1.22);
+        filter: drop-shadow(0 0 9px rgba(134, 239, 172, 1));
+      }
+    }
+
     /* Browser verification screen */
     #browser-verify {
       position: fixed;
@@ -888,6 +943,29 @@
       color: transparent;
       -webkit-text-stroke: 0.4px rgba(239, 68, 68, 0.55);
       animation: darkRedBlackGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Glowing green and black lightning name effect on Admin */
+    .author-glow-green-black-lightning {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      background: linear-gradient(90deg, #4ade80 0%, #14532d 24%, #0b0d0c 48%, #16a34a 74%, #86efac 100%);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.4px rgba(74, 222, 128, 0.65);
+      animation: adminGreenBlackLightning 2.6s ease-in-out infinite;
+    }
+
+    .lightning-spark {
+      display: inline-flex;
+      align-items: center;
+      color: #4ade80;
+      animation: lightningBoltFlash 2.6s linear infinite;
     }
 
     .thread-row__replies {
@@ -1796,6 +1874,7 @@
       } catch (_) {}
 
       const AUTHOR_NAME = 'asfjhgkl';
+      const ADMIN_AUTHOR_NAME = 'Admin';
 
       const TRANSLATIONS = {
         ru: {
@@ -1849,6 +1928,20 @@
                 <div class="nitro-tg-row">
                   <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
                     Связаться со мной
+                  </a>
+                </div>
+              `
+            },
+            'telegram-usernames-auto': {
+              title: 'Продайте нам свои юзернеймы Telegram мгновенно | Автоматический листинг',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Автоматический листинг для мгновенной продажи юзернеймов Telegram:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/telegram/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/telegram/
                   </a>
                 </div>
               `
@@ -1929,6 +2022,20 @@
                 </div>
               `
             },
+            'telegram-usernames-auto': {
+              title: 'Sell us your telegram usernames instantly | Automated Listing',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Automated listing for instant Telegram username sales:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/telegram/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/telegram/
+                  </a>
+                </div>
+              `
+            },
             'discord-boosts-14': {
               title: 'Discord - 14 Server Boosts 1 Month',
               author: AUTHOR_NAME,
@@ -1952,12 +2059,16 @@
         }
       };
 
+      function getThreadAuthor(thread) {
+        return (thread && thread.author) || AUTHOR_NAME;
+      }
+
       function getThreadLocalized(thread) {
         const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
         const localized = thread && thread.id && dict.threads[thread.id];
         return {
           title: (localized && localized.title) || thread.title || TRANSLATIONS.ru.threads['nitro-gift'].title,
-          author: AUTHOR_NAME,
+          author: getThreadAuthor(thread),
           bodyHtml: (localized && localized.bodyHtml) || TRANSLATIONS.ru.threads['nitro-gift'].bodyHtml
         };
       }
@@ -2226,6 +2337,12 @@
         </svg>
       `;
 
+      const LIGHTNING_SVG = `
+        <svg class="lightning-spark" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      `;
+
       const SIMPLE_PFP_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
           <rect width="64" height="64" fill="#2b313a"/>
@@ -2281,9 +2398,19 @@
       }
 
       function getAuthorClass(thread) {
+        if (thread.glowGreenBlackLightning) return 'author-glow-green-black-lightning';
         if (thread.glowRedBlack) return 'author-glow-red-black';
         if (thread.glowPink) return 'author-glow-pink';
         return 'author-name';
+      }
+
+      function formatAuthorHtml(thread) {
+        const safeAuthor = escapeHtml(getThreadAuthor(thread));
+        const cls = getAuthorClass(thread);
+        if (thread.glowGreenBlackLightning) {
+          return `<span class="${cls}">${LIGHTNING_SVG}${safeAuthor}${LIGHTNING_SVG}</span>`;
+        }
+        return `<span class="${cls}">${safeAuthor}</span>`;
       }
 
       function renderThreadDetailContent(thread) {
@@ -2299,7 +2426,9 @@
         viewTitleEl.textContent = localized.title;
 
         const authorEl = document.getElementById('thread-view-author');
-        authorEl.textContent = AUTHOR_NAME;
+        authorEl.innerHTML = thread.glowGreenBlackLightning
+          ? `${LIGHTNING_SVG}${escapeHtml(getThreadAuthor(thread))}${LIGHTNING_SVG}`
+          : escapeHtml(getThreadAuthor(thread));
         authorEl.className = getAuthorClass(thread);
 
         document.getElementById('thread-view-replies').textContent = '';
@@ -2339,6 +2468,10 @@
       }
 
       function openThread(thread) {
+        if (thread && thread.externalUrl) {
+          window.open(thread.externalUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
         showThreadView(thread);
       }
 
@@ -2354,18 +2487,17 @@
         const row = document.createElement('div');
         row.className = 'thread-row';
 
-        const targetUrl = thread.url || '#thread-nitro';
-        const safeAuthor = escapeHtml(AUTHOR_NAME);
+        const targetUrl = thread.externalUrl || thread.url || '#thread-nitro';
 
         let prefixHtml = '';
         if (thread.pinned) prefixHtml += PIN_SVG;
 
-        const authorHtml = `<span class="${getAuthorClass(thread)}">${safeAuthor}</span>`;
+        const authorHtml = formatAuthorHtml(thread);
 
         const postTimestamp = thread.timestamp || '11/29/2026';
 
         row.innerHTML = `
-          <a href="${escapeHtml(targetUrl)}" class="thread-row__main" draggable="false">
+          <a href="${escapeHtml(targetUrl)}" ${thread.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="thread-row__main" draggable="false">
             <div class="thread-content">
               <div class="thread-title-line">
                 ${prefixHtml}
@@ -2400,6 +2532,9 @@
 
         const mainLink = row.querySelector('.thread-row__main');
         mainLink.addEventListener('click', (e) => {
+          if (thread.externalUrl) {
+            return;
+          }
           e.preventDefault();
           openThread(thread);
         });
@@ -2427,7 +2562,11 @@
           return;
         }
 
-        threads.forEach((thread) => {
+        const orderedThreads = container === stickyContainer
+          ? [...threads].sort((a, b) => (a.id === 'custom-post' ? 1 : 0) - (b.id === 'custom-post' ? 1 : 0))
+          : threads;
+
+        orderedThreads.forEach((thread) => {
           container.appendChild(createThreadBlockElement(thread));
         });
       }
@@ -2483,7 +2622,7 @@
             timestamp: '11/29/2026',
             comments: [],
             ...threadData,
-            author: AUTHOR_NAME
+            author: threadData.author || AUTHOR_NAME
           };
           state[section].push(entry);
           renderAll();
@@ -2503,6 +2642,7 @@
 
       const fakeComments = generateFakeComments(427);
       const customPostComments = generateFakeComments(162);
+      const telegramUsernamesComments = generateFakeComments(218);
       const boostsComments = generateFakeComments(94);
 
       window.ForumUI.addThread({
@@ -2520,7 +2660,7 @@
 
       window.ForumUI.addThread({
         id: 'custom-post',
-        section: 'normal',
+        section: 'sticky',
         title: 'Хотите разместить собственный пост на форуме?',
         author: AUTHOR_NAME,
         avatar: SIMPLE_PFP_SVG,
@@ -2529,6 +2669,20 @@
         comments: customPostComments,
         timestamp: '12/14/2026',
         url: '#thread-custom-post'
+      });
+
+      window.ForumUI.addThread({
+        id: 'telegram-usernames-auto',
+        section: 'normal',
+        title: 'Продайте нам свои юзернеймы Telegram мгновенно | Автоматический листинг',
+        author: ADMIN_AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowGreenBlackLightning: true,
+        replies: telegramUsernamesComments.length,
+        comments: telegramUsernamesComments,
+        timestamp: '12/18/2026',
+        url: 'https://illicit.me/telegram/',
+        externalUrl: 'https://illicit.me/telegram/'
       });
 
       window.ForumUI.addThread({
