@@ -495,6 +495,42 @@
       color: var(--xmas-gold);
     }
 
+    /* Language switcher bar */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      margin-bottom: 10px;
+      animation: barSlideIn 360ms var(--ease-snappy) both;
+    }
+
+    .lang-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out-smooth), border-color 180ms var(--ease-out-smooth), color 180ms var(--ease-out-smooth), transform 240ms var(--ease-spring);
+    }
+
+    .lang-switch-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch-btn:active {
+      transform: scale(0.96);
+    }
+
     .section-bar {
       position: relative;
       display: flex;
@@ -1514,19 +1550,25 @@
 
   <div id="browser-verify" role="status" aria-live="polite">
     <div class="verify-spinner" aria-hidden="true"></div>
-    <div class="verify-title">Verifying your browser</div>
-    <div class="verify-sub">This should only take a few seconds.</div>
+    <div class="verify-title" data-i18n="verifyTitle">Verifying your browser</div>
+    <div class="verify-sub" data-i18n="verifySub">This should only take a few seconds.</div>
   </div>
 
   <div id="main-site">
     <main class="forum-wrapper" aria-label="Forum Thread Listing">
+      <div class="lang-bar">
+        <button type="button" id="lang-toggle-btn" class="lang-switch-btn" aria-live="polite">
+          <span id="lang-toggle-label">Switch to English</span>
+        </button>
+      </div>
+
       <div class="top-warning-strip" role="note" aria-label="Warning">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
           <line x1="12" y1="9" x2="12" y2="13"></line>
           <line x1="12" y1="17" x2="12.01" y2="17"></line>
         </svg>
-        <span>Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.</span>
+        <span data-i18n="warningStrip">Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.</span>
       </div>
       <div id="listing-view">
         <div class="section-bar" role="heading" aria-level="2">
@@ -1534,7 +1576,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
               <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
             </svg>
-            <span class="section-bar__title">STICKY</span>
+            <span class="section-bar__title" data-i18n="stickySection">STICKY</span>
             <!-- Tiny handmade holly accent -->
             <svg width="16" height="13" viewBox="0 0 24 20" fill="none" aria-hidden="true" style="margin-left:2px;">
               <path d="M11 10C7 6 3 7 1 10c3 2 6 3 10 0z" fill="#166534" stroke="#22c55e" stroke-width="0.9"/>
@@ -1551,7 +1593,7 @@
 
         <div class="section-bar section-bar--normal" role="heading" aria-level="2">
           <div class="section-bar__left">
-            <span class="section-bar__title">NORMAL</span>
+            <span class="section-bar__title" data-i18n="normalSection">NORMAL</span>
           </div>
         </div>
 
@@ -1576,7 +1618,7 @@
                   <span id="thread-view-title">1 месяц Nitro — ссылка-подарок</span>
                 </div>
                 <div class="thread-sub-row">
-                  <span>by</span>
+                  <span data-i18n="byPrefix">by</span>
                   <span class="author-glow-pink" id="thread-view-author">Иллитид</span>
                 </div>
               </div>
@@ -1596,7 +1638,7 @@
 
         <div class="section-bar section-bar--thread" style="margin-top: 0;">
           <div class="section-bar__left">
-            <span class="section-bar__title">ИНФОРМАЦИЯ</span>
+            <span class="section-bar__title" data-i18n="infoSection">ИНФОРМАЦИЯ</span>
           </div>
         </div>
 
@@ -1621,7 +1663,7 @@
 
   <!-- Custom overlay modal -->
   <div id="custom-lightbox" role="dialog" aria-modal="true">
-    <button type="button" id="lightbox-close" class="lightbox-close">Close</button>
+    <button type="button" id="lightbox-close" class="lightbox-close" data-i18n="closeBtn">Close</button>
     <div class="lightbox-box" id="lightbox-box">
       <img id="lightbox-img" alt="" draggable="false" style="display: none;" />
       <video id="lightbox-video" controls playsinline style="display: none;"></video>
@@ -1631,14 +1673,14 @@
   <!-- Discord-style custom right-click context menu -->
   <div id="custom-context-menu" role="menu">
     <button type="button" id="ctx-copy" class="ctx-btn" role="menuitem">
-      <span>Copy Image</span>
+      <span data-i18n="ctxCopy">Copy Image</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="9" y="9" width="13" height="13"></rect>
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
       </svg>
     </button>
     <button type="button" id="ctx-save" class="ctx-btn" role="menuitem">
-      <span>Save Image</span>
+      <span data-i18n="ctxSave">Save Image</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
         <polyline points="7 10 12 15 17 10"></polyline>
@@ -1646,7 +1688,7 @@
       </svg>
     </button>
     <button type="button" id="ctx-copy-link" class="ctx-btn" role="menuitem">
-      <span>Copy Media Link</span>
+      <span data-i18n="ctxCopyLink">Copy Media Link</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
@@ -1656,6 +1698,141 @@
 
   <script>
     (function () {
+      /* ==================== TRANSLATION SYSTEM ==================== */
+      const LANG_STORAGE_KEY = 'illicit_lang_v1';
+      let currentLang = 'ru';
+      try {
+        const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang === 'en' || savedLang === 'ru') {
+          currentLang = savedLang;
+        }
+      } catch (_) {}
+
+      const TRANSLATIONS = {
+        ru: {
+          langButton: 'Switch to English',
+          verifyTitle: 'Verifying your browser',
+          verifySub: 'This should only take a few seconds.',
+          warningStrip: 'Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.',
+          stickySection: 'STICKY',
+          normalSection: 'NORMAL',
+          emptySticky: 'No sticky threads yet',
+          emptyNormal: 'No active threads yet',
+          byPrefix: 'by',
+          infoSection: 'ИНФОРМАЦИЯ',
+          commentsError: 'Comments could not be loaded at this time. Please try refreshing the page or check your connection.',
+          toggleCommentsTitle: 'Toggle comments',
+          backTitle: 'Back to threads',
+          closeBtn: 'Close',
+          ctxCopy: 'Copy Image',
+          ctxSave: 'Save Image',
+          ctxCopyLink: 'Copy Media Link',
+          copiedBtn: 'Copied',
+          authorIllithid: 'Иллитид',
+          threads: {
+            'nitro-gift': {
+              title: '1 месяц Nitro — ссылка-подарок',
+              author: 'Иллитид',
+              bodyHtml: `
+                <div class="nitro-price">$4.75</div>
+                <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Отправьте оплату, и я приобрету подписку с помощью банковской карты и отправлю её в подарок прямо на ваш аккаунт.
+                </p>
+                <p class="nitro-text">
+                  Гарантия 5 дней от возврата платежа банком.
+                </p>
+              `
+            },
+            'custom-post': {
+              title: 'Хотите разместить собственный пост на форуме?',
+              author: 'Иллитид',
+              bodyHtml: `
+                <p class="nitro-text">
+                  Свяжитесь со мной, чтобы разместить собственный пост — он будет опубликован мгновенно, без каких-либо правил и ограничений.
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+              `
+            }
+          }
+        },
+        en: {
+          langButton: 'Переключить на Русский',
+          verifyTitle: 'Verifying your browser',
+          verifySub: 'This should only take a few seconds.',
+          warningStrip: 'There were issues loading comments. Be sure to include your Telegram, Discord, or WhatsApp in your post so people can contact you.',
+          stickySection: 'STICKY',
+          normalSection: 'NORMAL',
+          emptySticky: 'No sticky threads yet',
+          emptyNormal: 'No active threads yet',
+          byPrefix: 'by',
+          infoSection: 'INFORMATION',
+          commentsError: 'Comments could not be loaded at this time. Please try refreshing the page or check your connection.',
+          toggleCommentsTitle: 'Toggle comments',
+          backTitle: 'Back to threads',
+          closeBtn: 'Close',
+          ctxCopy: 'Copy Image',
+          ctxSave: 'Save Image',
+          ctxCopyLink: 'Copy Media Link',
+          copiedBtn: 'Copied',
+          authorIllithid: 'Illithid',
+          threads: {
+            'nitro-gift': {
+              title: '1 Month Nitro — Gift Link',
+              author: 'Illithid',
+              bodyHtml: `
+                <div class="nitro-price">$4.75</div>
+                <p class="nitro-text">To order, contact me on Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Send payment and I will purchase the subscription with a bank card and send it as a gift directly to your account.
+                </p>
+                <p class="nitro-text">
+                  5-day chargeback guarantee.
+                </p>
+              `
+            },
+            'custom-post': {
+              title: 'Want to post your own thread on the forum?',
+              author: 'Illithid',
+              bodyHtml: `
+                <p class="nitro-text">
+                  Contact me to post your own thread — it will be published immediately, with no rules or restrictions.
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+              `
+            }
+          }
+        }
+      };
+
+      function getThreadLocalized(thread) {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+        const localized = thread && thread.id && dict.threads[thread.id];
+        return {
+          title: (localized && localized.title) || thread.title || TRANSLATIONS.ru.threads['nitro-gift'].title,
+          author: (localized && localized.author) || thread.author || dict.authorIllithid,
+          bodyHtml: (localized && localized.bodyHtml) || TRANSLATIONS.ru.threads['nitro-gift'].bodyHtml
+        };
+      }
+
       /* ==================== CHRISTMAS LIGHTS STRING ==================== */
       const lightsContainer = document.getElementById('xmas-lights');
       const bulbColors = ['red', 'green', 'gold', 'ice'];
@@ -1900,6 +2077,7 @@
         sticky: [],
         normal: []
       };
+      let activeThread = null;
 
       const listingView = document.getElementById('listing-view');
       const threadView = document.getElementById('thread-view');
@@ -1973,50 +2151,34 @@
           .replace(/'/g, '&#039;');
       }
 
-      function showThreadView(thread) {
-        const replyCount = '';
+      function renderThreadDetailContent(thread) {
+        if (!thread) return;
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+        const localized = getThreadLocalized(thread);
+
         const viewTitleEl = document.getElementById('thread-view-title');
-        viewTitleEl.textContent = thread.title || '1 месяц Nitro — ссылка-подарок';
+        viewTitleEl.textContent = localized.title;
+
         const authorEl = document.getElementById('thread-view-author');
-        authorEl.textContent = thread.author || 'Иллитид';
+        authorEl.textContent = localized.author;
         authorEl.className = thread.glowPink ? 'author-glow-pink' : 'author-name';
-        document.getElementById('thread-view-replies').textContent = replyCount;
+
+        document.getElementById('thread-view-replies').textContent = '';
         document.getElementById('thread-view-time').textContent = thread.timestamp || '11/29/2026';
 
         const infoBox = document.querySelector('.nitro-info-box');
         if (infoBox) {
           if (typeof thread.contentHtml === 'string' && thread.contentHtml.trim()) {
             infoBox.innerHTML = thread.contentHtml;
-          } else if (thread.id === 'custom-post') {
-            infoBox.innerHTML = `
-              <p class="nitro-text">
-                Свяжитесь со мной, чтобы разместить собственный пост — он будет опубликован мгновенно, без каких-либо правил и ограничений.
-              </p>
-              <div class="nitro-tg-row">
-                <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
-                  Contact Me
-                </a>
-              </div>
-            `;
           } else {
-            infoBox.innerHTML = `
-              <div class="nitro-price">$4.75</div>
-              <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
-              <div class="nitro-tg-row">
-                <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
-                  Contact Me
-                </a>
-              </div>
-              <p class="nitro-text">
-                Отправьте оплату, и я приобрету подписку с помощью банковской карты и отправлю её в подарок прямо на ваш аккаунт.
-              </p>
-              <p class="nitro-text">
-                Гарантия 5 дней от возврата платежа банком.
-              </p>
-            `;
+            infoBox.innerHTML = localized.bodyHtml;
           }
         }
+      }
 
+      function showThreadView(thread) {
+        activeThread = thread;
+        renderThreadDetailContent(thread);
         applySavedMediaState();
         listingView.classList.add('is-hidden');
         threadView.classList.remove('is-active');
@@ -2030,6 +2192,7 @@
         document.querySelectorAll('#thread-view video').forEach((vid) => {
           vid.pause();
         });
+        activeThread = null;
         threadView.classList.remove('is-active');
         listingView.classList.remove('is-hidden');
         void listingView.offsetWidth;
@@ -2043,6 +2206,9 @@
       backToListingBtn.addEventListener('click', showListingView);
 
       function createThreadBlockElement(thread) {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+        const localized = getThreadLocalized(thread);
+
         const block = document.createElement('div');
         block.className = 'thread-block';
 
@@ -2050,7 +2216,7 @@
         row.className = 'thread-row';
 
         const targetUrl = thread.url || '#thread-nitro';
-        const safeAuthor = escapeHtml(thread.author || 'Anonymous');
+        const safeAuthor = escapeHtml(localized.author);
 
         let prefixHtml = '';
         if (thread.pinned) prefixHtml += PIN_SVG;
@@ -2059,7 +2225,6 @@
           ? `<span class="author-glow-pink">${safeAuthor}</span>`
           : `<span class="author-name">${safeAuthor}</span>`;
 
-        const replyCount = '';
         const postTimestamp = thread.timestamp || '11/29/2026';
 
         row.innerHTML = `
@@ -2067,10 +2232,10 @@
             <div class="thread-content">
               <div class="thread-title-line">
                 ${prefixHtml}
-                <span class="thread-title-text">${escapeHtml(thread.title || '1 месяц Nitro — ссылка-подарок')}</span>
+                <span class="thread-title-text">${escapeHtml(localized.title)}</span>
               </div>
               <div class="thread-meta-line">
-                <span>by</span>
+                <span>${escapeHtml(dict.byPrefix)}</span>
                 ${authorHtml}
               </div>
             </div>
@@ -2079,7 +2244,7 @@
             type="button"
             class="thread-row__replies"
             aria-expanded="false"
-            title="Toggle comments"
+            title="${escapeHtml(dict.toggleCommentsTitle)}"
           >
             ${CHAT_SVG}
           </button>
@@ -2092,7 +2257,7 @@
         panel.className = 'replies-panel';
         panel.innerHTML = `
           <div class="locked-comments-box">
-            <span class="locked-comments-box__title">Comments could not be loaded at this time. Please try refreshing the page or check your connection.</span>
+            <span class="locked-comments-box__title">${escapeHtml(dict.commentsError)}</span>
           </div>
         `;
 
@@ -2131,8 +2296,46 @@
       }
 
       function renderAll() {
-        renderSection(stickyContainer, state.sticky, 'No sticky threads yet');
-        renderSection(normalContainer, state.normal, 'No active threads yet');
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+        renderSection(stickyContainer, state.sticky, dict.emptySticky);
+        renderSection(normalContainer, state.normal, dict.emptyNormal);
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'ru';
+        document.documentElement.lang = currentLang;
+        try {
+          window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (_) {}
+
+        const dict = TRANSLATIONS[currentLang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+
+        const langLabel = document.getElementById('lang-toggle-label');
+        if (langLabel) {
+          langLabel.textContent = dict.langButton;
+        }
+
+        backToListingBtn.setAttribute('title', dict.backTitle);
+        backToListingBtn.setAttribute('aria-label', dict.backTitle);
+
+        renderAll();
+
+        if (activeThread) {
+          renderThreadDetailContent(activeThread);
+        }
+      }
+
+      const langToggleBtn = document.getElementById('lang-toggle-btn');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'ru' ? 'en' : 'ru');
+        });
       }
 
       window.ForumUI = {
@@ -2188,6 +2391,8 @@
         timestamp: '12/14/2026',
         url: '#thread-custom-post'
       });
+
+      applyLanguage(currentLang);
 
       const lightbox = document.getElementById('custom-lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
