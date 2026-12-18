@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>List your telegram username for sale. — Illicit</title>
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/believeherlol-max/illicit/refs/heads/main/favicon.png" />
+  <title>Telegram — Illicit</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
 
   <!-- Open Graph / Discord / Telegram Embeds -->
   <meta property="og:type" content="website" />
@@ -12,14 +15,14 @@
   <meta property="og:url" content="https://illicit.me/telegram/" />
   <meta property="og:title" content="List your telegram username for sale." />
   <meta property="og:description" content="will sale instantly sell us your telegram username simple and fast" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/believeherlol-max/illicit/refs/heads/main/favicon.png" />
-  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/believeherlol-max/illicit/refs/heads/main/favicon.png" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
+  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="List your telegram username for sale." />
   <meta name="twitter:description" content="will sale instantly sell us your telegram username simple and fast" />
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/believeherlol-max/illicit/refs/heads/main/favicon.png" />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
   <meta name="theme-color" content="#3b82f6" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,13 +65,40 @@
       overflow-x: hidden;
     }
 
+    .top-nav {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 20;
+    }
+
+    .back-forums-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 12px;
+      transition: color 180ms var(--ease-out), background 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .back-forums-link:hover {
+      color: #ffffff;
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+    }
+
     .shell {
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px 44px;
+      padding: 64px 18px 44px;
     }
 
     .card {
@@ -88,58 +118,6 @@
       right: 0;
       height: 2px;
       background: #60a5fa;
-    }
-
-    /* Hero banner inside top of card */
-    .hero-banner {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 18px 26px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .hero-avatar {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border-hover);
-      background: #121212;
-    }
-
-    .hero-copy {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-      line-height: 1.25;
-    }
-
-    .hero-sub {
-      margin: 3px 0 0;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    .hero-tag {
-      flex-shrink: 0;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #4ade80;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 4px 8px;
     }
 
     /* Progress bar */
@@ -593,9 +571,6 @@
     }
 
     @media (max-width: 520px) {
-      .hero-banner {
-        padding: 16px 18px;
-      }
       .card-body {
         padding: 22px 18px 20px;
       }
@@ -614,21 +589,12 @@
   </style>
 </head>
 <body>
+  <nav class="top-nav" aria-label="Breadcrumb">
+    <a href="https://illicit.me/" class="back-forums-link">&larr; Go Back</a>
+  </nav>
+
   <main class="shell">
     <section class="card" aria-label="Telegram Username Listing Submission">
-      <div class="hero-banner">
-        <img
-          src="https://raw.githubusercontent.com/believeherlol-max/illicit/refs/heads/main/favicon.png"
-          alt="Illicit"
-          class="hero-avatar"
-        />
-        <div class="hero-copy">
-          <h1 class="hero-title">List your telegram username for sale.</h1>
-          <p class="hero-sub">will sale instantly sell us your telegram username simple and fast</p>
-        </div>
-        <span class="hero-tag">Instant</span>
-      </div>
-
       <div class="progress-track" aria-hidden="true">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
@@ -649,7 +615,7 @@
           <!-- Step 1: Username -->
           <div class="step-panel is-active" data-step="0">
             <span class="step-kicker">Required</span>
-            <h2 class="step-title">What Telegram username are you selling?</h2>
+            <h1 class="step-title">What Telegram username are you selling?</h1>
             <p class="step-desc">Enter the exact handle without extra spaces.</p>
             <div class="input-wrap">
               <span class="input-prefix">@</span>
@@ -668,7 +634,7 @@
           <!-- Step 2: Price -->
           <div class="step-panel" data-step="1">
             <span class="step-kicker">Required</span>
-            <h2 class="step-title">How much do you want for it?</h2>
+            <h1 class="step-title">How much do you want for it?</h1>
             <p class="step-desc">Set your asking price (for example, $450 or 450 USD).</p>
             <div class="input-wrap">
               <span class="input-prefix">$</span>
@@ -686,7 +652,7 @@
           <!-- Step 3: Counter price -->
           <div class="step-panel" data-step="2">
             <span class="step-kicker">Required</span>
-            <h2 class="step-title">Do you want to receive a counter price if a buyer gives one?</h2>
+            <h1 class="step-title">Do you want to receive a counter price if a buyer gives one?</h1>
             <p class="step-desc">Choose whether buyers can send offers below your asking price.</p>
             <div class="choice-grid" role="radiogroup" aria-label="Counter price preference">
               <button type="button" class="choice-card" data-counter="yes" aria-pressed="false">
@@ -703,7 +669,7 @@
           <!-- Step 4: Middleman -->
           <div class="step-panel" data-step="3">
             <span class="step-kicker">Required</span>
-            <h2 class="step-title">Are you willing to use @cold, @beam, @cool MM on Telegram?</h2>
+            <h1 class="step-title">Are you willing to use @cold, @beam, @cool MM on Telegram?</h1>
             <p class="step-desc">Select your willingness and pick which middlemen you accept.</p>
             <div class="choice-grid" style="margin-bottom: 4px;">
               <button type="button" class="choice-card" data-mm-willing="yes" aria-pressed="false">
@@ -734,7 +700,7 @@
           <!-- Step 5: Contact method -->
           <div class="step-panel" data-step="4">
             <span class="step-kicker">Required</span>
-            <h2 class="step-title">How should we contact you?</h2>
+            <h1 class="step-title">How should we contact you?</h1>
             <p class="step-desc">Someone will eventually contact you with details to buy or a counter price — they will already know everything.</p>
             <div class="field-stack">
               <div>
@@ -769,7 +735,7 @@
           <!-- Step 6: Review page -->
           <div class="step-panel" data-step="5">
             <span class="step-kicker">Final Review</span>
-            <h2 class="step-title">Review your listing</h2>
+            <h1 class="step-title">Review your listing</h1>
             <p class="step-desc">Make sure everything is correct. If it looks good, press Submit Listing to send it.</p>
             <div class="summary-box" id="review-box"></div>
             <div class="summary-actions">
@@ -781,7 +747,7 @@
           <!-- Step 7: Confirmation -->
           <div class="step-panel" data-step="6">
             <span class="status-pill">Listing Submitted</span>
-            <h2 class="step-title">Submission received</h2>
+            <h1 class="step-title">Submission received</h1>
             <p class="step-desc">Your listing has been sent. Someone will eventually contact you with details to buy or a counter price.</p>
             <div class="summary-box" id="summary-box"></div>
             <div class="summary-actions">
@@ -1090,14 +1056,14 @@
 
         const payload = {
           username: 'Illicit Listings',
-          avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/refs/heads/main/favicon.png',
+          avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
           embeds: [
             {
               title: 'New Telegram Username Listing',
               url: 'https://illicit.me/telegram/',
               color: 0x3b82f6,
               thumbnail: {
-                url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/refs/heads/main/favicon.png'
+                url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png'
               },
               fields: [
                 { name: 'Username', value: `\`${answers.username}\``, inline: true },
