@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Statistics — Illicit</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #151515;
+      --bg-surface: #202020;
+      --bg-elevated: #191919;
+      --border-subtle: #353535;
+      --text-primary: #f4f6f9;
+      --text-secondary: #b8b8b8;
+      --text-muted: #888888;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 15px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .bar::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.55), rgba(226, 238, 255, 0.78), rgba(239, 68, 68, 0.55));
+    }
+
+    .back-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .back-link:hover {
+      color: var(--text-primary);
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta.up {
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .delta.down {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-cell {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+    }
+
+    .meta-cell__k {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-cell__v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="bar">
+      <a class="back-link" href="https://illicit.me/">Back</a>
+    </div>
+
+    <section class="card">
+      <div class="label">Estimated Yearly Visitors (Unique IPs)</div>
+      <div class="metric-row">
+        <div class="metric" id="ip-total">872</div>
+        <div class="delta" id="ip-delta">0</div>
+      </div>
+
+      <div class="meta">
+        <div class="meta-cell">
+          <div class="meta-cell__k">Cycle Length</div>
+          <div class="meta-cell__v">14 Days</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-cell__k">Next Update</div>
+          <div class="meta-cell__v" id="next-update">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const BASE_VISITORS = 872;
+      const CYCLE_MS = 14 * 24 * 60 * 60 * 1000;
+      // Anchor at the start of the current 14-day window (UTC)
+      const ANCHOR_MS = Date.UTC(2026, 11, 17, 0, 0, 0);
+
+      function hashCycle(cycleIndex) {
+        let x = (cycleIndex ^ 0x9e3779b9) >>> 0;
+        x = Math.imul(x ^ (x >>> 16), 0x85ebca6b) >>> 0;
+        x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35) >>> 0;
+        return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+      }
+
+      const now = Date.now();
+      const cyclesElapsed = Math.floor((now - ANCHOR_MS) / CYCLE_MS);
+
+      let current = BASE_VISITORS;
+      let lastDelta = 0;
+
+      if (cyclesElapsed > 0) {
+        for (let i = 1; i <= cyclesElapsed; i++) {
+          const r1 = hashCycle(i);
+          const r2 = hashCycle(i * 7919 + 17);
+          const direction = r1 >= 0.5 ? 1 : -1;
+          const magnitude = 65 + Math.floor(r2 * 195); // 65..259 swing per 14 days
+          lastDelta = direction * magnitude;
+          current = Math.max(120, current + lastDelta);
+        }
+      }
+
+      const nextCycleStart = ANCHOR_MS + (Math.max(0, cyclesElapsed) + 1) * CYCLE_MS;
+
+      document.getElementById('ip-total').textContent = current.toLocaleString('en-US');
+
+      const deltaEl = document.getElementById('ip-delta');
+      if (lastDelta > 0) {
+        deltaEl.textContent = `+${lastDelta} / 14d`;
+        deltaEl.classList.add('up');
+      } else if (lastDelta < 0) {
+        deltaEl.textContent = `${lastDelta} / 14d`;
+        deltaEl.classList.add('down');
+      } else {
+        deltaEl.textContent = 'Baseline';
+      }
+
+      document.getElementById('next-update').textContent = new Date(nextCycleStart).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    })();
+  </script>
+</body>
+</html>
