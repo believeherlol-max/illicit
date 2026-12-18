@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Submit Username Listing — Illicit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #151515;
+      --bg-surface: #202020;
+      --bg-surface-hover: #272727;
+      --bg-elevated: #191919;
+      --border-subtle: #353535;
+      --border-hover: #525252;
+      --accent-blue: #3b82f6;
+      --accent-blue-hover: #2563eb;
+      --accent-blue-soft: rgba(59, 130, 246, 0.14);
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --text-primary: #f4f6f9;
+      --text-secondary: #b8b8b8;
+      --text-muted: #888888;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 44px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #60a5fa;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: #141414;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: #3b82f6;
+      transition: width 460ms var(--ease-out);
+    }
+
+    .card-body {
+      padding: 28px 26px 26px;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #93c5fd;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 18px;
+      height: 4px;
+      background: #2f2f2f;
+      transition: background 280ms var(--ease-out), width 280ms var(--ease-out);
+    }
+
+    .step-dot.is-active {
+      width: 26px;
+      background: var(--accent-blue);
+    }
+
+    .step-dot.is-done {
+      background: rgba(59, 130, 246, 0.55);
+    }
+
+    /* Stage & smooth slide transitions */
+    .stage {
+      position: relative;
+      min-height: 250px;
+    }
+
+    .step-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-panel.is-active {
+      display: flex;
+    }
+
+    .anim-enter-next {
+      animation: slideInRight 400ms var(--ease-out) both;
+    }
+
+    .anim-enter-prev {
+      animation: slideInLeft 400ms var(--ease-out) both;
+    }
+
+    @keyframes slideInRight {
+      0% {
+        opacity: 0;
+        transform: translateX(34px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes slideInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-34px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .is-shake {
+      animation: shake 300ms var(--ease-out);
+    }
+
+    .step-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #60a5fa;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Inputs */
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out);
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--accent-blue);
+      background: #1c1e22;
+    }
+
+    .input-prefix {
+      padding: 0 0 0 15px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #60a5fa;
+      user-select: none;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 600;
+      padding: 14px 16px;
+    }
+
+    .select-input {
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 38px;
+      background-image: linear-gradient(45deg, transparent 50%, #93c5fd 50%), linear-gradient(135deg, #93c5fd 50%, transparent 50%);
+      background-position: calc(100% - 20px) calc(50% - 2px), calc(100% - 14px) calc(50% - 2px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .select-input option {
+      background: #191919;
+      color: #f4f6f9;
+    }
+
+    .input-wrap .text-input {
+      padding-left: 8px;
+    }
+
+    .input-wrap .text-input.no-prefix {
+      padding-left: 16px;
+    }
+
+    .text-input::placeholder {
+      color: #666666;
+      font-weight: 500;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Choice cards */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), transform 220ms var(--ease-spring);
+    }
+
+    .choice-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .choice-card.is-selected {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+    }
+
+    .choice-card__title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .choice-card__sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* MM chips */
+    .mm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mm-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), transform 220ms var(--ease-spring);
+    }
+
+    .mm-pill:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .mm-pill.is-selected {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: #bfdbfe;
+    }
+
+    .mm-pill__handle {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mm-pill__tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .error-msg {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f87171;
+      opacity: 0;
+      transform: translateY(-3px);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .error-msg.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer nav */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 220ms var(--ease-spring), opacity 180ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn--ghost {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .btn--ghost:hover:not(:disabled) {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .btn--ghost:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn--primary {
+      background: var(--accent-blue);
+      border-color: #60a5fa;
+      color: #ffffff;
+      margin-left: auto;
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Summary screen */
+    .summary-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #262626;
+      font-size: 13px;
+    }
+
+    .summary-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .summary-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-value {
+      color: #ffffff;
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      width: fit-content;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .card-body {
+        padding: 22px 18px 20px;
+      }
+      .choice-grid,
+      .mm-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .summary-value {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="card" aria-label="Telegram Username Listing Submission">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="card-body">
+        <div class="top-meta">
+          <div class="step-badge" id="step-indicator">Question 1 of 5</div>
+          <div class="step-dots" aria-hidden="true">
+            <span class="step-dot is-active" data-dot="0"></span>
+            <span class="step-dot" data-dot="1"></span>
+            <span class="step-dot" data-dot="2"></span>
+            <span class="step-dot" data-dot="3"></span>
+            <span class="step-dot" data-dot="4"></span>
+          </div>
+        </div>
+
+        <form id="listing-form" class="stage" novalidate>
+          <!-- Step 1: Username -->
+          <div class="step-panel is-active" data-step="0">
+            <span class="step-kicker">Required</span>
+            <h1 class="step-title">What Telegram username are you selling?</h1>
+            <p class="step-desc">Enter the exact handle without extra spaces.</p>
+            <div class="input-wrap">
+              <span class="input-prefix">@</span>
+              <input
+                type="text"
+                id="username-input"
+                class="text-input"
+                placeholder="username"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Step 2: Price -->
+          <div class="step-panel" data-step="1">
+            <span class="step-kicker">Required</span>
+            <h1 class="step-title">How much do you want for it?</h1>
+            <p class="step-desc">Set your asking price (for example, $450 or 450 USD).</p>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input
+                type="text"
+                id="price-input"
+                class="text-input"
+                placeholder="250"
+                autocomplete="off"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Step 3: Counter price -->
+          <div class="step-panel" data-step="2">
+            <span class="step-kicker">Required</span>
+            <h1 class="step-title">Do you want to receive a counter price if a buyer gives one?</h1>
+            <p class="step-desc">Choose whether buyers can send offers below your asking price.</p>
+            <div class="choice-grid" role="radiogroup" aria-label="Counter price preference">
+              <button type="button" class="choice-card" data-counter="yes" aria-pressed="false">
+                <span class="choice-card__title">Yes, allow counters</span>
+                <span class="choice-card__sub">Buyers can propose an alternative offer.</span>
+              </button>
+              <button type="button" class="choice-card" data-counter="no" aria-pressed="false">
+                <span class="choice-card__title">No, firm price</span>
+                <span class="choice-card__sub">Only accept the listed asking price.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Middleman -->
+          <div class="step-panel" data-step="3">
+            <span class="step-kicker">Required</span>
+            <h1 class="step-title">Are you willing to use @cold, @beam, @cool MM on Telegram?</h1>
+            <p class="step-desc">Select your willingness and pick which middlemen you accept.</p>
+            <div class="choice-grid" style="margin-bottom: 4px;">
+              <button type="button" class="choice-card" data-mm-willing="yes" aria-pressed="false">
+                <span class="choice-card__title">Yes, I will use MM</span>
+                <span class="choice-card__sub">Escrow through approved Telegram MMs.</span>
+              </button>
+              <button type="button" class="choice-card" data-mm-willing="no" aria-pressed="false">
+                <span class="choice-card__title">No, I decline</span>
+                <span class="choice-card__sub">Not willing to use these MMs.</span>
+              </button>
+            </div>
+            <div class="mm-grid" id="mm-selector" aria-label="Accepted Middlemen">
+              <button type="button" class="mm-pill" data-mm="@cold" aria-pressed="false">
+                <span class="mm-pill__handle">@cold</span>
+                <span class="mm-pill__tag">Telegram MM</span>
+              </button>
+              <button type="button" class="mm-pill" data-mm="@beam" aria-pressed="false">
+                <span class="mm-pill__handle">@beam</span>
+                <span class="mm-pill__tag">Telegram MM</span>
+              </button>
+              <button type="button" class="mm-pill" data-mm="@cool" aria-pressed="false">
+                <span class="mm-pill__handle">@cool</span>
+                <span class="mm-pill__tag">Telegram MM</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 5: Contact method -->
+          <div class="step-panel" data-step="4">
+            <span class="step-kicker">Required</span>
+            <h1 class="step-title">How should we contact you?</h1>
+            <p class="step-desc">Someone will eventually contact you with details to buy or a counter price — they will already know everything.</p>
+            <div class="field-stack">
+              <div>
+                <label class="field-label" for="contact-type">Contact Method</label>
+                <div class="input-wrap">
+                  <select id="contact-type" class="select-input" required>
+                    <option value="">Select a contact method...</option>
+                    <option value="Discord Username">Discord Username</option>
+                    <option value="Telegram Username">Telegram Username</option>
+                    <option value="Email">Email</option>
+                    <option value="Other">Something Else</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="contact-value">Your Contact Details</label>
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    id="contact-value"
+                    class="text-input no-prefix"
+                    placeholder="Select a contact method first..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 6: Review page -->
+          <div class="step-panel" data-step="5">
+            <span class="step-kicker">Final Review</span>
+            <h1 class="step-title">Review your listing</h1>
+            <p class="step-desc">Make sure everything is correct. If it looks good, press Submit Listing to send it.</p>
+            <div class="summary-box" id="review-box"></div>
+            <div class="summary-actions">
+              <button type="button" class="btn btn--ghost" id="review-edit-btn">Edit Answers</button>
+              <button type="button" class="btn btn--primary" id="submit-listing-btn">Submit Listing</button>
+            </div>
+          </div>
+
+          <!-- Step 7: Confirmation -->
+          <div class="step-panel" data-step="6">
+            <span class="status-pill">Listing Submitted</span>
+            <h1 class="step-title">Submission received</h1>
+            <p class="step-desc">Your listing has been sent. Someone will eventually contact you with details to buy or a counter price.</p>
+            <div class="summary-box" id="summary-box"></div>
+            <div class="summary-actions">
+              <button type="button" class="btn btn--primary" id="new-btn" style="margin-left: 0;">Submit Another</button>
+            </div>
+          </div>
+
+          <div class="error-msg" id="error-msg" role="alert" aria-live="polite"></div>
+
+          <div class="nav-bar" id="nav-bar">
+            <button type="button" class="btn btn--ghost" id="prev-btn" disabled>Back</button>
+            <button type="button" class="btn btn--primary" id="next-btn">Next</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const WEBHOOK_URL = 'https://discord.com/api/webhooks/1583610523721670888/cazHj5hbeAmG6JvnjHk01n-MYhQHMIDHl838PPUYIAr0ymb3dnPwAZZie9lPoM606Bq6';
+      const STORAGE_KEY = 'illicit_tg_username_listings_v1';
+      const TOTAL_QUESTIONS = 5;
+      const REVIEW_STEP = 5;
+      const DONE_STEP = 6;
+
+      const panels = Array.from(document.querySelectorAll('.step-panel'));
+      const dots = Array.from(document.querySelectorAll('.step-dot'));
+      const progressFill = document.getElementById('progress-fill');
+      const stepIndicator = document.getElementById('step-indicator');
+      const errorMsg = document.getElementById('error-msg');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const navBar = document.getElementById('nav-bar');
+      const form = document.getElementById('listing-form');
+
+      const usernameInput = document.getElementById('username-input');
+      const priceInput = document.getElementById('price-input');
+      const counterButtons = Array.from(document.querySelectorAll('[data-counter]'));
+      const mmWillingButtons = Array.from(document.querySelectorAll('[data-mm-willing]'));
+      const mmPillButtons = Array.from(document.querySelectorAll('[data-mm]'));
+      const contactTypeSelect = document.getElementById('contact-type');
+      const contactValueInput = document.getElementById('contact-value');
+      const reviewBox = document.getElementById('review-box');
+      const reviewEditBtn = document.getElementById('review-edit-btn');
+      const submitListingBtn = document.getElementById('submit-listing-btn');
+      const summaryBox = document.getElementById('summary-box');
+      const newBtn = document.getElementById('new-btn');
+
+      let currentStep = 0;
+      const answers = {
+        username: '',
+        price: '',
+        counterPrice: null,
+        mmWilling: null,
+        mmSelected: [],
+        contactType: '',
+        contactValue: ''
+      };
+
+      function showError(message) {
+        errorMsg.textContent = message;
+        errorMsg.classList.add('is-visible');
+        const activePanel = panels[currentStep];
+        if (activePanel) {
+          activePanel.classList.remove('is-shake');
+          void activePanel.offsetWidth;
+          activePanel.classList.add('is-shake');
+        }
+      }
+
+      function clearError() {
+        errorMsg.textContent = '';
+        errorMsg.classList.remove('is-visible');
+      }
+
+      function goToStep(nextStep, direction) {
+        clearError();
+        currentStep = nextStep;
+
+        panels.forEach((panel, idx) => {
+          const isActive = idx === currentStep;
+          panel.classList.toggle('is-active', isActive);
+          panel.classList.remove('anim-enter-next', 'anim-enter-prev');
+          if (isActive && direction) {
+            void panel.offsetWidth;
+            panel.classList.add(direction === 'prev' ? 'anim-enter-prev' : 'anim-enter-next');
+          }
+        });
+
+        const hideNav = currentStep >= REVIEW_STEP;
+        navBar.style.display = hideNav ? 'none' : 'flex';
+
+        const pct = currentStep >= REVIEW_STEP
+          ? 100
+          : ((currentStep + 1) / TOTAL_QUESTIONS) * 100;
+        progressFill.style.width = `${pct}%`;
+
+        if (currentStep === REVIEW_STEP) {
+          stepIndicator.textContent = 'Review';
+        } else if (currentStep === DONE_STEP) {
+          stepIndicator.textContent = 'Completed';
+        } else {
+          stepIndicator.textContent = `Question ${currentStep + 1} of ${TOTAL_QUESTIONS}`;
+        }
+
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('is-active', idx === currentStep);
+          dot.classList.toggle('is-done', idx < currentStep);
+        });
+
+        prevBtn.disabled = currentStep === 0;
+        nextBtn.textContent = currentStep === TOTAL_QUESTIONS - 1 ? 'Review Listing' : 'Next';
+
+        if (currentStep === 0) {
+          setTimeout(() => usernameInput.focus(), 80);
+        } else if (currentStep === 1) {
+          setTimeout(() => priceInput.focus(), 80);
+        } else if (currentStep === 4) {
+          setTimeout(() => contactTypeSelect.focus(), 80);
+        }
+      }
+
+      function validateStep(step) {
+        if (step === 0) {
+          const cleaned = usernameInput.value.trim().replace(/^@+/, '');
+          if (!/^[a-zA-Z0-9_]{3,32}$/.test(cleaned)) {
+            showError('Enter a valid Telegram username (3–32 letters, numbers, or underscores).');
+            return false;
+          }
+          answers.username = '@' + cleaned;
+          return true;
+        }
+
+        if (step === 1) {
+          const raw = priceInput.value.trim().replace(/^\$+/, '');
+          const numeric = Number(raw.replace(/,/g, ''));
+          if (!raw || !Number.isFinite(numeric) || numeric <= 0) {
+            showError('Enter a valid asking price greater than 0.');
+            return false;
+          }
+          answers.price = '$' + raw;
+          return true;
+        }
+
+        if (step === 2) {
+          if (!answers.counterPrice) {
+            showError('Please select Yes or No for counter prices.');
+            return false;
+          }
+          return true;
+        }
+
+        if (step === 3) {
+          if (!answers.mmWilling) {
+            showError('Please choose whether you are willing to use Telegram MM.');
+            return false;
+          }
+          if (answers.mmWilling === 'yes' && answers.mmSelected.length === 0) {
+            showError('Select at least one middleman: @cold, @beam, or @cool.');
+            return false;
+          }
+          return true;
+        }
+
+        if (step === 4) {
+          const type = contactTypeSelect.value.trim();
+          const val = contactValueInput.value.trim();
+          if (!type) {
+            showError('Please select a contact method.');
+            return false;
+          }
+          if (!val) {
+            showError('Please enter your contact details.');
+            return false;
+          }
+          if (type === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            showError('Please enter a valid email address.');
+            return false;
+          }
+          answers.contactType = type;
+          answers.contactValue = val;
+          return true;
+        }
+
+        return true;
+      }
+
+      function syncChoiceUI() {
+        counterButtons.forEach((btn) => {
+          const selected = btn.dataset.counter === answers.counterPrice;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-pressed', String(selected));
+        });
+
+        mmWillingButtons.forEach((btn) => {
+          const selected = btn.dataset.mmWilling === answers.mmWilling;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-pressed', String(selected));
+        });
+
+        mmPillButtons.forEach((btn) => {
+          const handle = btn.dataset.mm;
+          const selected = answers.mmSelected.includes(handle);
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-pressed', String(selected));
+          btn.disabled = answers.mmWilling === 'no';
+          btn.style.opacity = answers.mmWilling === 'no' ? '0.42' : '1';
+        });
+      }
+
+      contactTypeSelect.addEventListener('change', () => {
+        clearError();
+        const type = contactTypeSelect.value;
+        if (type === 'Discord Username') {
+          contactValueInput.placeholder = 'e.g. username';
+        } else if (type === 'Telegram Username') {
+          contactValueInput.placeholder = 'e.g. @username';
+        } else if (type === 'Email') {
+          contactValueInput.placeholder = 'e.g. you@example.com';
+        } else if (type === 'Other') {
+          contactValueInput.placeholder = 'Platform and username/link';
+        } else {
+          contactValueInput.placeholder = 'Select a contact method first...';
+        }
+      });
+
+      counterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          answers.counterPrice = btn.dataset.counter;
+          clearError();
+          syncChoiceUI();
+        });
+      });
+
+      mmWillingButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          answers.mmWilling = btn.dataset.mmWilling;
+          if (answers.mmWilling === 'no') {
+            answers.mmSelected = [];
+          }
+          clearError();
+          syncChoiceUI();
+        });
+      });
+
+      mmPillButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (answers.mmWilling !== 'yes') {
+            answers.mmWilling = 'yes';
+          }
+          const handle = btn.dataset.mm;
+          if (answers.mmSelected.includes(handle)) {
+            answers.mmSelected = answers.mmSelected.filter((item) => item !== handle);
+          } else {
+            answers.mmSelected.push(handle);
+          }
+          clearError();
+          syncChoiceUI();
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildRowsHtml() {
+        const mmText = answers.mmWilling === 'yes'
+          ? `Yes (${answers.mmSelected.join(', ')})`
+          : 'No';
+        const rows = [
+          ['Username', answers.username],
+          ['Asking Price', answers.price],
+          ['Counter Prices', answers.counterPrice === 'yes' ? 'Yes' : 'No'],
+          ['Telegram MM', mmText],
+          ['Contact', `${answers.contactType}: ${answers.contactValue}`]
+        ];
+        return rows.map(([label, value]) => `
+          <div class="summary-row">
+            <span class="summary-label">${escapeHtml(label)}</span>
+            <span class="summary-value">${escapeHtml(value)}</span>
+          </div>
+        `).join('');
+      }
+
+      function saveListing() {
+        const entry = {
+          ...answers,
+          submittedAt: new Date().toISOString()
+        };
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          existing.push(entry);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+        } catch (_) {}
+      }
+
+      async function sendToDiscordWebhook() {
+        const mmText = answers.mmWilling === 'yes'
+          ? `Yes (${answers.mmSelected.join(', ')})`
+          : 'No';
+
+        const payload = {
+          username: 'Illicit Listings',
+          embeds: [
+            {
+              title: 'New Telegram Username Listing',
+              color: 0x3b82f6,
+              fields: [
+                { name: 'Username', value: `\`${answers.username}\``, inline: true },
+                { name: 'Asking Price', value: `\`${answers.price}\``, inline: true },
+                { name: 'Counter Prices', value: answers.counterPrice === 'yes' ? 'Yes' : 'No', inline: true },
+                { name: 'Willing to use MM (@cold, @beam, @cool)', value: mmText, inline: false },
+                { name: 'Contact Method', value: `**${answers.contactType}:** ${answers.contactValue}`, inline: false }
+              ],
+              timestamp: new Date().toISOString()
+            }
+          ]
+        };
+
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(`Webhook error: ${res.status}`);
+        }
+      }
+
+      nextBtn.addEventListener('click', () => {
+        if (!validateStep(currentStep)) return;
+
+        if (currentStep === TOTAL_QUESTIONS - 1) {
+          reviewBox.innerHTML = buildRowsHtml();
+          goToStep(REVIEW_STEP, 'next');
+          return;
+        }
+
+        goToStep(currentStep + 1, 'next');
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentStep > 0) {
+          goToStep(currentStep - 1, 'prev');
+        }
+      });
+
+      reviewEditBtn.addEventListener('click', () => {
+        goToStep(0, 'prev');
+      });
+
+      submitListingBtn.addEventListener('click', async () => {
+        clearError();
+        submitListingBtn.disabled = true;
+        reviewEditBtn.disabled = true;
+        const originalText = submitListingBtn.textContent;
+        submitListingBtn.textContent = 'Submitting...';
+
+        try {
+          await sendToDiscordWebhook();
+          saveListing();
+          summaryBox.innerHTML = buildRowsHtml();
+          goToStep(DONE_STEP, 'next');
+        } catch (err) {
+          showError('Failed to send listing. Please try again.');
+        } finally {
+          submitListingBtn.disabled = false;
+          reviewEditBtn.disabled = false;
+          submitListingBtn.textContent = originalText;
+        }
+      });
+
+      form.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (currentStep < 2 || currentStep === 4)) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      });
+
+      newBtn.addEventListener('click', () => {
+        answers.username = '';
+        answers.price = '';
+        answers.counterPrice = null;
+        answers.mmWilling = null;
+        answers.mmSelected = [];
+        answers.contactType = '';
+        answers.contactValue = '';
+        usernameInput.value = '';
+        priceInput.value = '';
+        contactTypeSelect.value = '';
+        contactValueInput.value = '';
+        contactValueInput.placeholder = 'Select a contact method first...';
+        syncChoiceUI();
+        goToStep(0, 'prev');
+      });
+
+      syncChoiceUI();
+    })();
+  </script>
+</body>
+</html>
