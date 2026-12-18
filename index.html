@@ -11,24 +11,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #14181d;
-      --bg-surface: #1c2128;
-      --bg-surface-hover: #242b34;
-      --bg-elevated: #171b20;
-      --border-subtle: #2c343f;
-      --border-hover: #424e5e;
+      --bg-page: #151515;
+      --bg-surface: #202020;
+      --bg-surface-hover: #292929;
+      --bg-elevated: #191919;
+      --border-subtle: #353535;
+      --border-hover: #555555;
       --text-primary: #f4f6f9;
-      --text-secondary: #aeb8c4;
-      --text-muted: #7c8794;
+      --text-secondary: #b8b8b8;
+      --text-muted: #888888;
       --accent-green: #22c55e;
       --accent-pink: #ff85c0;
       --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
       --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-silk: cubic-bezier(0.2, 0.9, 0.3, 1);
-      --scrollbar-track: #111519;
-      --scrollbar-thumb: #2f3743;
-      --scrollbar-thumb-hover: #434e5f;
+      --scrollbar-track: #111111;
+      --scrollbar-thumb: #383838;
+      --scrollbar-thumb-hover: #505050;
+      --xmas-red: #ef4444;
+      --xmas-green: #22c55e;
+      --xmas-gold: #f59e0b;
+      --xmas-ice: #93c5fd;
     }
 
     * {
@@ -85,6 +89,150 @@
       overflow-x: clip;
     }
 
+    /* ==================== CHRISTMAS DECORATIONS ==================== */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.9;
+    }
+
+    .xmas-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 4px;
+      overflow: hidden;
+    }
+
+    .xmas-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      z-index: 39;
+      pointer-events: none;
+    }
+
+    .xmas-wire svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .xmas-bulb-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2px;
+      transform-origin: top center;
+      animation: bulbSway 4.2s ease-in-out infinite alternate;
+    }
+
+    .xmas-bulb-wrap:nth-child(even) {
+      margin-top: 5px;
+      animation-duration: 5.1s;
+      animation-direction: alternate-reverse;
+    }
+
+    .xmas-bulb-cap {
+      width: 4px;
+      height: 4px;
+      background: #2b2b2b;
+      border: 1px solid #161616;
+    }
+
+    .xmas-bulb {
+      width: 6px;
+      height: 9px;
+      position: relative;
+      animation: bulbTwinkle 2.6s ease-in-out infinite;
+    }
+
+    .xmas-bulb--red {
+      background: #ff5f5f;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.9), 0 0 18px rgba(239, 68, 68, 0.45);
+      animation-delay: 0s;
+    }
+
+    .xmas-bulb--green {
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9), 0 0 18px rgba(34, 197, 94, 0.45);
+      animation-delay: 0.65s;
+    }
+
+    .xmas-bulb--gold {
+      background: #fcd34d;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.92), 0 0 18px rgba(245, 158, 11, 0.45);
+      animation-delay: 1.3s;
+    }
+
+    .xmas-bulb--ice {
+      background: #93c5fd;
+      box-shadow: 0 0 8px rgba(147, 197, 253, 0.9), 0 0 18px rgba(147, 197, 253, 0.45);
+      animation-delay: 1.95s;
+    }
+
+    @keyframes bulbTwinkle {
+      0%, 100% {
+        opacity: 1;
+        filter: brightness(1.15);
+      }
+      50% {
+        opacity: 0.42;
+        filter: brightness(0.75);
+      }
+    }
+
+    @keyframes bulbSway {
+      0% { transform: rotate(-2.5deg); }
+      100% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes frostShimmer {
+      0%, 100% {
+        opacity: 0.72;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes cardSweep {
+      0% {
+        transform: translateX(-120%) skewX(-18deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.55;
+      }
+      80% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateX(260%) skewX(-18deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes hollyFloat {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    /* ==================== ORIGINAL KEYFRAMES ==================== */
     @keyframes modalBackdropIn {
       0% {
         opacity: 0;
@@ -229,7 +377,7 @@
       }
     }
 
-    @keyframes azezNameGlow {
+    @keyframes kunoNameGlow {
       0% {
         color: #ff85c0;
         text-shadow:
@@ -326,10 +474,11 @@
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
+      padding: calc(36px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
     }
 
     .section-bar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -340,12 +489,35 @@
       padding: 10px 15px;
       margin-bottom: 10px;
       animation: barSlideIn 400ms var(--ease-snappy) both;
-      transition: border-color 220ms var(--ease-out-smooth), background-color 220ms var(--ease-out-smooth), transform 260ms var(--ease-spring);
+      transition: border-color 220ms var(--ease-out-smooth), background-color 220ms var(--ease-out-smooth), transform 260ms var(--ease-spring), box-shadow 260ms var(--ease-out-smooth);
+    }
+
+    /* Frosted snow dusting along top edges */
+    .section-bar::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(244, 246, 249, 0.08) 0%,
+        rgba(226, 238, 255, 0.72) 14%,
+        rgba(244, 246, 249, 0.25) 28%,
+        rgba(226, 238, 255, 0.85) 48%,
+        rgba(244, 246, 249, 0.18) 70%,
+        rgba(226, 238, 255, 0.78) 86%,
+        rgba(244, 246, 249, 0.08) 100%
+      );
+      pointer-events: none;
+      animation: frostShimmer 4.5s ease-in-out infinite;
     }
 
     .section-bar:hover {
-      border-color: var(--border-hover);
+      border-color: rgba(34, 197, 94, 0.45);
       background-color: var(--bg-surface-hover);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
     .section-bar--normal {
@@ -377,6 +549,18 @@
       line-height: 1;
     }
 
+    .xmas-holly-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 249, 0.55);
+      animation: hollyFloat 4s ease-in-out infinite;
+    }
+
     .thread-stack {
       display: flex;
       flex-direction: column;
@@ -385,6 +569,7 @@
     }
 
     .empty-state-box {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -406,6 +591,7 @@
     }
 
     .thread-row {
+      position: relative;
       display: flex;
       align-items: stretch;
       width: 100%;
@@ -416,12 +602,56 @@
       overflow: hidden;
     }
 
+    /* Subtle frosted cap on thread row */
+    .thread-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(226, 238, 255, 0.55) 22%,
+        rgba(244, 246, 249, 0.14) 48%,
+        rgba(226, 238, 255, 0.65) 76%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Light-sweep shimmer on hover */
+    .thread-row::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 34%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.045) 50%,
+        transparent 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-120%) skewX(-18deg);
+      z-index: 1;
+    }
+
     @media (hover: hover) {
       .thread-row:hover {
         background-color: var(--bg-surface-hover);
-        border-color: var(--border-hover);
-        transform: translateY(-2px);
-        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+        border-color: rgba(239, 68, 68, 0.45);
+        transform: translateY(-2px) perspective(800px) rotateX(0.6deg);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), 0 0 16px rgba(239, 68, 68, 0.08);
+      }
+
+      .thread-row:hover::after {
+        animation: cardSweep 750ms var(--ease-out-smooth) both;
       }
     }
 
@@ -430,6 +660,8 @@
     }
 
     .thread-row__main {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       gap: 13px;
@@ -488,11 +720,12 @@
     .thread-title-text {
       color: #f4f6f9;
       word-break: break-word;
-      transition: opacity 280ms var(--ease-out-smooth), transform 250ms var(--ease-spring);
+      transition: opacity 280ms var(--ease-out-smooth), transform 250ms var(--ease-spring), color 200ms ease;
     }
 
     .thread-row__main:hover .thread-title-text {
       transform: translateX(1.5px);
+      color: #ffffff;
     }
 
     .thread-meta-line {
@@ -510,17 +743,19 @@
       color: #d1d5db;
     }
 
-    /* Glowing name effect on Azez */
+    /* Glowing name effect on Kuno */
     .author-glow-pink {
       font-weight: 700;
       color: #ff85c0;
       text-shadow:
         0 0 6px rgba(255, 105, 180, 0.85),
         0 0 14px rgba(255, 45, 149, 0.55);
-      animation: azezNameGlow 2.4s ease-in-out infinite alternate;
+      animation: kunoNameGlow 2.4s ease-in-out infinite alternate;
     }
 
     .thread-row__replies {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -559,6 +794,8 @@
     }
 
     .thread-row__time {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -639,11 +876,30 @@
     }
 
     .thread-header-card {
+      position: relative;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       margin-bottom: 14px;
       animation: rowEnter 400ms var(--ease-snappy) both;
       transition: border-color 200ms ease, box-shadow 260ms ease;
+    }
+
+    .thread-header-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(244, 246, 249, 0.08) 0%,
+        rgba(226, 238, 255, 0.72) 20%,
+        rgba(244, 246, 249, 0.2) 50%,
+        rgba(226, 238, 255, 0.8) 80%,
+        rgba(244, 246, 249, 0.08) 100%
+      );
+      pointer-events: none;
     }
 
     .thread-header-card:hover {
@@ -750,6 +1006,121 @@
       border-left: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-weight: 500;
+    }
+
+    /* Single clean forum info box inside thread */
+    .nitro-info-box {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: rowEnter 440ms var(--ease-spring) both;
+      animation-delay: 80ms;
+      overflow: hidden;
+      transition: border-color 220ms var(--ease-out-smooth), box-shadow 260ms var(--ease-out-smooth);
+    }
+
+    .nitro-info-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(34, 197, 94, 0.55) 0%,
+        rgba(226, 238, 255, 0.78) 50%,
+        rgba(239, 68, 68, 0.55) 100%
+      );
+      pointer-events: none;
+    }
+
+    .nitro-info-box:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .nitro-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f4f6f9;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .nitro-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .nitro-tg-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nitro-tg-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #93c5fd;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.45);
+      padding-bottom: 1px;
+      transition: color 180ms ease, border-color 180ms ease, transform 220ms var(--ease-spring);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .nitro-tg-link:hover {
+      color: #bfdbfe;
+      border-color: #bfdbfe;
+      transform: translateX(2px);
+    }
+
+    .nitro-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 220ms var(--ease-spring);
+    }
+
+    .nitro-copy-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: rgba(34, 197, 94, 0.65);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .nitro-copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nitro-copy-btn.is-copied {
+      border-color: var(--accent-green);
+      color: #4ade80;
     }
 
     /* Aligned media grid */
@@ -926,297 +1297,6 @@
       animation: heartPop 360ms var(--ease-spring);
     }
 
-    /* Video cards matching picture grid size until full screened */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      width: 100%;
-    }
-
-    .video-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      opacity: 0;
-      transition: border-color 220ms var(--ease-out-smooth), background-color 220ms var(--ease-out-smooth), transform 320ms var(--ease-spring), box-shadow 320ms var(--ease-out-smooth);
-    }
-
-    #thread-view.is-active .video-card {
-      animation: cardCascadeIn 460ms var(--ease-spring) both;
-      animation-delay: 160ms;
-    }
-
-    @media (hover: hover) {
-      .video-card:hover {
-        border-color: var(--border-hover);
-        background-color: var(--bg-surface-hover);
-        transform: translateY(-4px) scale(1.01);
-        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.36);
-      }
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background-color: #0e1115;
-      overflow: hidden;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .video-frame video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      background-color: #0e1115;
-      filter: blur(22px) saturate(0.75) brightness(0.72);
-      transform: scale(1.13);
-      transition:
-        filter 640ms var(--ease-out-smooth),
-        transform 700ms var(--ease-snappy);
-    }
-
-    .video-frame.is-revealed video {
-      filter: blur(0px) saturate(1) brightness(1);
-      transform: scale(1);
-      object-fit: contain;
-    }
-
-    @media (hover: hover) {
-      .video-card:hover .video-frame.is-revealed video {
-        transform: scale(1.04);
-      }
-    }
-
-    .video-veil {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at center, rgba(14, 17, 21, 0.18) 0%, rgba(14, 17, 21, 0.56) 100%),
-        linear-gradient(180deg, rgba(20, 24, 29, 0.16) 0%, rgba(14, 17, 21, 0.52) 100%);
-      opacity: 1;
-      clip-path: inset(0% 0% 0% 0%);
-      transition:
-        opacity 420ms var(--ease-out-smooth),
-        clip-path 580ms var(--ease-snappy),
-        background 220ms ease;
-      pointer-events: none;
-    }
-
-    @media (hover: hover) {
-      .video-frame:hover .video-veil {
-        background:
-          radial-gradient(circle at center, rgba(14, 17, 21, 0.12) 0%, rgba(14, 17, 21, 0.44) 100%),
-          linear-gradient(180deg, rgba(20, 24, 29, 0.12) 0%, rgba(14, 17, 21, 0.44) 100%);
-      }
-    }
-
-    .video-frame.is-revealed .video-veil {
-      opacity: 0;
-      clip-path: inset(0% 0% 100% 0%);
-    }
-
-    .video-veil__pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      background-color: rgba(20, 24, 29, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f4f6f9;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transform: translateY(0) scale(1);
-      transition:
-        transform 300ms var(--ease-spring),
-        background-color 180ms ease,
-        border-color 180ms ease,
-        box-shadow 220ms ease;
-    }
-
-    @media (hover: hover) {
-      .video-frame:hover .video-veil__pill {
-        transform: translateY(-3px) scale(1.05);
-        background-color: rgba(28, 33, 40, 0.96);
-        border-color: var(--border-hover);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-      }
-    }
-
-    .video-expand-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 3;
-      opacity: 0;
-      transform: translateY(-4px) scale(0.95);
-      background-color: rgba(20, 24, 29, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f4f6f9;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 6px 9px;
-      cursor: pointer;
-      pointer-events: none;
-      touch-action: manipulation;
-      transition: opacity 240ms var(--ease-out-smooth), background-color 150ms ease, border-color 150ms ease, transform 250ms var(--ease-spring);
-    }
-
-    .video-frame.is-revealed .video-expand-btn {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .video-expand-btn:hover {
-      background-color: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-2px) scale(1.04);
-    }
-
-    .video-expand-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Password modal */
-    #password-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 9998;
-      background-color: rgba(10, 12, 15, 0.86);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
-    }
-
-    #password-modal.is-open {
-      display: flex;
-      animation: modalBackdropIn 250ms var(--ease-out-smooth) both;
-    }
-
-    .password-box {
-      width: 100%;
-      max-width: 360px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
-      animation: modalCardPop 350ms var(--ease-spring) both;
-    }
-
-    .password-box.is-error {
-      border-color: rgba(248, 113, 113, 0.7);
-      animation: modalShake 380ms var(--ease-out-smooth);
-    }
-
-    .password-box__header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .password-box__title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #eef2f6;
-    }
-
-    .password-close-btn {
-      background-color: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 220ms var(--ease-spring);
-    }
-
-    .password-close-btn:hover {
-      background-color: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .password-close-btn:active {
-      transform: scale(0.94);
-    }
-
-    .password-input {
-      width: 100%;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 16px;
-      padding: 10px 11px;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 200ms ease;
-    }
-
-    .password-input:focus {
-      border-color: var(--border-hover);
-      background-color: #1a1f25;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06);
-    }
-
-    .password-error {
-      min-height: 15px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #f87171;
-    }
-
-    .password-submit-btn {
-      width: 100%;
-      min-height: 40px;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px 12px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background-color 160ms ease, border-color 160ms ease, transform 240ms var(--ease-spring);
-    }
-
-    .password-submit-btn:hover {
-      background-color: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
-
-    .password-submit-btn:active {
-      transform: scale(0.98);
-    }
-
     /* Custom overlay viewer (not browser fullscreen) */
     #custom-lightbox {
       position: fixed;
@@ -1363,7 +1443,7 @@
 
     @media (max-width: 680px) {
       .forum-wrapper {
-        padding: calc(14px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(52px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+        padding: calc(32px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(52px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
       }
       .thread-row__main {
         padding: 10px 12px;
@@ -1399,10 +1479,24 @@
       .stat-cell {
         flex: 1;
       }
+      .nitro-info-box {
+        padding: 18px 16px;
+      }
     }
   </style>
 </head>
 <body onselectstart="return false;" ondragstart="return false;">
+  <!-- Subtle interactive snowfall canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Handmade dark wire & twinkling Christmas lights draped at top edge -->
+  <div class="xmas-wire" aria-hidden="true">
+    <svg viewBox="0 0 1200 14" preserveAspectRatio="none">
+      <path d="M0,2 Q60,13 120,3 T240,3 T360,3 T480,3 T600,3 T720,3 T840,3 T960,3 T1080,3 T1200,2" fill="none" stroke="#2c2c2c" stroke-width="1.4" />
+    </svg>
+  </div>
+  <div class="xmas-lights" id="xmas-lights" aria-hidden="true"></div>
+
   <div id="browser-verify" role="status" aria-live="polite">
     <div class="verify-spinner" aria-hidden="true"></div>
     <div class="verify-title">Verifying your browser</div>
@@ -1418,7 +1512,16 @@
               <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
             </svg>
             <span class="section-bar__title">STICKY</span>
+            <!-- Tiny handmade holly accent -->
+            <svg width="16" height="13" viewBox="0 0 24 20" fill="none" aria-hidden="true" style="margin-left:2px;">
+              <path d="M11 10C7 6 3 7 1 10c3 2 6 3 10 0z" fill="#166534" stroke="#22c55e" stroke-width="0.9"/>
+              <path d="M13 10c4-4 8-3 10 0-3 2-6 3-10 0z" fill="#166534" stroke="#22c55e" stroke-width="0.9"/>
+              <circle cx="12" cy="11.5" r="2.2" fill="#ef4444"/>
+              <circle cx="10.2" cy="9.4" r="1.7" fill="#dc2626"/>
+              <circle cx="13.8" cy="9.4" r="1.7" fill="#dc2626"/>
+            </svg>
           </div>
+          <span class="xmas-holly-badge" aria-hidden="true">❄</span>
         </div>
 
         <section id="sticky-threads-list" class="thread-stack" aria-label="Sticky Threads"></section>
@@ -1442,17 +1545,16 @@
                   <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
               </button>
-              <img id="op-avatar" alt="Azez avatar" class="avatar-box" draggable="false" />
               <div>
                 <div class="thread-title-row">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
                     <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
                   </svg>
-                  <span id="thread-view-title">Anime</span>
+                  <span id="thread-view-title">Дешёвый годовой Nitro</span>
                 </div>
                 <div class="thread-sub-row">
                   <span>by</span>
-                  <span class="author-glow-pink" id="thread-view-author">Azez</span>
+                  <span class="author-glow-pink" id="thread-view-author">Иллитид</span>
                 </div>
               </div>
             </div>
@@ -1471,353 +1573,27 @@
 
         <div class="section-bar section-bar--thread" style="margin-top: 0;">
           <div class="section-bar__left">
-            <span class="section-bar__title">PICTURES</span>
+            <span class="section-bar__title">ИНФОРМАЦИЯ</span>
           </div>
         </div>
 
-        <section class="media-grid" aria-label="Pictures">
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576678908894384409/image.png?ex=6b0dcc29&is=6b0c7aa9&hm=87293916810588b080806f6cc710fbf65840ffe4495b672acfebb3e3fcc5bc77&format=webp&quality=lossless&width=640&height=400"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576679159315300522/image.png?ex=6b0dcc64&is=6b0c7ae4&hm=beb15e39be3631305617d807e771790e3f9b2153c1e66cf1b5441008f58e523c&format=webp&quality=lossless&width=1024&height=640"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576679729954562169/image.png?ex=6b0dccec&is=6b0c7b6c&hm=a0cabbc880f5bc10e82622dbbf27022f9f93b95d49635a0e908cc060db69fec5&format=webp&quality=lossless&width=1024&height=642"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576679970250694866/image.png?ex=6b0dcd26&is=6b0c7ba6&hm=329126747460a4828a4528a733209f312ffa041a84c6fb6cba8a46c75bc0926e&format=webp&quality=lossless&width=1024&height=636"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576679970623725730/image.png?ex=6b0dcd26&is=6b0c7ba6&hm=abcf396cd79c0de2fa1ac4ff3b9e5e0f8a4e951401f6ec1d369d54870624eca2&format=webp&quality=lossless&width=1024&height=639"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576680503254458408/image.png?ex=6b0dcda5&is=6b0c7c25&hm=5d37672dc41ff13ccf538f4a7eced404834767ce9130156c0f41540945874db7&format=webp&quality=lossless&width=1024&height=638"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576680503728152726/image.png?ex=6b0dcda5&is=6b0c7c25&hm=a005b547f691a433388d12fe192a52f2ce0f0c0cafd25ab61ab3c9976c6f59ef&format=webp&quality=lossless&width=1024&height=641"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576680504235790426/image.png?ex=6b0dcda5&is=6b0c7c25&hm=512891ad830d9ba07e2b8e21c4cc5131860933e70adb1286af650bf069a8c2ce&format=webp&quality=lossless&width=1024&height=643"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576680504713805995/image.png?ex=6b0dcda5&is=6b0c7c25&hm=3628bc3b4c52303ad933da6f97b639964c8938c3cf0d300024d2837083c7d760&format=webp&quality=lossless&width=1024&height=641"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576680808369098762/image.png?ex=6b0dcdee&is=6b0c7c6e&hm=d205d8e4184ee7cbddc06e4ae0c1969c52ca68699fcf2ba97fb3fb362b7140ab&format=webp&quality=lossless&width=1024&height=633"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576680832070979724/image.png?ex=6b0dcdf3&is=6b0c7c73&hm=6851217ea61ebfeb04a2d0accc668b48a1200f37d936c1daba56b5dff96a9ab3&format=webp&quality=lossless&width=1024&height=639"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576680849947230228/image.png?ex=6b0dcdf7&is=6b0c7c77&hm=11c3a335e6afea468488dd2a32581607b7f3cd8010552cca5c3a2a71e553e5a5&format=webp&quality=lossless&width=640&height=400"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681232308117594/image.png?ex=6b0dce53&is=6b0c7cd3&hm=dd11b60f414a0f5a505aed29dfb19f6c38f3e2018d84d1035f666fdd7bb224a6&format=webp&quality=lossless&width=1024&height=645"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681232861896894/image.png?ex=6b0dce53&is=6b0c7cd3&hm=25de4e1712dc655a5dc479cd74fe712c2ac36336630295240938f99f4e5db645&format=webp&quality=lossless&width=1024&height=637"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681233285382215/image.png?ex=6b0dce53&is=6b0c7cd3&hm=d6acd935c34c797b89eb14e278729bc22d99324e72ec9a1f31e7d1d2a4488326&format=webp&quality=lossless&width=1024&height=639"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681233751220234/image.png?ex=6b0dce53&is=6b0c7cd3&hm=f231773582be04261e499f39b36c625a34ea49fec0853b511fd9df5b47caf154&format=webp&quality=lossless&width=1024&height=642"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681234233557190/image.png?ex=6b0dce53&is=6b0c7cd3&hm=91ebb113b27e65010c42cd00840ce62515b64c12774439c8c49df02dce0beeb2&format=webp&quality=lossless&width=1024&height=638"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681234636087396/image.png?ex=6b0dce53&is=6b0c7cd3&hm=5fa2df359bc78dbe834801ff9b79143c1d7db374300ba42145206500775efd46&format=webp&quality=lossless&width=768&height=585"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681235265364189/image.png?ex=6b0dce53&is=6b0c7cd3&hm=c999a4ba16d98d7dc30930a13034114185873f86e61fbafc956709a2c65b41b5&format=webp&quality=lossless&width=1024&height=639"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681236192165979/image.png?ex=6b0dce54&is=6b0c7cd4&hm=6c806ae6414f2b51eb152d5c3abbd7ca73aa75eb9c139077d0d34455719b1679&format=webp&quality=lossless"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681235651231826/image.png?ex=6b0dce53&is=6b0c7cd3&hm=cc941e27235ff8dcda8f31b42afb26e334355f2ef6ebf2fe7f52bf4530e752c2&format=webp&quality=lossless"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681725449343147/image.png?ex=6b0dcec8&is=6b0c7d48&hm=dc81dfd3accd0446d8cfc4b67d3109a5c0b4a3bc4c25fb583132e3f7f6d72e73&format=webp&quality=lossless"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-frame">
-              <img
-                src="https://media.discordapp.net/attachments/1572249517531594854/1576681725894074408/image.png?ex=6b0dcec8&is=6b0c7d48&hm=8c30f8d7e34cba9acdd8627c7e09647ad6bc4ef197a3f2d93b9ee7178daeb4e6&format=webp&quality=lossless&width=1024&height=641"
-                alt=""
-                draggable="false"
-              />
-              <div class="media-veil" aria-hidden="true">
-                <span class="media-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
-        </section>
-
-        <div class="section-bar section-bar--video">
-          <div class="section-bar__left">
-            <span class="section-bar__title">VIDEO</span>
+        <section class="nitro-info-box" aria-label="Информация о заказе">
+          <div class="nitro-price">15$.</div>
+          <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
+          <div class="nitro-tg-row">
+            <a href="https://t.me/illicited" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+              https://t.me/illicited
+            </a>
+            <button type="button" class="nitro-copy-btn" data-copy="https://t.me/illicited">
+              Copy
+            </button>
           </div>
-        </div>
-
-        <section class="video-grid" aria-label="Video">
-          <article class="video-card">
-            <div class="video-frame">
-              <video
-                src="https://www.image2url.com/r2/default/videos/1795982247023-6550d564-1f1d-4078-94cc-1eadaa79073b.mp4"
-                playsinline
-                preload="metadata"
-              ></video>
-              <button type="button" class="video-expand-btn" title="Full screen">Full screen</button>
-              <div class="video-veil" aria-hidden="true">
-                <span class="video-veil__pill">Click to reveal</span>
-              </div>
-            </div>
-          </article>
+          <p class="nitro-text">
+            Отправьте оплату, и я приобрету подписку с помощью банковской карты и подарю её непосредственно на ваш аккаунт.
+          </p>
         </section>
       </div>
     </main>
-  </div>
-
-  <!-- Password modal -->
-  <div id="password-modal" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
-    <form id="password-form" class="password-box">
-      <div class="password-box__header">
-        <span id="password-modal-title" class="password-box__title">ENTER PASSWORD</span>
-        <button type="button" id="password-close-btn" class="password-close-btn">Close</button>
-      </div>
-      <input
-        type="password"
-        id="password-input"
-        class="password-input"
-        placeholder="Password"
-        autocomplete="off"
-      />
-      <div id="password-error" class="password-error" aria-live="polite"></div>
-      <button type="submit" id="password-submit-btn" class="password-submit-btn">Unlock</button>
-    </form>
   </div>
 
   <!-- Custom overlay modal -->
@@ -1857,9 +1633,116 @@
 
   <script>
     (function () {
+      /* ==================== CHRISTMAS LIGHTS STRING ==================== */
+      const lightsContainer = document.getElementById('xmas-lights');
+      const bulbColors = ['red', 'green', 'gold', 'ice'];
+      const bulbCount = window.innerWidth < 680 ? 18 : 34;
+      for (let i = 0; i < bulbCount; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'xmas-bulb-wrap';
+        const cap = document.createElement('div');
+        cap.className = 'xmas-bulb-cap';
+        const bulb = document.createElement('div');
+        bulb.className = `xmas-bulb xmas-bulb--${bulbColors[i % bulbColors.length]}`;
+        bulb.style.animationDelay = `${(i * 0.27) % 2.6}s`;
+        wrap.appendChild(cap);
+        wrap.appendChild(bulb);
+        lightsContainer.appendChild(wrap);
+      }
+
+      /* ==================== INTERACTIVE SNOWFALL CANVAS ==================== */
+      const snowCanvas = document.getElementById('snow-canvas');
+      const sCtx = snowCanvas.getContext('2d');
+      let snowW = window.innerWidth;
+      let snowH = window.innerHeight;
+      let mouseX = -9999;
+      let mouseY = -9999;
+      const flakes = [];
+      const FLAKE_COUNT = window.innerWidth < 680 ? 38 : 72;
+
+      function resizeSnow() {
+        snowW = window.innerWidth;
+        snowH = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        snowCanvas.width = snowW * dpr;
+        snowCanvas.height = snowH * dpr;
+        snowCanvas.style.width = `${snowW}px`;
+        snowCanvas.style.height = `${snowH}px`;
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createFlake(randomY) {
+        return {
+          x: Math.random() * snowW,
+          y: randomY ? Math.random() * snowH : -10 - Math.random() * 40,
+          r: Math.random() * 2.1 + 0.7,
+          speedY: Math.random() * 0.65 + 0.25,
+          drift: Math.random() * 0.35 - 0.175,
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.45 + 0.2,
+          vx: 0,
+          vy: 0
+        };
+      }
+
+      for (let i = 0; i < FLAKE_COUNT; i++) {
+        flakes.push(createFlake(true));
+      }
+
+      window.addEventListener('resize', resizeSnow);
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      }, { passive: true });
+      window.addEventListener('mouseleave', () => {
+        mouseX = -9999;
+        mouseY = -9999;
+      });
+
+      function renderSnow() {
+        sCtx.clearRect(0, 0, snowW, snowH);
+        const now = performance.now() * 0.001;
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          const dx = f.x - mouseX;
+          const dy = f.y - mouseY;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 11000 && distSq > 1) {
+            const dist = Math.sqrt(distSq);
+            const force = (105 - dist) / 105;
+            f.vx += (dx / dist) * force * 0.16;
+            f.vy += (dy / dist) * force * 0.16;
+          }
+          f.vx *= 0.94;
+          f.vy *= 0.94;
+
+          f.x += f.drift + Math.sin(now * 0.7 + f.phase) * 0.28 + f.vx;
+          f.y += f.speedY + f.vy;
+
+          if (f.y > snowH + 12) {
+            flakes[i] = createFlake(false);
+          } else if (f.x < -12) {
+            f.x = snowW + 10;
+          } else if (f.x > snowW + 12) {
+            f.x = -10;
+          }
+
+          sCtx.beginPath();
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(235, 244, 255, ${f.alpha})`;
+          sCtx.fill();
+        }
+        requestAnimationFrame(renderSnow);
+      }
+
+      resizeSnow();
+      renderSnow();
+
+      /* ==================== ORIGINAL FORUM LOGIC ==================== */
       document.addEventListener('selectstart', (e) => {
-        if (e.target && e.target.id === 'password-input') return;
-        e.preventDefault();
+        if (!e.target.closest('.nitro-info-box')) {
+          e.preventDefault();
+        }
       });
       document.addEventListener('dragstart', (e) => e.preventDefault());
 
@@ -1867,7 +1750,6 @@
       const VERIFY_COOLDOWN_MS = VERIFY_COOLDOWN_HOURS * 60 * 60 * 1000;
       const VERIFY_STORAGE_KEY = 'illicit_last_browser_verify';
       const PERSIST_STORAGE_KEY = 'illicit_persisted_state_v1';
-      const POST_PASSWORD = 'Juicer';
 
       const browserVerify = document.getElementById('browser-verify');
       const mainSite = document.getElementById('main-site');
@@ -1903,7 +1785,6 @@
 
       let clientIpKey = 'local';
       let persistedStore = {
-        unlocked: false,
         byIp: {}
       };
 
@@ -1929,7 +1810,6 @@
           const parsed = JSON.parse(rawLocal);
           if (parsed && typeof parsed === 'object') {
             persistedStore = {
-              unlocked: Boolean(parsed.unlocked),
               byIp: parsed.byIp && typeof parsed.byIp === 'object' ? parsed.byIp : {}
             };
           }
@@ -1938,7 +1818,6 @@
 
       const cookieFallback = readCookieState();
       if (cookieFallback && typeof cookieFallback === 'object') {
-        if (cookieFallback.unlocked) persistedStore.unlocked = true;
         if (cookieFallback.byIp && typeof cookieFallback.byIp === 'object') {
           Object.assign(persistedStore.byIp, cookieFallback.byIp);
         }
@@ -2093,18 +1972,6 @@
       const stickyContainer = document.getElementById('sticky-threads-list');
       const normalContainer = document.getElementById('normal-threads-list');
 
-      const passwordModal = document.getElementById('password-modal');
-      const passwordForm = document.getElementById('password-form');
-      const passwordModalTitle = document.getElementById('password-modal-title');
-      const passwordBox = passwordForm ? passwordForm.querySelector('.password-box') : null;
-      const passwordInput = document.getElementById('password-input');
-      const passwordError = document.getElementById('password-error');
-      const passwordSubmitBtn = document.getElementById('password-submit-btn');
-      const passwordCloseBtn = document.getElementById('password-close-btn');
-
-      let pendingThread = null;
-      let isUnlocked = Boolean(persistedStore.unlocked);
-
       const PIN_SVG = `
         <svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" style="flex-shrink:0;" aria-hidden="true">
           <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
@@ -2120,12 +1987,10 @@
       const SIMPLE_PFP_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
           <rect width="64" height="64" fill="#2b313a"/>
-          <circle cx="32" cy="24" r="10" fill="#94a0ae"/>
-          <path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#94a0ae"/>
+          <circle cx="32" cy="24" r="10" fill="#999999"/>
+          <path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#999999"/>
         </svg>
       `)}`;
-
-      document.getElementById('op-avatar').src = SIMPLE_PFP_SVG;
 
       const DARK_EDGY_WORDS = [
         'grim', 'void', 'dusk', 'hex', 'ash', 'rot', 'bleed', 'ghoul', 'abyss', 'crypt',
@@ -2177,13 +2042,12 @@
         const commentList = Array.isArray(thread.comments) ? thread.comments : [];
         const replyCount = commentList.length > 0 ? commentList.length : Number(thread.replies || 0);
         const viewTitleEl = document.getElementById('thread-view-title');
-        viewTitleEl.textContent = thread.title || 'Anime';
+        viewTitleEl.textContent = thread.title || 'Дешёвый годовой Nitro';
         const authorEl = document.getElementById('thread-view-author');
-        authorEl.textContent = thread.author || 'Azez';
+        authorEl.textContent = thread.author || 'Иллитид';
         authorEl.className = thread.glowPink ? 'author-glow-pink' : 'author-name';
         document.getElementById('thread-view-replies').textContent = String(replyCount);
         document.getElementById('thread-view-time').textContent = thread.timestamp || '4/17/2025';
-        document.getElementById('op-avatar').src = thread.avatar || SIMPLE_PFP_SVG;
 
         applySavedMediaState();
         listingView.classList.add('is-hidden');
@@ -2204,58 +2068,9 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function openPasswordPrompt(thread) {
-        if (isUnlocked) {
-          showThreadView(thread);
-          return;
-        }
-        pendingThread = thread;
-        passwordModalTitle.textContent = 'ENTER PASSWORD';
-        passwordInput.placeholder = 'Password';
-        passwordSubmitBtn.textContent = 'Unlock';
-        passwordError.textContent = '';
-        if (passwordBox) passwordBox.classList.remove('is-error');
-        passwordInput.value = '';
-        passwordModal.classList.remove('is-open');
-        void passwordModal.offsetWidth;
-        passwordModal.classList.add('is-open');
-        setTimeout(() => passwordInput.focus(), 30);
+      function openThread(thread) {
+        showThreadView(thread);
       }
-
-      function closePasswordPrompt() {
-        passwordModal.classList.remove('is-open');
-        if (passwordBox) passwordBox.classList.remove('is-error');
-        pendingThread = null;
-        passwordError.textContent = '';
-        passwordInput.value = '';
-      }
-
-      passwordCloseBtn.addEventListener('click', closePasswordPrompt);
-      passwordModal.addEventListener('click', (e) => {
-        if (e.target === passwordModal) closePasswordPrompt();
-      });
-
-      passwordForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (passwordInput.value === POST_PASSWORD) {
-          isUnlocked = true;
-          persistedStore.unlocked = true;
-          savePersistedStore();
-          const targetThread = pendingThread;
-          closePasswordPrompt();
-          if (targetThread) {
-            showThreadView(targetThread);
-          }
-        } else {
-          passwordError.textContent = 'Incorrect password.';
-          if (passwordBox) {
-            passwordBox.classList.remove('is-error');
-            void passwordBox.offsetWidth;
-            passwordBox.classList.add('is-error');
-          }
-          passwordInput.focus();
-        }
-      });
 
       backToListingBtn.addEventListener('click', showListingView);
 
@@ -2266,9 +2081,8 @@
         const row = document.createElement('div');
         row.className = 'thread-row';
 
-        const targetUrl = thread.url || '#thread-anime';
+        const targetUrl = thread.url || '#thread-nitro';
         const safeAuthor = escapeHtml(thread.author || 'Anonymous');
-        const avatarUrl = thread.avatar || SIMPLE_PFP_SVG;
 
         let prefixHtml = '';
         if (thread.pinned) prefixHtml += PIN_SVG;
@@ -2283,17 +2097,10 @@
 
         row.innerHTML = `
           <a href="${escapeHtml(targetUrl)}" class="thread-row__main" draggable="false">
-            <img
-              src="${escapeHtml(avatarUrl)}"
-              alt="${safeAuthor} avatar"
-              class="thread-avatar"
-              draggable="false"
-              onerror="this.src='${SIMPLE_PFP_SVG}'"
-            />
             <div class="thread-content">
               <div class="thread-title-line">
                 ${prefixHtml}
-                <span class="thread-title-text">${escapeHtml(thread.title || 'Anime')}</span>
+                <span class="thread-title-text">${escapeHtml(thread.title || 'Дешёвый годовой Nitro')}</span>
               </div>
               <div class="thread-meta-line">
                 <span>by</span>
@@ -2319,15 +2126,14 @@
         panel.className = 'replies-panel';
         panel.innerHTML = `
           <div class="locked-comments-box">
-            <span class="locked-comments-box__title">Comments restricted to verified IPs</span>
-            <span class="locked-comments-box__meta">${replyCount} comments</span>
+            <span class="locked-comments-box__title">Comments could not be loaded at this time. Please try refreshing the page or check your connection.</span>
           </div>
         `;
 
         const mainLink = row.querySelector('.thread-row__main');
         mainLink.addEventListener('click', (e) => {
           e.preventDefault();
-          openPasswordPrompt(thread);
+          openThread(thread);
         });
 
         const commentsBtn = row.querySelector('.thread-row__replies');
@@ -2392,18 +2198,17 @@
 
       window.ForumUI.addThread({
         section: 'sticky',
-        title: 'Anime',
-        author: 'Azez',
+        title: 'Дешёвый годовой Nitro',
+        author: 'Иллитид',
         avatar: SIMPLE_PFP_SVG,
         glowPink: true,
         replies: fakeComments.length,
         comments: fakeComments,
         timestamp: '4/17/2025',
-        url: '#thread-anime'
+        url: '#thread-nitro'
       });
 
       const lightbox = document.getElementById('custom-lightbox');
-      const lightboxBox = document.getElementById('lightbox-box');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxVideo = document.getElementById('lightbox-video');
       const lightboxClose = document.getElementById('lightbox-close');
@@ -2445,7 +2250,6 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeCustomFullscreen();
-          closePasswordPrompt();
           hideContextMenu();
         }
       });
@@ -2599,6 +2403,30 @@
 
       applySavedMediaState();
     })();
+
+    // Copy button using execCommand fallback for iframe compatibility
+    document.querySelectorAll('.nitro-copy-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const text = button.dataset.copy;
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+          const oldText = button.textContent;
+          button.textContent = 'Copied';
+          button.classList.add('is-copied');
+          setTimeout(() => {
+            button.textContent = oldText;
+            button.classList.remove('is-copied');
+          }, 1400);
+        } catch (_) {}
+      });
+    });
   </script>
 </body>
 </html>
