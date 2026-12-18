@@ -90,16 +90,6 @@
     }
 
     /* ==================== CHRISTMAS DECORATIONS ==================== */
-    #snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.9;
-    }
-
     .xmas-lights {
       position: fixed;
       top: 0;
@@ -1486,9 +1476,6 @@
   </style>
 </head>
 <body onselectstart="return false;" ondragstart="return false;">
-  <!-- Subtle interactive snowfall canvas -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
-
   <!-- Handmade dark wire & twinkling Christmas lights draped at top edge -->
   <div class="xmas-wire" aria-hidden="true">
     <svg viewBox="0 0 1200 14" preserveAspectRatio="none">
@@ -1550,7 +1537,7 @@
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
                     <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
                   </svg>
-                  <span id="thread-view-title">Дешёвый годовой Nitro</span>
+                  <span id="thread-view-title">1 месяц Nitro — ссылка-подарок</span>
                 </div>
                 <div class="thread-sub-row">
                   <span>by</span>
@@ -1578,18 +1565,18 @@
         </div>
 
         <section class="nitro-info-box" aria-label="Информация о заказе">
-          <div class="nitro-price">15$.</div>
+          <div class="nitro-price">$4.75</div>
           <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
           <div class="nitro-tg-row">
-            <a href="https://t.me/illicited" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
-              https://t.me/illicited
+            <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+              Contact Me
             </a>
-            <button type="button" class="nitro-copy-btn" data-copy="https://t.me/illicited">
-              Copy
-            </button>
           </div>
           <p class="nitro-text">
-            Отправьте оплату, и я приобрету подписку с помощью банковской карты и подарю её непосредственно на ваш аккаунт.
+            Отправьте оплату, и я приобрету подписку с помощью банковской карты и отправлю её в подарок прямо на ваш аккаунт.
+          </p>
+          <p class="nitro-text">
+            Гарантия 5 дней от возврата платежа банком.
           </p>
         </section>
       </div>
@@ -1649,94 +1636,6 @@
         wrap.appendChild(bulb);
         lightsContainer.appendChild(wrap);
       }
-
-      /* ==================== INTERACTIVE SNOWFALL CANVAS ==================== */
-      const snowCanvas = document.getElementById('snow-canvas');
-      const sCtx = snowCanvas.getContext('2d');
-      let snowW = window.innerWidth;
-      let snowH = window.innerHeight;
-      let mouseX = -9999;
-      let mouseY = -9999;
-      const flakes = [];
-      const FLAKE_COUNT = window.innerWidth < 680 ? 38 : 72;
-
-      function resizeSnow() {
-        snowW = window.innerWidth;
-        snowH = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        snowCanvas.width = snowW * dpr;
-        snowCanvas.height = snowH * dpr;
-        snowCanvas.style.width = `${snowW}px`;
-        snowCanvas.style.height = `${snowH}px`;
-        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function createFlake(randomY) {
-        return {
-          x: Math.random() * snowW,
-          y: randomY ? Math.random() * snowH : -10 - Math.random() * 40,
-          r: Math.random() * 2.1 + 0.7,
-          speedY: Math.random() * 0.65 + 0.25,
-          drift: Math.random() * 0.35 - 0.175,
-          phase: Math.random() * Math.PI * 2,
-          alpha: Math.random() * 0.45 + 0.2,
-          vx: 0,
-          vy: 0
-        };
-      }
-
-      for (let i = 0; i < FLAKE_COUNT; i++) {
-        flakes.push(createFlake(true));
-      }
-
-      window.addEventListener('resize', resizeSnow);
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-      }, { passive: true });
-      window.addEventListener('mouseleave', () => {
-        mouseX = -9999;
-        mouseY = -9999;
-      });
-
-      function renderSnow() {
-        sCtx.clearRect(0, 0, snowW, snowH);
-        const now = performance.now() * 0.001;
-        for (let i = 0; i < flakes.length; i++) {
-          const f = flakes[i];
-          const dx = f.x - mouseX;
-          const dy = f.y - mouseY;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 11000 && distSq > 1) {
-            const dist = Math.sqrt(distSq);
-            const force = (105 - dist) / 105;
-            f.vx += (dx / dist) * force * 0.16;
-            f.vy += (dy / dist) * force * 0.16;
-          }
-          f.vx *= 0.94;
-          f.vy *= 0.94;
-
-          f.x += f.drift + Math.sin(now * 0.7 + f.phase) * 0.28 + f.vx;
-          f.y += f.speedY + f.vy;
-
-          if (f.y > snowH + 12) {
-            flakes[i] = createFlake(false);
-          } else if (f.x < -12) {
-            f.x = snowW + 10;
-          } else if (f.x > snowW + 12) {
-            f.x = -10;
-          }
-
-          sCtx.beginPath();
-          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          sCtx.fillStyle = `rgba(235, 244, 255, ${f.alpha})`;
-          sCtx.fill();
-        }
-        requestAnimationFrame(renderSnow);
-      }
-
-      resizeSnow();
-      renderSnow();
 
       /* ==================== ORIGINAL FORUM LOGIC ==================== */
       document.addEventListener('selectstart', (e) => {
@@ -2042,7 +1941,7 @@
         const commentList = Array.isArray(thread.comments) ? thread.comments : [];
         const replyCount = commentList.length > 0 ? commentList.length : Number(thread.replies || 0);
         const viewTitleEl = document.getElementById('thread-view-title');
-        viewTitleEl.textContent = thread.title || 'Дешёвый годовой Nitro';
+        viewTitleEl.textContent = thread.title || '1 месяц Nitro — ссылка-подарок';
         const authorEl = document.getElementById('thread-view-author');
         authorEl.textContent = thread.author || 'Иллитид';
         authorEl.className = thread.glowPink ? 'author-glow-pink' : 'author-name';
@@ -2100,7 +1999,7 @@
             <div class="thread-content">
               <div class="thread-title-line">
                 ${prefixHtml}
-                <span class="thread-title-text">${escapeHtml(thread.title || 'Дешёвый годовой Nitro')}</span>
+                <span class="thread-title-text">${escapeHtml(thread.title || '1 месяц Nitro — ссылка-подарок')}</span>
               </div>
               <div class="thread-meta-line">
                 <span>by</span>
@@ -2198,7 +2097,7 @@
 
       window.ForumUI.addThread({
         section: 'sticky',
-        title: 'Дешёвый годовой Nitro',
+        title: '1 месяц Nitro — ссылка-подарок',
         author: 'Иллитид',
         avatar: SIMPLE_PFP_SVG,
         glowPink: true,
