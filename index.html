@@ -1,30 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Telegram — Illicit</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
-  <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
-
-  <!-- Open Graph / Discord / Telegram Embeds -->
-  <meta property="og:type" content="website" />
+  <title>Illicit</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
   <meta property="og:site_name" content="Illicit" />
-  <meta property="og:url" content="https://illicit.me/telegram/" />
-  <meta property="og:title" content="List your telegram username for sale." />
-  <meta property="og:description" content="will sale instantly sell us your telegram username simple and fast" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
-  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
-
-  <!-- Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://illicit.me/" />
+  <meta property="og:title" content="Illicit – Digital Forums" />
+  <meta property="og:description" content="Connect. Trade. Discover." />
+  <meta property="og:image" content="https://illicit.me/favicon.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="List your telegram username for sale." />
-  <meta name="twitter:description" content="will sale instantly sell us your telegram username simple and fast" />
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png" />
-  <meta name="theme-color" content="#3b82f6" />
-
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -32,22 +20,22 @@
     :root {
       --bg-page: #151515;
       --bg-surface: #202020;
-      --bg-surface-hover: #272727;
+      --bg-surface-hover: #292929;
       --bg-elevated: #191919;
       --border-subtle: #353535;
-      --border-hover: #525252;
-      --accent-blue: #3b82f6;
-      --accent-blue-hover: #2563eb;
-      --accent-blue-soft: rgba(59, 130, 246, 0.14);
-      --accent-green: #22c55e;
-      --accent-red: #ef4444;
+      --border-hover: #555555;
       --text-primary: #f4f6f9;
       --text-secondary: #b8b8b8;
       --text-muted: #888888;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+      --accent-green: #22c55e;
+      --accent-pink: #ff85c0;
       --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
       --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-silk: cubic-bezier(0.2, 0.9, 0.3, 1);
+      --scrollbar-track: #111111;
+      --scrollbar-thumb: #383838;
+      --scrollbar-thumb-hover: #505050;
       --xmas-red: #ef4444;
       --xmas-green: #22c55e;
       --xmas-gold: #f59e0b;
@@ -56,19 +44,56 @@
 
     * {
       box-sizing: border-box;
+      border-radius: 0 !important;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
 
-    html, body {
+    *::selection,
+    *::-moz-selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      transition: background 200ms var(--ease-out-smooth);
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb-hover);
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
       margin: 0;
       padding: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--bg-page);
+      background-color: var(--bg-page);
       color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
     }
 
     /* ==================== CHRISTMAS DECORATIONS ==================== */
@@ -182,14 +207,48 @@
       }
     }
 
-    @keyframes pageSlideIn {
+    @keyframes cardSweep {
+      0% {
+        transform: translateX(-120%) skewX(-18deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.55;
+      }
+      80% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateX(260%) skewX(-18deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes hollyFloat {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    /* ==================== ORIGINAL KEYFRAMES ==================== */
+    @keyframes modalBackdropIn {
       0% {
         opacity: 0;
-        transform: translateY(28px) scale(0.985);
+        backdrop-filter: blur(0px);
       }
-      70% {
+      100% {
         opacity: 1;
-        transform: translateY(-2px) scale(1.003);
+        backdrop-filter: blur(8px);
+      }
+    }
+
+    @keyframes modalCardPop {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.93);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.012);
       }
       100% {
         opacity: 1;
@@ -197,65 +256,430 @@
       }
     }
 
-    @keyframes navSlideIn {
+    @keyframes viewSwapIn {
       0% {
         opacity: 0;
-        transform: translateX(-18px);
+        transform: translateY(16px) scale(0.984);
       }
       100% {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    .top-nav {
+    @keyframes cardCascadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.955);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.008);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      38% { transform: scale(1.38) rotate(-10deg); }
+      72% { transform: scale(0.92) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes barSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes rowEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+      }
+      75% {
+        opacity: 1;
+        transform: translateY(-1px) scale(1.004);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes panelExpand {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px) scaleY(0.88);
+        transform-origin: top center;
+      }
+      75% {
+        opacity: 1;
+        transform: translateY(1px) scaleY(1.012);
+        transform-origin: top center;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+        transform-origin: top center;
+      }
+    }
+
+    @keyframes modalShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px); }
+      36% { transform: translateX(9px); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(6px); }
+      90% { transform: translateX(-2px); }
+    }
+
+    @keyframes ctxMenuPop {
+      0% {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.91);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(1px) scale(1.012);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes verifySpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes kunoNameGlow {
+      0% {
+        color: #ff85c0;
+        text-shadow:
+          0 0 6px rgba(255, 105, 180, 0.72),
+          0 0 13px rgba(255, 45, 149, 0.45);
+      }
+      100% {
+        color: #ffc2e2;
+        text-shadow:
+          0 0 9px rgba(255, 133, 192, 1),
+          0 0 19px rgba(255, 45, 149, 0.82),
+          0 0 28px rgba(244, 114, 182, 0.48);
+      }
+    }
+
+    @keyframes darkRedBlackGlow {
+      0% {
+        background-position: 0% 50%;
+        text-shadow:
+          0 0 6px rgba(220, 38, 38, 0.85),
+          0 0 14px rgba(127, 29, 29, 0.75),
+          0 1px 2px rgba(0, 0, 0, 0.95);
+        filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.45));
+      }
+      50% {
+        background-position: 100% 50%;
+        text-shadow:
+          0 0 10px rgba(239, 68, 68, 1),
+          0 0 22px rgba(185, 28, 28, 0.9),
+          0 0 32px rgba(0, 0, 0, 0.95);
+        filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.7));
+      }
+      100% {
+        background-position: 0% 50%;
+        text-shadow:
+          0 0 6px rgba(220, 38, 38, 0.85),
+          0 0 14px rgba(127, 29, 29, 0.75),
+          0 1px 2px rgba(0, 0, 0, 0.95);
+        filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.45));
+      }
+    }
+
+    @keyframes adminGreenBlackLightning {
+      0% {
+        background-position: 0% 50%;
+        text-shadow:
+          0 0 7px rgba(34, 197, 94, 0.95),
+          0 0 16px rgba(22, 163, 74, 0.8),
+          0 1px 2px rgba(0, 0, 0, 0.98);
+        filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.65));
+      }
+      22% {
+        background-position: 55% 50%;
+        text-shadow:
+          0 0 14px rgba(134, 239, 172, 1),
+          0 0 26px rgba(34, 197, 94, 0.95),
+          0 0 38px rgba(0, 0, 0, 0.98);
+        filter: drop-shadow(0 0 14px rgba(74, 222, 128, 0.95));
+      }
+      38% {
+        background-position: 45% 50%;
+        text-shadow:
+          0 0 5px rgba(21, 128, 61, 0.75),
+          0 0 10px rgba(0, 0, 0, 0.95);
+        filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.35));
+      }
+      56% {
+        background-position: 100% 50%;
+        text-shadow:
+          0 0 16px rgba(187, 247, 208, 1),
+          0 0 30px rgba(34, 197, 94, 1),
+          0 0 42px rgba(20, 83, 45, 0.95);
+        filter: drop-shadow(0 0 16px rgba(134, 239, 172, 1));
+      }
+      100% {
+        background-position: 0% 50%;
+        text-shadow:
+          0 0 7px rgba(34, 197, 94, 0.95),
+          0 0 16px rgba(22, 163, 74, 0.8),
+          0 1px 2px rgba(0, 0, 0, 0.98);
+        filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.65));
+      }
+    }
+
+    @keyframes lightningBoltFlash {
+      0%, 19%, 21%, 23%, 54%, 56%, 100% {
+        opacity: 0.35;
+        transform: scale(0.92);
+        filter: drop-shadow(0 0 2px rgba(74, 222, 128, 0.4));
+      }
+      20%, 22%, 55% {
+        opacity: 1;
+        transform: scale(1.22);
+        filter: drop-shadow(0 0 9px rgba(134, 239, 172, 1));
+      }
+    }
+
+    /* Browser verification screen */
+    #browser-verify {
       position: fixed;
-      top: 16px;
-      left: 18px;
-      z-index: 20;
-      animation: navSlideIn 480ms var(--ease-snappy) both;
-    }
-
-    .back-forums-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 7px 12px;
-      transition: color 180ms var(--ease-out), background 180ms var(--ease-out), border-color 180ms var(--ease-out);
-    }
-
-    .back-forums-link:hover {
-      color: #ffffff;
-      background: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-    }
-
-    .shell {
-      min-height: 100dvh;
+      inset: 0;
+      z-index: 9999;
+      background-color: #0b0d10;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 64px 18px 44px;
+      gap: 14px;
+      padding: 20px;
+      opacity: 1;
+      transition: opacity 440ms var(--ease-out-smooth), transform 480ms var(--ease-snappy);
     }
 
-    .card {
-      width: 100%;
-      max-width: 560px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    #browser-verify.is-fading {
+      opacity: 0;
+      transform: scale(1.035);
+      pointer-events: none;
+    }
+
+    #browser-verify.is-hidden {
+      display: none;
+    }
+
+    .verify-spinner {
       position: relative;
-      overflow: hidden;
-      animation: pageSlideIn 560ms var(--ease-snappy) both;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-top-color: #ffffff;
+      border-radius: 50% !important;
+      animation: verifySpin 0.72s cubic-bezier(0.4, 0.15, 0.6, 0.85) infinite;
+      margin-bottom: 4px;
     }
 
-    .card::before {
+    .verify-spinner::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50% !important;
+      animation: pulseRing 1.4s var(--ease-out-smooth) infinite;
+    }
+
+    .verify-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .verify-sub {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #9ca3af;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    /* Main site wrapper */
+    #main-site {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(14px) scale(0.992);
+      transition: opacity 500ms var(--ease-out-smooth), transform 540ms var(--ease-snappy);
+    }
+
+    #main-site.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .forum-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: calc(36px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
+    }
+
+    .top-warning-strip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      background-color: var(--bg-elevated);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      border-left: 3px solid var(--xmas-gold);
+      padding: 8px 13px;
+      margin-bottom: 10px;
+      color: #e5e7eb;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      animation: barSlideIn 380ms var(--ease-snappy) both;
+      transition: border-color 200ms var(--ease-out-smooth), background-color 200ms var(--ease-out-smooth);
+    }
+
+    .top-warning-strip:hover {
+      background-color: var(--bg-surface);
+      border-color: rgba(245, 158, 11, 0.58);
+    }
+
+    .top-warning-strip svg {
+      flex-shrink: 0;
+      color: var(--xmas-gold);
+    }
+
+    /* Language switcher bar */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+      animation: barSlideIn 360ms var(--ease-snappy) both;
+    }
+
+    .dashboard-link-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #f4f6f9;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 7px 13px;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      overflow: hidden;
+      transition: background-color 180ms var(--ease-out-smooth), border-color 180ms var(--ease-out-smooth), color 180ms var(--ease-out-smooth), transform 240ms var(--ease-spring), box-shadow 240ms var(--ease-out-smooth);
+    }
+
+    .dashboard-link-btn::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.7), rgba(226, 238, 255, 0.75), rgba(239, 68, 68, 0.55));
+      pointer-events: none;
+    }
+
+    .dashboard-link-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 12px rgba(34, 197, 94, 0.14);
+    }
+
+    .dashboard-link-btn:active {
+      transform: scale(0.96);
+    }
+
+    .lang-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out-smooth), border-color 180ms var(--ease-out-smooth), color 180ms var(--ease-out-smooth), transform 240ms var(--ease-spring);
+    }
+
+    .lang-switch-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch-btn:active {
+      transform: scale(0.96);
+    }
+
+    .section-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      animation: barSlideIn 400ms var(--ease-snappy) both;
+      transition: border-color 220ms var(--ease-out-smooth), background-color 220ms var(--ease-out-smooth), transform 260ms var(--ease-spring), box-shadow 260ms var(--ease-out-smooth);
+    }
+
+    /* Frosted snow dusting along top edges */
+    .section-bar::before {
       content: '';
       position: absolute;
       top: -1px;
@@ -273,479 +697,1017 @@
         rgba(244, 246, 249, 0.08) 100%
       );
       pointer-events: none;
-      z-index: 2;
       animation: frostShimmer 4.5s ease-in-out infinite;
     }
 
-    /* Progress bar */
-    .progress-track {
-      height: 3px;
-      width: 100%;
-      background: #141414;
-      overflow: hidden;
+    .section-bar:hover {
+      border-color: rgba(34, 197, 94, 0.45);
+      background-color: var(--bg-surface-hover);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 20%;
-      background: #3b82f6;
-      transition: width 460ms var(--ease-out);
+    .section-bar--normal {
+      margin-top: 16px;
+      animation-delay: 80ms;
     }
 
-    .card-body {
-      padding: 26px 26px 26px;
+    .section-bar--thread {
+      margin-top: 16px;
     }
 
-    .top-meta {
+    .section-bar--video {
+      margin-top: 18px;
+      animation-delay: 140ms;
+    }
+
+    .section-bar__left {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 8px;
+    }
+
+    .section-bar__title {
       font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #eef2f6;
+      line-height: 1;
+    }
+
+    .xmas-holly-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: rgba(244, 246, 249, 0.55);
+      animation: hollyFloat 4s ease-in-out infinite;
     }
 
-    .step-badge {
+    .thread-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .empty-state-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      background-color: var(--bg-elevated);
+      border: 1px dashed var(--border-subtle);
+      padding: 14px 18px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      animation: rowEnter 380ms var(--ease-out-smooth) both;
+    }
+
+    .thread-block {
+      display: flex;
+      flex-direction: column;
+      animation: rowEnter 420ms var(--ease-snappy) both;
+    }
+
+    .thread-row {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      min-height: 62px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 220ms var(--ease-out-smooth), border-color 220ms var(--ease-out-smooth), transform 280ms var(--ease-spring), box-shadow 280ms var(--ease-out-smooth);
+      overflow: hidden;
+    }
+
+    /* Subtle frosted cap on thread row */
+    .thread-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(226, 238, 255, 0.55) 22%,
+        rgba(244, 246, 249, 0.14) 48%,
+        rgba(226, 238, 255, 0.65) 76%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Light-sweep shimmer on hover */
+    .thread-row::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 34%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.045) 50%,
+        transparent 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-120%) skewX(-18deg);
+      z-index: 1;
+    }
+
+    @media (hover: hover) {
+      .thread-row:hover {
+        background-color: var(--bg-surface-hover);
+        border-color: rgba(239, 68, 68, 0.45);
+        transform: translateY(-2px) perspective(800px) rotateX(0.6deg);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), 0 0 16px rgba(239, 68, 68, 0.08);
+      }
+
+      .thread-row:hover::after {
+        animation: cardSweep 750ms var(--ease-out-smooth) both;
+      }
+    }
+
+    .thread-row:active {
+      transform: scale(0.991);
+    }
+
+    .thread-row__main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 11px 16px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 260ms var(--ease-spring);
+    }
+
+    @media (hover: hover) {
+      .thread-row__main:hover {
+        transform: translateX(4px);
+      }
+    }
+
+    .thread-avatar {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: #262c35;
+      border: 1px solid #3c4654;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      transition: border-color 200ms ease, transform 300ms var(--ease-spring);
+    }
+
+    .thread-row:hover .thread-avatar {
+      border-color: var(--border-hover);
+      transform: scale(1.09) rotate(-2deg);
+    }
+
+    .thread-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .thread-title-line {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 7px;
-      color: #93c5fd;
-    }
-
-    .step-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .step-dot {
-      width: 18px;
-      height: 4px;
-      background: #2f2f2f;
-      transition: background 280ms var(--ease-out), width 280ms var(--ease-out);
-    }
-
-    .step-dot.is-active {
-      width: 26px;
-      background: var(--accent-blue);
-    }
-
-    .step-dot.is-done {
-      background: rgba(59, 130, 246, 0.55);
-    }
-
-    /* Stage & smooth slide transitions */
-    .stage {
-      position: relative;
-      min-height: 250px;
-    }
-
-    .step-panel {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .step-panel.is-active {
-      display: flex;
-    }
-
-    .anim-enter-next {
-      animation: slideInRight 400ms var(--ease-out) both;
-    }
-
-    .anim-enter-prev {
-      animation: slideInLeft 400ms var(--ease-out) both;
-    }
-
-    @keyframes slideInRight {
-      0% {
-        opacity: 0;
-        transform: translateX(34px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    @keyframes slideInLeft {
-      0% {
-        opacity: 0;
-        transform: translateX(-34px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .is-shake {
-      animation: shake 300ms var(--ease-out);
-    }
-
-    .step-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #60a5fa;
-    }
-
-    .step-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      color: var(--text-primary);
-    }
-
-    .step-desc {
-      margin: 0;
       font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
+      font-weight: 700;
+      color: #f4f6f9;
+      line-height: 1.35;
     }
 
-    /* Inputs */
-    .input-wrap {
-      position: relative;
+    .thread-title-text {
+      color: #f4f6f9;
+      word-break: break-word;
+      transition: opacity 280ms var(--ease-out-smooth), transform 250ms var(--ease-spring), color 200ms ease;
+    }
+
+    .thread-row__main:hover .thread-title-text {
+      transform: translateX(1.5px);
+      color: #ffffff;
+    }
+
+    .thread-meta-line {
       display: flex;
       align-items: center;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out);
-    }
-
-    .input-wrap:focus-within {
-      border-color: var(--accent-blue);
-      background: #1c1e22;
-    }
-
-    .input-prefix {
-      padding: 0 0 0 15px;
-      font-size: 16px;
-      font-weight: 700;
-      color: #60a5fa;
-      user-select: none;
-    }
-
-    .text-input,
-    .select-input {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      outline: none;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 600;
-      padding: 14px 16px;
-    }
-
-    .select-input {
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: 38px;
-      background-image: linear-gradient(45deg, transparent 50%, #93c5fd 50%), linear-gradient(135deg, #93c5fd 50%, transparent 50%);
-      background-position: calc(100% - 20px) calc(50% - 2px), calc(100% - 14px) calc(50% - 2px);
-      background-size: 6px 6px, 6px 6px;
-      background-repeat: no-repeat;
-    }
-
-    .select-input option {
-      background: #191919;
-      color: #f4f6f9;
-    }
-
-    .input-wrap .text-input {
-      padding-left: 8px;
-    }
-
-    .input-wrap .text-input.no-prefix {
-      padding-left: 16px;
-    }
-
-    .text-input::placeholder {
-      color: #666666;
+      gap: 5px;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
       font-weight: 500;
     }
 
-    .field-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .author-name {
+      font-weight: 600;
+      color: #d1d5db;
     }
 
-    .field-label {
+    /* Glowing name effect on Kuno */
+    .author-glow-pink {
+      font-weight: 700;
+      color: #ff85c0;
+      text-shadow:
+        0 0 6px rgba(255, 105, 180, 0.85),
+        0 0 14px rgba(255, 45, 149, 0.55);
+      animation: kunoNameGlow 2.4s ease-in-out infinite alternate;
+    }
+
+    /* Glowing red and black name effect on Dark */
+    .author-glow-red-black {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #ff2a2a 0%, #7f1d1d 28%, #111111 50%, #991b1b 72%, #ff3b3b 100%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.4px rgba(239, 68, 68, 0.55);
+      animation: darkRedBlackGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Glowing green and black lightning name effect on Admin */
+    .author-glow-green-black-lightning {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      background: linear-gradient(90deg, #4ade80 0%, #14532d 24%, #0b0d0c 48%, #16a34a 74%, #86efac 100%);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.4px rgba(74, 222, 128, 0.65);
+      animation: adminGreenBlackLightning 2.6s ease-in-out infinite;
+    }
+
+    .lightning-spark {
+      display: inline-flex;
+      align-items: center;
+      color: #4ade80;
+      animation: lightningBoltFlash 2.6s linear infinite;
+    }
+
+    .thread-row__replies {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 110px;
+      flex-shrink: 0;
+      border: none;
+      border-left: 1px solid var(--border-subtle);
+      background-color: transparent;
+      padding: 8px 10px;
+      color: #e5e7eb;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    /* Choice cards */
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .choice-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-      width: 100%;
-      padding: 16px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      text-align: left;
       cursor: pointer;
-      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), transform 220ms var(--ease-spring);
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out-smooth), color 180ms var(--ease-out-smooth), transform 220ms var(--ease-spring);
     }
 
-    .choice-card:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
+    .thread-row__replies svg {
+      transition: transform 300ms var(--ease-spring);
     }
 
-    .choice-card.is-selected {
-      background: var(--accent-blue-soft);
-      border-color: var(--accent-blue);
+    .thread-row__replies:hover svg,
+    .thread-row__replies[aria-expanded="true"] svg {
+      transform: scale(1.2) rotate(-5deg);
     }
 
-    .choice-card__title {
-      font-size: 14.5px;
-      font-weight: 700;
+    .thread-row__replies:active {
+      transform: scale(0.95);
+    }
+
+    .thread-row__replies:hover,
+    .thread-row__replies[aria-expanded="true"] {
+      background-color: #262c35;
       color: #ffffff;
     }
 
-    .choice-card__sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    /* MM chips */
-    .mm-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .mm-pill {
+    .thread-row__time {
+      position: relative;
+      z-index: 2;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 14px 10px;
-      background: var(--bg-elevated);
+      width: 174px;
+      flex-shrink: 0;
+      border-left: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Locked comments box */
+    .replies-panel {
+      display: none;
+      flex-direction: column;
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      cursor: pointer;
-      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), transform 220ms var(--ease-spring);
+      border-top: none;
+      padding: 14px 16px;
+      overflow: hidden;
     }
 
-    .mm-pill:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
+    .replies-panel.is-open {
+      display: flex;
+      animation: panelExpand 340ms var(--ease-snappy) both;
     }
 
-    .mm-pill.is-selected {
-      background: var(--accent-blue-soft);
-      border-color: var(--accent-blue);
-      color: #bfdbfe;
-    }
-
-    .mm-pill__handle {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .mm-pill__tag {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .error-msg {
-      min-height: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #f87171;
-      opacity: 0;
-      transform: translateY(-3px);
-      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
-    }
-
-    .error-msg.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Footer nav */
-    .nav-bar {
+    .locked-comments-box {
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-subtle);
+      transition: border-color 180ms ease, background-color 180ms ease, transform 250ms var(--ease-spring);
     }
 
-    .btn {
+    .locked-comments-box:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-surface-hover);
+      transform: translateX(3px);
+    }
+
+    .locked-comments-box__title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .locked-comments-box__meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    /* Thread view inside same page */
+    #thread-view {
+      display: none;
+    }
+
+    #thread-view.is-active {
+      display: block;
+      animation: viewSwapIn 400ms var(--ease-snappy) both;
+    }
+
+    #listing-view.is-hidden {
+      display: none;
+    }
+
+    #listing-view:not(.is-hidden) {
+      animation: viewSwapIn 360ms var(--ease-snappy) both;
+    }
+
+    .thread-header-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+      animation: rowEnter 400ms var(--ease-snappy) both;
+      transition: border-color 200ms ease, box-shadow 260ms ease;
+    }
+
+    .thread-header-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(244, 246, 249, 0.08) 0%,
+        rgba(226, 238, 255, 0.72) 20%,
+        rgba(244, 246, 249, 0.2) 50%,
+        rgba(226, 238, 255, 0.8) 80%,
+        rgba(244, 246, 249, 0.08) 100%
+      );
+      pointer-events: none;
+    }
+
+    .thread-header-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .thread-header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+    }
+
+    .thread-header-author-group {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .back-arrow-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--border-subtle);
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      background-color: transparent;
+      border: 1px solid transparent;
+      color: #e5e7eb;
       cursor: pointer;
-      transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 220ms var(--ease-spring), opacity 180ms ease;
+      touch-action: manipulation;
+      transition: color 180ms var(--ease-out-smooth), transform 280ms var(--ease-spring), background-color 180ms ease, border-color 180ms ease;
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn--ghost {
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-    }
-
-    .btn--ghost:hover:not(:disabled) {
-      background: var(--bg-surface-hover);
-      color: var(--text-primary);
-      border-color: var(--border-hover);
-    }
-
-    .btn--ghost:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .btn--primary {
-      background: var(--accent-blue);
-      border-color: #60a5fa;
+    .back-arrow-btn:hover {
       color: #ffffff;
-      margin-left: auto;
+      background-color: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      transform: translateX(-4px);
     }
 
-    .btn--primary:hover:not(:disabled) {
-      background: var(--accent-blue-hover);
+    .back-arrow-btn:active {
+      transform: translateX(-6px) scale(0.92);
+    }
+
+    .avatar-box {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      background-color: #262c35;
+      border: 1px solid #3c4654;
+      pointer-events: none;
+      transition: transform 300ms var(--ease-spring);
+    }
+
+    .thread-header-card:hover .avatar-box {
+      transform: scale(1.06);
+    }
+
+    .thread-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f4f6f9;
+      line-height: 1.3;
+    }
+
+    .thread-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .thread-header-stats {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    .stat-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .stat-cell + .stat-cell {
+      border-left: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Single clean forum info box inside thread */
+    .nitro-info-box {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: rowEnter 440ms var(--ease-spring) both;
+      animation-delay: 80ms;
+      overflow: hidden;
+      transition: border-color 220ms var(--ease-out-smooth), box-shadow 260ms var(--ease-out-smooth);
+    }
+
+    .nitro-info-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        rgba(34, 197, 94, 0.55) 0%,
+        rgba(226, 238, 255, 0.78) 50%,
+        rgba(239, 68, 68, 0.55) 100%
+      );
+      pointer-events: none;
+    }
+
+    .nitro-info-box:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .nitro-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f4f6f9;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .nitro-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .nitro-tg-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nitro-tg-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #93c5fd;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.45);
+      padding-bottom: 1px;
+      transition: color 180ms ease, border-color 180ms ease, transform 220ms var(--ease-spring);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .nitro-tg-link:hover {
+      color: #bfdbfe;
+      border-color: #bfdbfe;
+      transform: translateX(2px);
+    }
+
+    .nitro-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 220ms var(--ease-spring);
+    }
+
+    .nitro-copy-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: rgba(34, 197, 94, 0.65);
+      color: #ffffff;
       transform: translateY(-1px);
     }
 
-    /* Summary screen */
-    .summary-box {
-      background: var(--bg-elevated);
+    .nitro-copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nitro-copy-btn.is-copied {
+      border-color: var(--accent-green);
+      color: #4ade80;
+    }
+
+    /* Aligned media grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .media-card {
+      background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      overflow: hidden;
+      opacity: 0;
+      transition: border-color 220ms var(--ease-out-smooth), background-color 220ms var(--ease-out-smooth), transform 320ms var(--ease-spring), box-shadow 320ms var(--ease-out-smooth);
     }
 
-    .summary-row {
+    #thread-view.is-active .media-card {
+      animation: cardCascadeIn 460ms var(--ease-spring) both;
+      animation-delay: calc(min(var(--card-index, 0), 16) * 32ms);
+    }
+
+    @media (hover: hover) {
+      .media-card:hover {
+        border-color: var(--border-hover);
+        background-color: var(--bg-surface-hover);
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.36);
+      }
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #0e1115;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      filter: blur(22px) saturate(0.75) brightness(0.72);
+      transform: scale(1.13);
+      transition:
+        filter 640ms var(--ease-out-smooth),
+        transform 700ms var(--ease-snappy);
+    }
+
+    .media-frame.is-revealed img {
+      filter: blur(0px) saturate(1) brightness(1);
+      transform: scale(1);
+    }
+
+    @media (hover: hover) {
+      .media-card:hover .media-frame.is-revealed img {
+        transform: scale(1.045);
+      }
+    }
+
+    .media-veil {
+      position: absolute;
+      inset: 0;
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #262626;
-      font-size: 13px;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at center, rgba(14, 17, 21, 0.18) 0%, rgba(14, 17, 21, 0.56) 100%),
+        linear-gradient(180deg, rgba(20, 24, 29, 0.16) 0%, rgba(14, 17, 21, 0.52) 100%);
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0%);
+      transition:
+        opacity 420ms var(--ease-out-smooth),
+        clip-path 580ms var(--ease-snappy),
+        background 220ms ease;
+      pointer-events: none;
     }
 
-    .summary-row:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
+    @media (hover: hover) {
+      .media-frame:hover .media-veil {
+        background:
+          radial-gradient(circle at center, rgba(14, 17, 21, 0.12) 0%, rgba(14, 17, 21, 0.44) 100%),
+          linear-gradient(180deg, rgba(20, 24, 29, 0.12) 0%, rgba(14, 17, 21, 0.44) 100%);
+      }
     }
 
-    .summary-label {
-      color: var(--text-muted);
-      font-weight: 600;
+    .media-frame.is-revealed .media-veil {
+      opacity: 0;
+      clip-path: inset(0% 0% 100% 0%);
     }
 
-    .summary-value {
-      color: #ffffff;
-      font-weight: 700;
-      text-align: right;
-      word-break: break-word;
-    }
-
-    .status-pill {
+    .media-veil__pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 6px 11px;
+      background-color: rgba(20, 24, 29, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f6f9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transform: translateY(0) scale(1);
+      transition:
+        transform 300ms var(--ease-spring),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 220ms ease;
+    }
+
+    @media (hover: hover) {
+      .media-frame:hover .media-veil__pill {
+        transform: translateY(-3px) scale(1.05);
+        background-color: rgba(28, 33, 40, 0.96);
+        border-color: var(--border-hover);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    .media-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 8px 10px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .heart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
       font-size: 11.5px;
       font-weight: 700;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #4ade80;
-      width: fit-content;
+      padding: 5px 9px;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 250ms var(--ease-spring);
     }
 
-    .summary-actions {
+    .heart-btn:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+      transform: translateY(-1px) scale(1.04);
+    }
+
+    .heart-btn:active {
+      transform: scale(0.92);
+    }
+
+    .heart-btn.is-liked {
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fb7185;
+    }
+
+    .heart-btn.is-liked svg {
+      fill: #fb7185;
+      stroke: #fb7185;
+      animation: heartPop 360ms var(--ease-spring);
+    }
+
+    /* Custom overlay viewer (not browser fullscreen) */
+    #custom-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: rgba(10, 12, 15, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
+    }
+
+    #custom-lightbox.is-open {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
+      animation: modalBackdropIn 250ms var(--ease-out-smooth) both;
     }
 
-    @media (max-width: 520px) {
-      .card-body {
-        padding: 22px 18px 20px;
+    .lightbox-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 85dvh;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.72);
+      animation: modalCardPop 350ms var(--ease-spring) both;
+    }
+
+    .lightbox-box img {
+      display: block;
+      max-width: 92vw;
+      max-height: 85dvh;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox-box video {
+      display: block;
+      max-width: 92vw;
+      max-height: 85dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      background-color: #0e1115;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      right: calc(18px + env(safe-area-inset-right, 0px));
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #e5e7eb;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+      z-index: 10001;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 240ms var(--ease-spring);
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      color: #ffffff;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .lightbox-close:active {
+      transform: scale(0.94);
+    }
+
+    /* Discord-style custom right-click context menu */
+    #custom-context-menu {
+      position: fixed;
+      z-index: 10002;
+      width: 204px;
+      background-color: #111214;
+      border: 1px solid #26282c;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+      transform-origin: top left;
+    }
+
+    #custom-context-menu.is-open {
+      display: flex;
+      animation: ctxMenuPop 220ms var(--ease-spring) both;
+    }
+
+    .ctx-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 14px;
+      align-items: center;
+      column-gap: 10px;
+      text-align: left;
+      background-color: transparent;
+      border: none;
+      color: #b5bac1;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 10px;
+      line-height: 1.25;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms ease, color 140ms ease, transform 200ms var(--ease-spring);
+    }
+
+    .ctx-btn span {
+      display: block;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .ctx-btn svg {
+      width: 14px;
+      height: 14px;
+      justify-self: center;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .ctx-btn:hover {
+      background-color: #5865f2;
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 920px) {
+      .media-grid,
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .choice-grid,
-      .mm-grid {
+    }
+
+    @media (max-width: 680px) {
+      .forum-wrapper {
+        padding: calc(32px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(52px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+      }
+      .thread-row__main {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .thread-row__replies {
+        width: 72px;
+        padding: 6px;
+      }
+      .thread-row__time {
+        width: 104px;
+        font-size: 10.5px;
+        padding: 6px 8px;
+        white-space: normal;
+      }
+      .locked-comments-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .media-grid,
+      .video-grid {
         grid-template-columns: 1fr;
       }
-      .summary-row {
+      .thread-header-main {
         flex-direction: column;
-        gap: 4px;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px 14px;
       }
-      .summary-value {
-        text-align: left;
+      .thread-header-stats {
+        width: 100%;
+      }
+      .stat-cell {
+        flex: 1;
+      }
+      .nitro-info-box {
+        padding: 18px 16px;
       }
     }
   </style>
 </head>
-<body>
+<body onselectstart="return false;" ondragstart="return false;">
   <!-- Handmade dark wire & twinkling Christmas lights draped at top edge -->
   <div class="xmas-wire" aria-hidden="true">
     <svg viewBox="0 0 1200 14" preserveAspectRatio="none">
@@ -754,185 +1716,370 @@
   </div>
   <div class="xmas-lights" id="xmas-lights" aria-hidden="true"></div>
 
-  <nav class="top-nav" aria-label="Breadcrumb">
-    <a href="https://illicit.me/" class="back-forums-link">&larr; Go Back</a>
-  </nav>
+  <div id="browser-verify" role="status" aria-live="polite">
+    <div class="verify-spinner" aria-hidden="true"></div>
+    <div class="verify-title" data-i18n="verifyTitle">Проверка вашего браузера</div>
+    <div class="verify-sub" data-i18n="verifySub">Это займёт всего несколько секунд.</div>
+  </div>
 
-  <main class="shell">
-    <section class="card" aria-label="Telegram Username Listing Submission">
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="progress-fill"></div>
+  <div id="main-site">
+    <main class="forum-wrapper" aria-label="Forum Thread Listing">
+      <div class="lang-bar">
+        <a href="https://illicit.me/dashboard/" target="_blank" rel="noopener noreferrer" class="dashboard-link-btn">
+          <span data-i18n="dashboardBtn">Публичный дашборд</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+        <button type="button" id="lang-toggle-btn" class="lang-switch-btn" aria-live="polite">
+          <span id="lang-toggle-label">Switch to English</span>
+        </button>
       </div>
 
-      <div class="card-body">
-        <div class="top-meta">
-          <div class="step-badge" id="step-indicator">Question 1 of 5</div>
-          <div class="step-dots" aria-hidden="true">
-            <span class="step-dot is-active" data-dot="0"></span>
-            <span class="step-dot" data-dot="1"></span>
-            <span class="step-dot" data-dot="2"></span>
-            <span class="step-dot" data-dot="3"></span>
-            <span class="step-dot" data-dot="4"></span>
+      <div class="top-warning-strip" role="note" aria-label="Warning">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span data-i18n="warningStrip">Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.</span>
+      </div>
+      <div id="listing-view">
+        <div class="section-bar" role="heading" aria-level="2">
+          <div class="section-bar__left">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
+              <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
+            </svg>
+            <span class="section-bar__title" data-i18n="stickySection">ЗАКРЕПЛЁННЫЕ</span>
+            <!-- Tiny handmade holly accent -->
+            <svg width="16" height="13" viewBox="0 0 24 20" fill="none" aria-hidden="true" style="margin-left:2px;">
+              <path d="M11 10C7 6 3 7 1 10c3 2 6 3 10 0z" fill="#166534" stroke="#22c55e" stroke-width="0.9"/>
+              <path d="M13 10c4-4 8-3 10 0-3 2-6 3-10 0z" fill="#166534" stroke="#22c55e" stroke-width="0.9"/>
+              <circle cx="12" cy="11.5" r="2.2" fill="#ef4444"/>
+              <circle cx="10.2" cy="9.4" r="1.7" fill="#dc2626"/>
+              <circle cx="13.8" cy="9.4" r="1.7" fill="#dc2626"/>
+            </svg>
+          </div>
+          <span class="xmas-holly-badge" aria-hidden="true">❄</span>
+        </div>
+
+        <section id="sticky-threads-list" class="thread-stack" aria-label="Sticky Threads"></section>
+
+        <div class="section-bar section-bar--normal" role="heading" aria-level="2">
+          <div class="section-bar__left">
+            <span class="section-bar__title" data-i18n="normalSection">ОБЫЧНЫЕ</span>
           </div>
         </div>
 
-        <form id="listing-form" class="stage" novalidate>
-          <!-- Step 1: Username -->
-          <div class="step-panel is-active" data-step="0">
-            <span class="step-kicker">Required</span>
-            <h1 class="step-title">What Telegram username are you selling?</h1>
-            <p class="step-desc">Enter the exact handle without extra spaces.</p>
-            <div class="input-wrap">
-              <span class="input-prefix">@</span>
-              <input
-                type="text"
-                id="username-input"
-                class="text-input"
-                placeholder="username"
-                autocomplete="off"
-                spellcheck="false"
-                required
-              />
-            </div>
-          </div>
-
-          <!-- Step 2: Price -->
-          <div class="step-panel" data-step="1">
-            <span class="step-kicker">Required</span>
-            <h1 class="step-title">How much do you want for it?</h1>
-            <p class="step-desc">Set your asking price (for example, $450 or 450 USD).</p>
-            <div class="input-wrap">
-              <span class="input-prefix">$</span>
-              <input
-                type="text"
-                id="price-input"
-                class="text-input"
-                placeholder="250"
-                autocomplete="off"
-                required
-              />
-            </div>
-          </div>
-
-          <!-- Step 3: Counter price -->
-          <div class="step-panel" data-step="2">
-            <span class="step-kicker">Required</span>
-            <h1 class="step-title">Do you want to receive a counter price if a buyer gives one?</h1>
-            <p class="step-desc">Choose whether buyers can send offers below your asking price.</p>
-            <div class="choice-grid" role="radiogroup" aria-label="Counter price preference">
-              <button type="button" class="choice-card" data-counter="yes" aria-pressed="false">
-                <span class="choice-card__title">Yes, allow counters</span>
-                <span class="choice-card__sub">Buyers can propose an alternative offer.</span>
-              </button>
-              <button type="button" class="choice-card" data-counter="no" aria-pressed="false">
-                <span class="choice-card__title">No, firm price</span>
-                <span class="choice-card__sub">Only accept the listed asking price.</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 4: Middleman -->
-          <div class="step-panel" data-step="3">
-            <span class="step-kicker">Required</span>
-            <h1 class="step-title">Are you willing to use @cold, @beam, @cool MM on Telegram?</h1>
-            <p class="step-desc">Select your willingness and pick which middlemen you accept.</p>
-            <div class="choice-grid" style="margin-bottom: 4px;">
-              <button type="button" class="choice-card" data-mm-willing="yes" aria-pressed="false">
-                <span class="choice-card__title">Yes, I will use MM</span>
-                <span class="choice-card__sub">Escrow through approved Telegram MMs.</span>
-              </button>
-              <button type="button" class="choice-card" data-mm-willing="no" aria-pressed="false">
-                <span class="choice-card__title">No, I decline</span>
-                <span class="choice-card__sub">Not willing to use these MMs.</span>
-              </button>
-            </div>
-            <div class="mm-grid" id="mm-selector" aria-label="Accepted Middlemen">
-              <button type="button" class="mm-pill" data-mm="@cold" aria-pressed="false">
-                <span class="mm-pill__handle">@cold</span>
-                <span class="mm-pill__tag">Telegram MM</span>
-              </button>
-              <button type="button" class="mm-pill" data-mm="@beam" aria-pressed="false">
-                <span class="mm-pill__handle">@beam</span>
-                <span class="mm-pill__tag">Telegram MM</span>
-              </button>
-              <button type="button" class="mm-pill" data-mm="@cool" aria-pressed="false">
-                <span class="mm-pill__handle">@cool</span>
-                <span class="mm-pill__tag">Telegram MM</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 5: Contact method -->
-          <div class="step-panel" data-step="4">
-            <span class="step-kicker">Required</span>
-            <h1 class="step-title">How should we contact you?</h1>
-            <p class="step-desc">Someone will eventually contact you with details to buy or a counter price — they will already know everything.</p>
-            <div class="field-stack">
-              <div>
-                <label class="field-label" for="contact-type">Contact Method</label>
-                <div class="input-wrap">
-                  <select id="contact-type" class="select-input" required>
-                    <option value="">Select a contact method...</option>
-                    <option value="Discord Username">Discord Username</option>
-                    <option value="Telegram Username">Telegram Username</option>
-                    <option value="Email">Email</option>
-                    <option value="Other">Something Else</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label class="field-label" for="contact-value">Your Contact Details</label>
-                <div class="input-wrap">
-                  <input
-                    type="text"
-                    id="contact-value"
-                    class="text-input no-prefix"
-                    placeholder="Select a contact method first..."
-                    autocomplete="off"
-                    spellcheck="false"
-                    required
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 6: Review page -->
-          <div class="step-panel" data-step="5">
-            <span class="step-kicker">Final Review</span>
-            <h1 class="step-title">Review your listing</h1>
-            <p class="step-desc">Make sure everything is correct. If it looks good, press Submit Listing to send it.</p>
-            <div class="summary-box" id="review-box"></div>
-            <div class="summary-actions">
-              <button type="button" class="btn btn--ghost" id="review-edit-btn">Edit Answers</button>
-              <button type="button" class="btn btn--primary" id="submit-listing-btn">Submit Listing</button>
-            </div>
-          </div>
-
-          <!-- Step 7: Confirmation -->
-          <div class="step-panel" data-step="6">
-            <span class="status-pill">Listing Submitted</span>
-            <h1 class="step-title">Submission received</h1>
-            <p class="step-desc">Your listing has been sent. Someone will eventually contact you with details to buy or a counter price.</p>
-            <div class="summary-box" id="summary-box"></div>
-            <div class="summary-actions">
-              <button type="button" class="btn btn--primary" id="new-btn" style="margin-left: 0;">Submit Another</button>
-            </div>
-          </div>
-
-          <div class="error-msg" id="error-msg" role="alert" aria-live="polite"></div>
-
-          <div class="nav-bar" id="nav-bar">
-            <button type="button" class="btn btn--ghost" id="prev-btn" disabled>Back</button>
-            <button type="button" class="btn btn--primary" id="next-btn">Next</button>
-          </div>
-        </form>
+        <section id="normal-threads-list" class="thread-stack" aria-label="Normal Threads"></section>
       </div>
-    </section>
-  </main>
+
+      <div id="thread-view" aria-label="Thread Detail">
+        <header class="thread-header-card">
+          <div class="thread-header-main">
+            <div class="thread-header-author-group">
+              <button type="button" id="back-to-listing-btn" class="back-arrow-btn" aria-label="Назад к темам" title="Назад к темам">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <div>
+                <div class="thread-title-row">
+                  <svg id="thread-view-pin" width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
+                    <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
+                  </svg>
+                  <span id="thread-view-title">1 месяц Nitro — ссылка-подарок</span>
+                </div>
+                <div class="thread-sub-row">
+                  <span data-i18n="byPrefix">от</span>
+                  <span class="author-glow-red-black" id="thread-view-author">asfjhgkl</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="thread-header-stats">
+              <div class="stat-cell">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb8c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span id="thread-view-replies"></span>
+              </div>
+              <div class="stat-cell" id="thread-view-time">11/29/2026</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="section-bar section-bar--thread" style="margin-top: 0;">
+          <div class="section-bar__left">
+            <span class="section-bar__title" data-i18n="infoSection">ИНФОРМАЦИЯ</span>
+          </div>
+        </div>
+
+        <section class="nitro-info-box" id="thread-view-body" aria-label="Информация о заказе">
+          <div class="nitro-price">$4.75</div>
+          <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
+          <div class="nitro-tg-row">
+            <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+              Связаться со мной
+            </a>
+          </div>
+          <p class="nitro-text">
+            Отправьте оплату, и я приобрету подписку с помощью банковской карты и отправлю её в подарок прямо на ваш аккаунт.
+          </p>
+          <p class="nitro-text">
+            Гарантия 5 дней от возврата платежа банком.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom overlay modal -->
+  <div id="custom-lightbox" role="dialog" aria-modal="true">
+    <button type="button" id="lightbox-close" class="lightbox-close" data-i18n="closeBtn">Закрыть</button>
+    <div class="lightbox-box" id="lightbox-box">
+      <img id="lightbox-img" alt="" draggable="false" style="display: none;" />
+      <video id="lightbox-video" controls playsinline style="display: none;"></video>
+    </div>
+  </div>
+
+  <!-- Discord-style custom right-click context menu -->
+  <div id="custom-context-menu" role="menu">
+    <button type="button" id="ctx-copy" class="ctx-btn" role="menuitem">
+      <span data-i18n="ctxCopy">Копировать изображение</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    </button>
+    <button type="button" id="ctx-save" class="ctx-btn" role="menuitem">
+      <span data-i18n="ctxSave">Сохранить изображение</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+    </button>
+    <button type="button" id="ctx-copy-link" class="ctx-btn" role="menuitem">
+      <span data-i18n="ctxCopyLink">Копировать ссылку на медиа</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+    </button>
+  </div>
 
   <script>
     (function () {
+      /* ==================== TRANSLATION SYSTEM ==================== */
+      const LANG_STORAGE_KEY = 'illicit_lang_v1';
+      let currentLang = 'ru';
+      try {
+        window.localStorage.setItem(LANG_STORAGE_KEY, 'ru');
+      } catch (_) {}
+
+      const AUTHOR_NAME = 'asfjhgkl';
+      const ADMIN_AUTHOR_NAME = 'Admin';
+
+      const TRANSLATIONS = {
+        ru: {
+          langButton: 'Switch to English',
+          dashboardBtn: 'Публичный дашборд',
+          verifyTitle: 'Проверка вашего браузера',
+          verifySub: 'Это займёт всего несколько секунд.',
+          warningStrip: 'Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.',
+          stickySection: 'ЗАКРЕПЛЁННЫЕ',
+          normalSection: 'ОБЫЧНЫЕ',
+          emptySticky: 'Закреплённых тем пока нет',
+          emptyNormal: 'Активных тем пока нет',
+          byPrefix: 'от',
+          infoSection: 'ИНФОРМАЦИЯ',
+          commentsError: 'Не удалось загрузить комментарии в данный момент. Попробуйте обновить страницу или проверьте подключение.',
+          toggleCommentsTitle: 'Открыть/скрыть комментарии',
+          backTitle: 'Назад к темам',
+          closeBtn: 'Закрыть',
+          ctxCopy: 'Копировать изображение',
+          ctxSave: 'Сохранить изображение',
+          ctxCopyLink: 'Копировать ссылку на медиа',
+          copiedBtn: 'Скопировано',
+          authorIllithid: AUTHOR_NAME,
+          threads: {
+            'nitro-gift': {
+              title: '1 месяц Nitro — ссылка-подарок',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <div class="nitro-price">$4.75</div>
+                <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Связаться со мной
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Отправьте оплату, и я приобрету подписку с помощью банковской карты и отправлю её в подарок прямо на ваш аккаунт.
+                </p>
+                <p class="nitro-text">
+                  Гарантия 5 дней от возврата платежа банком.
+                </p>
+              `
+            },
+            'custom-post': {
+              title: 'Хотите разместить собственный пост на форуме?',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Свяжитесь со мной, чтобы разместить собственный пост — он будет опубликован мгновенно, без каких-либо правил и ограничений.
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Связаться со мной
+                  </a>
+                </div>
+              `
+            },
+            'telegram-usernames-auto': {
+              title: 'Продайте нам свои юзернеймы Telegram мгновенно | Автоматический листинг',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Автоматический листинг для мгновенной продажи юзернеймов Telegram:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/telegram/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/telegram/
+                  </a>
+                </div>
+              `
+            },
+            'discord-boosts-14': {
+              title: 'Discord — 14 бустов сервера на 1 месяц',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <div class="nitro-price">$1.30</div>
+                <p class="nitro-text">Для заказа свяжитесь со мной в Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Связаться со мной
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Отправьте оплату, и я выдам бусты вручную в течение 30 секунд после оплаты.
+                </p>
+                <p class="nitro-text">
+                  Гарантия 2 недели.
+                </p>
+              `
+            }
+          }
+        },
+        en: {
+          langButton: 'Переключить на Русский',
+          dashboardBtn: 'Public Dashboard',
+          verifyTitle: 'Verifying your browser',
+          verifySub: 'This should only take a few seconds.',
+          warningStrip: 'There were issues loading comments. Be sure to include your Telegram, Discord, or WhatsApp in your post so people can contact you.',
+          stickySection: 'STICKY',
+          normalSection: 'NORMAL',
+          emptySticky: 'No sticky threads yet',
+          emptyNormal: 'No active threads yet',
+          byPrefix: 'by',
+          infoSection: 'INFORMATION',
+          commentsError: 'Comments could not be loaded at this time. Please try refreshing the page or check your connection.',
+          toggleCommentsTitle: 'Toggle comments',
+          backTitle: 'Back to threads',
+          closeBtn: 'Close',
+          ctxCopy: 'Copy Image',
+          ctxSave: 'Save Image',
+          ctxCopyLink: 'Copy Media Link',
+          copiedBtn: 'Copied',
+          authorIllithid: AUTHOR_NAME,
+          threads: {
+            'nitro-gift': {
+              title: '1 Month Nitro — Gift Link',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <div class="nitro-price">$4.75</div>
+                <p class="nitro-text">To order, contact me on Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Send payment and I will purchase the subscription with a bank card and send it as a gift directly to your account.
+                </p>
+                <p class="nitro-text">
+                  5-day chargeback guarantee.
+                </p>
+              `
+            },
+            'custom-post': {
+              title: 'Want to post your own thread on the forum?',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Contact me to post your own thread — it will be published immediately, with no rules or restrictions.
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+              `
+            },
+            'telegram-usernames-auto': {
+              title: 'Sell us your telegram usernames instantly | Automated Listing',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Automated listing for instant Telegram username sales:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/telegram/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/telegram/
+                  </a>
+                </div>
+              `
+            },
+            'discord-boosts-14': {
+              title: 'Discord - 14 Server Boosts 1 Month',
+              author: AUTHOR_NAME,
+              bodyHtml: `
+                <div class="nitro-price">$1.30</div>
+                <p class="nitro-text">To order, contact me on Telegram:</p>
+                <div class="nitro-tg-row">
+                  <a href="https://t.me/qevrath_8391" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    Contact Me
+                  </a>
+                </div>
+                <p class="nitro-text">
+                  Send payment and I will deliver the boosts manually within 30 seconds after payment is made.
+                </p>
+                <p class="nitro-text">
+                  Warranty 2 weeks.
+                </p>
+              `
+            }
+          }
+        }
+      };
+
+      function getThreadAuthor(thread) {
+        return (thread && thread.author) || AUTHOR_NAME;
+      }
+
+      function getThreadLocalized(thread) {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+        const localized = thread && thread.id && dict.threads[thread.id];
+        return {
+          title: (localized && localized.title) || thread.title || TRANSLATIONS.ru.threads['nitro-gift'].title,
+          author: getThreadAuthor(thread),
+          bodyHtml: (localized && localized.bodyHtml) || TRANSLATIONS.ru.threads['nitro-gift'].bodyHtml
+        };
+      }
+
       /* ==================== CHRISTMAS LIGHTS STRING ==================== */
       const lightsContainer = document.getElementById('xmas-lights');
       const bulbColors = ['red', 'green', 'gold', 'ice'];
@@ -950,395 +2097,835 @@
         lightsContainer.appendChild(wrap);
       }
 
-      const WEBHOOK_URL = 'https://discord.com/api/webhooks/1583610523721670888/cazHj5hbeAmG6JvnjHk01n-MYhQHMIDHl838PPUYIAr0ymb3dnPwAZZie9lPoM606Bq6';
-      const STORAGE_KEY = 'illicit_tg_username_listings_v1';
-      const TOTAL_QUESTIONS = 5;
-      const REVIEW_STEP = 5;
-      const DONE_STEP = 6;
+      /* ==================== ORIGINAL FORUM LOGIC ==================== */
+      document.addEventListener('selectstart', (e) => {
+        if (!e.target.closest('.nitro-info-box')) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('dragstart', (e) => e.preventDefault());
 
-      const panels = Array.from(document.querySelectorAll('.step-panel'));
-      const dots = Array.from(document.querySelectorAll('.step-dot'));
-      const progressFill = document.getElementById('progress-fill');
-      const stepIndicator = document.getElementById('step-indicator');
-      const errorMsg = document.getElementById('error-msg');
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-      const navBar = document.getElementById('nav-bar');
-      const form = document.getElementById('listing-form');
+      const VERIFY_COOLDOWN_HOURS = 6;
+      const VERIFY_COOLDOWN_MS = VERIFY_COOLDOWN_HOURS * 60 * 60 * 1000;
+      const VERIFY_STORAGE_KEY = 'illicit_last_browser_verify';
+      const PERSIST_STORAGE_KEY = 'illicit_persisted_state_v1';
 
-      const usernameInput = document.getElementById('username-input');
-      const priceInput = document.getElementById('price-input');
-      const counterButtons = Array.from(document.querySelectorAll('[data-counter]'));
-      const mmWillingButtons = Array.from(document.querySelectorAll('[data-mm-willing]'));
-      const mmPillButtons = Array.from(document.querySelectorAll('[data-mm]'));
-      const contactTypeSelect = document.getElementById('contact-type');
-      const contactValueInput = document.getElementById('contact-value');
-      const reviewBox = document.getElementById('review-box');
-      const reviewEditBtn = document.getElementById('review-edit-btn');
-      const submitListingBtn = document.getElementById('submit-listing-btn');
-      const summaryBox = document.getElementById('summary-box');
-      const newBtn = document.getElementById('new-btn');
+      const browserVerify = document.getElementById('browser-verify');
+      const mainSite = document.getElementById('main-site');
 
-      let currentStep = 0;
-      const answers = {
-        username: '',
-        price: '',
-        counterPrice: null,
-        mmWilling: null,
-        mmSelected: [],
-        contactType: '',
-        contactValue: ''
+      function showMainSiteImmediately() {
+        browserVerify.classList.add('is-hidden');
+        mainSite.classList.add('is-visible');
+      }
+
+      let shouldSkipVerify = false;
+      try {
+        const lastVerifiedRaw = window.localStorage.getItem(VERIFY_STORAGE_KEY);
+        const lastVerified = lastVerifiedRaw ? Number(lastVerifiedRaw) : 0;
+        if (lastVerified > 0 && Date.now() - lastVerified < VERIFY_COOLDOWN_MS) {
+          shouldSkipVerify = true;
+        }
+      } catch (_) {}
+
+      if (shouldSkipVerify) {
+        showMainSiteImmediately();
+      } else {
+        setTimeout(() => {
+          try {
+            window.localStorage.setItem(VERIFY_STORAGE_KEY, String(Date.now()));
+          } catch (_) {}
+          browserVerify.classList.add('is-fading');
+          mainSite.classList.add('is-visible');
+          setTimeout(() => {
+            browserVerify.classList.add('is-hidden');
+          }, 440);
+        }, 3400);
+      }
+
+      let clientIpKey = 'local';
+      let persistedStore = {
+        byIp: {}
       };
 
-      function showError(message) {
-        errorMsg.textContent = message;
-        errorMsg.classList.add('is-visible');
-        const activePanel = panels[currentStep];
-        if (activePanel) {
-          activePanel.classList.remove('is-shake');
-          void activePanel.offsetWidth;
-          activePanel.classList.add('is-shake');
-        }
-      }
-
-      function clearError() {
-        errorMsg.textContent = '';
-        errorMsg.classList.remove('is-visible');
-      }
-
-      function goToStep(nextStep, direction) {
-        clearError();
-        currentStep = nextStep;
-
-        panels.forEach((panel, idx) => {
-          const isActive = idx === currentStep;
-          panel.classList.toggle('is-active', isActive);
-          panel.classList.remove('anim-enter-next', 'anim-enter-prev');
-          if (isActive && direction) {
-            void panel.offsetWidth;
-            panel.classList.add(direction === 'prev' ? 'anim-enter-prev' : 'anim-enter-next');
-          }
-        });
-
-        const hideNav = currentStep >= REVIEW_STEP;
-        navBar.style.display = hideNav ? 'none' : 'flex';
-
-        const pct = currentStep >= REVIEW_STEP
-          ? 100
-          : ((currentStep + 1) / TOTAL_QUESTIONS) * 100;
-        progressFill.style.width = `${pct}%`;
-
-        if (currentStep === REVIEW_STEP) {
-          stepIndicator.textContent = 'Review';
-        } else if (currentStep === DONE_STEP) {
-          stepIndicator.textContent = 'Completed';
-        } else {
-          stepIndicator.textContent = `Question ${currentStep + 1} of ${TOTAL_QUESTIONS}`;
-        }
-
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle('is-active', idx === currentStep);
-          dot.classList.toggle('is-done', idx < currentStep);
-        });
-
-        prevBtn.disabled = currentStep === 0;
-        nextBtn.textContent = currentStep === TOTAL_QUESTIONS - 1 ? 'Review Listing' : 'Next';
-
-        if (currentStep === 0) {
-          setTimeout(() => usernameInput.focus(), 80);
-        } else if (currentStep === 1) {
-          setTimeout(() => priceInput.focus(), 80);
-        } else if (currentStep === 4) {
-          setTimeout(() => contactTypeSelect.focus(), 80);
-        }
-      }
-
-      function validateStep(step) {
-        if (step === 0) {
-          const cleaned = usernameInput.value.trim().replace(/^@+/, '');
-          if (!/^[a-zA-Z0-9_]{3,32}$/.test(cleaned)) {
-            showError('Enter a valid Telegram username (3–32 letters, numbers, or underscores).');
-            return false;
-          }
-          answers.username = '@' + cleaned;
-          return true;
-        }
-
-        if (step === 1) {
-          const raw = priceInput.value.trim().replace(/^\$+/, '');
-          const numeric = Number(raw.replace(/,/g, ''));
-          if (!raw || !Number.isFinite(numeric) || numeric <= 0) {
-            showError('Enter a valid asking price greater than 0.');
-            return false;
-          }
-          answers.price = '$' + raw;
-          return true;
-        }
-
-        if (step === 2) {
-          if (!answers.counterPrice) {
-            showError('Please select Yes or No for counter prices.');
-            return false;
-          }
-          return true;
-        }
-
-        if (step === 3) {
-          if (!answers.mmWilling) {
-            showError('Please choose whether you are willing to use Telegram MM.');
-            return false;
-          }
-          if (answers.mmWilling === 'yes' && answers.mmSelected.length === 0) {
-            showError('Select at least one middleman: @cold, @beam, or @cool.');
-            return false;
-          }
-          return true;
-        }
-
-        if (step === 4) {
-          const type = contactTypeSelect.value.trim();
-          const val = contactValueInput.value.trim();
-          if (!type) {
-            showError('Please select a contact method.');
-            return false;
-          }
-          if (!val) {
-            showError('Please enter your contact details.');
-            return false;
-          }
-          if (type === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-            showError('Please enter a valid email address.');
-            return false;
-          }
-          answers.contactType = type;
-          answers.contactValue = val;
-          return true;
-        }
-
-        return true;
-      }
-
-      function syncChoiceUI() {
-        counterButtons.forEach((btn) => {
-          const selected = btn.dataset.counter === answers.counterPrice;
-          btn.classList.toggle('is-selected', selected);
-          btn.setAttribute('aria-pressed', String(selected));
-        });
-
-        mmWillingButtons.forEach((btn) => {
-          const selected = btn.dataset.mmWilling === answers.mmWilling;
-          btn.classList.toggle('is-selected', selected);
-          btn.setAttribute('aria-pressed', String(selected));
-        });
-
-        mmPillButtons.forEach((btn) => {
-          const handle = btn.dataset.mm;
-          const selected = answers.mmSelected.includes(handle);
-          btn.classList.toggle('is-selected', selected);
-          btn.setAttribute('aria-pressed', String(selected));
-          btn.disabled = answers.mmWilling === 'no';
-          btn.style.opacity = answers.mmWilling === 'no' ? '0.42' : '1';
-        });
-      }
-
-      contactTypeSelect.addEventListener('change', () => {
-        clearError();
-        const type = contactTypeSelect.value;
-        if (type === 'Discord Username') {
-          contactValueInput.placeholder = 'e.g. username';
-        } else if (type === 'Telegram Username') {
-          contactValueInput.placeholder = 'e.g. @username';
-        } else if (type === 'Email') {
-          contactValueInput.placeholder = 'e.g. you@example.com';
-        } else if (type === 'Other') {
-          contactValueInput.placeholder = 'Platform and username/link';
-        } else {
-          contactValueInput.placeholder = 'Select a contact method first...';
-        }
-      });
-
-      counterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          answers.counterPrice = btn.dataset.counter;
-          clearError();
-          syncChoiceUI();
-        });
-      });
-
-      mmWillingButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          answers.mmWilling = btn.dataset.mmWilling;
-          if (answers.mmWilling === 'no') {
-            answers.mmSelected = [];
-          }
-          clearError();
-          syncChoiceUI();
-        });
-      });
-
-      mmPillButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (answers.mmWilling !== 'yes') {
-            answers.mmWilling = 'yes';
-          }
-          const handle = btn.dataset.mm;
-          if (answers.mmSelected.includes(handle)) {
-            answers.mmSelected = answers.mmSelected.filter((item) => item !== handle);
-          } else {
-            answers.mmSelected.push(handle);
-          }
-          clearError();
-          syncChoiceUI();
-        });
-      });
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function buildRowsHtml() {
-        const mmText = answers.mmWilling === 'yes'
-          ? `Yes (${answers.mmSelected.join(', ')})`
-          : 'No';
-        const rows = [
-          ['Username', answers.username],
-          ['Asking Price', answers.price],
-          ['Counter Prices', answers.counterPrice === 'yes' ? 'Yes' : 'No'],
-          ['Telegram MM', mmText],
-          ['Contact', `${answers.contactType}: ${answers.contactValue}`]
-        ];
-        return rows.map(([label, value]) => `
-          <div class="summary-row">
-            <span class="summary-label">${escapeHtml(label)}</span>
-            <span class="summary-value">${escapeHtml(value)}</span>
-          </div>
-        `).join('');
-      }
-
-      function saveListing() {
-        const entry = {
-          ...answers,
-          submittedAt: new Date().toISOString()
-        };
+      function readCookieState() {
         try {
-          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-          existing.push(entry);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+          const match = document.cookie.split('; ').find((row) => row.startsWith('illicit_state='));
+          if (!match) return null;
+          return JSON.parse(decodeURIComponent(match.split('=')[1]));
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeCookieState(data) {
+        try {
+          document.cookie = `illicit_state=${encodeURIComponent(JSON.stringify(data))}; max-age=31536000; path=/; SameSite=Lax`;
         } catch (_) {}
       }
 
-      async function sendToDiscordWebhook() {
-        const mmText = answers.mmWilling === 'yes'
-          ? `Yes (${answers.mmSelected.join(', ')})`
-          : 'No';
+      try {
+        const rawLocal = window.localStorage.getItem(PERSIST_STORAGE_KEY);
+        if (rawLocal) {
+          const parsed = JSON.parse(rawLocal);
+          if (parsed && typeof parsed === 'object') {
+            persistedStore = {
+              byIp: parsed.byIp && typeof parsed.byIp === 'object' ? parsed.byIp : {}
+            };
+          }
+        }
+      } catch (_) {}
 
-        const payload = {
-          username: 'Illicit Listings',
-          avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
-          embeds: [
-            {
-              title: 'New Telegram Username Listing',
-              url: 'https://illicit.me/telegram/',
-              color: 0x3b82f6,
-              thumbnail: {
-                url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png'
-              },
-              fields: [
-                { name: 'Username', value: `\`${answers.username}\``, inline: true },
-                { name: 'Asking Price', value: `\`${answers.price}\``, inline: true },
-                { name: 'Counter Prices', value: answers.counterPrice === 'yes' ? 'Yes' : 'No', inline: true },
-                { name: 'Willing to use MM (@cold, @beam, @cool)', value: mmText, inline: false },
-                { name: 'Contact Method', value: `**${answers.contactType}:** ${answers.contactValue}`, inline: false }
-              ],
-              timestamp: new Date().toISOString()
-            }
-          ]
-        };
-
-        const res = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) {
-          throw new Error(`Webhook error: ${res.status}`);
+      const cookieFallback = readCookieState();
+      if (cookieFallback && typeof cookieFallback === 'object') {
+        if (cookieFallback.byIp && typeof cookieFallback.byIp === 'object') {
+          Object.assign(persistedStore.byIp, cookieFallback.byIp);
         }
       }
 
-      nextBtn.addEventListener('click', () => {
-        if (!validateStep(currentStep)) return;
+      Object.keys(persistedStore.byIp).forEach((ipKey) => {
+        if (persistedStore.byIp[ipKey] && typeof persistedStore.byIp[ipKey] === 'object') {
+          persistedStore.byIp[ipKey].revealed = {};
+        }
+      });
 
-        if (currentStep === TOTAL_QUESTIONS - 1) {
-          reviewBox.innerHTML = buildRowsHtml();
-          goToStep(REVIEW_STEP, 'next');
+      function getCurrentIpBucket() {
+        if (!persistedStore.byIp[clientIpKey]) {
+          persistedStore.byIp[clientIpKey] = {
+            hearts: {},
+            liked: {},
+            revealed: {}
+          };
+        }
+        persistedStore.byIp[clientIpKey].revealed = {};
+        return persistedStore.byIp[clientIpKey];
+      }
+
+      function savePersistedStore() {
+        try {
+          window.localStorage.setItem(PERSIST_STORAGE_KEY, JSON.stringify(persistedStore));
+        } catch (_) {}
+        writeCookieState(persistedStore);
+      }
+
+      fetch('https://api.ipify.org?format=json')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && typeof data.ip === 'string' && data.ip.trim()) {
+            const oldBucket = persistedStore.byIp[clientIpKey];
+            clientIpKey = data.ip.trim();
+            if (!persistedStore.byIp[clientIpKey] && oldBucket) {
+              persistedStore.byIp[clientIpKey] = oldBucket;
+            }
+            getCurrentIpBucket().revealed = {};
+            savePersistedStore();
+            applySavedMediaState();
+          }
+        })
+        .catch(() => {});
+
+      function randomHeartCount(seedIndex) {
+        const min = 134;
+        const max = 982;
+        const hash = (((seedIndex + 17) * 2654435761) ^ ((seedIndex + 3) * 1597334677)) >>> 0;
+        const randUnit = (hash % 1000000) / 1000000;
+        return Math.floor(min + randUnit * (max - min + 1));
+      }
+
+      const HEART_SVG = `
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      `;
+
+      const mediaItems = [];
+      document.querySelectorAll('.media-card, .video-card').forEach((card, idx) => {
+        const isVideoCard = card.classList.contains('video-card');
+        const mediaId = `media_${idx}`;
+        const bucket = getCurrentIpBucket();
+
+        if (typeof bucket.hearts[mediaId] !== 'number') {
+          bucket.hearts[mediaId] = randomHeartCount(idx);
+        }
+        if (typeof bucket.liked[mediaId] !== 'boolean') {
+          bucket.liked[mediaId] = false;
+        }
+        bucket.revealed[mediaId] = false;
+
+        const footer = document.createElement('div');
+        footer.className = 'media-footer';
+
+        const heartBtn = document.createElement('button');
+        heartBtn.type = 'button';
+        heartBtn.className = 'heart-btn';
+        heartBtn.setAttribute('aria-label', 'Heart reaction');
+        heartBtn.innerHTML = `${HEART_SVG}<span class="heart-count"></span>`;
+
+        footer.appendChild(heartBtn);
+        card.appendChild(footer);
+
+        const frame = card.querySelector('.media-frame, .video-frame');
+        const vid = frame ? frame.querySelector('video') : null;
+
+        function syncItemUI() {
+          const currentBucket = getCurrentIpBucket();
+          if (typeof currentBucket.hearts[mediaId] !== 'number') {
+            currentBucket.hearts[mediaId] = randomHeartCount(idx);
+          }
+          currentBucket.revealed[mediaId] = false;
+          const isLiked = Boolean(currentBucket.liked[mediaId]);
+          const count = currentBucket.hearts[mediaId];
+          const isRevealed = Boolean(currentBucket.revealed[mediaId]);
+
+          heartBtn.classList.toggle('is-liked', isLiked);
+          const countSpan = heartBtn.querySelector('.heart-count');
+          if (countSpan) {
+            countSpan.textContent = String(count);
+          }
+
+          if (frame) {
+            frame.classList.toggle('is-revealed', isRevealed);
+            if (vid) {
+              vid.pause();
+              vid.controls = false;
+            }
+          }
+        }
+
+        heartBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const currentBucket = getCurrentIpBucket();
+          const currentlyLiked = Boolean(currentBucket.liked[mediaId]);
+          const currentCount = typeof currentBucket.hearts[mediaId] === 'number'
+            ? currentBucket.hearts[mediaId]
+            : randomHeartCount(idx);
+
+          if (currentlyLiked) {
+            currentBucket.liked[mediaId] = false;
+            currentBucket.hearts[mediaId] = Math.max(134, currentCount - 1);
+          } else {
+            currentBucket.liked[mediaId] = true;
+            currentBucket.hearts[mediaId] = currentCount + 1;
+          }
+          savePersistedStore();
+          syncItemUI();
+        });
+
+        mediaItems.push({ mediaId, isVideoCard, frame, vid, syncItemUI });
+      });
+
+      savePersistedStore();
+
+      function applySavedMediaState() {
+        mediaItems.forEach((item) => item.syncItemUI());
+      }
+
+      const state = {
+        sticky: [],
+        normal: []
+      };
+      let activeThread = null;
+
+      const listingView = document.getElementById('listing-view');
+      const threadView = document.getElementById('thread-view');
+      const backToListingBtn = document.getElementById('back-to-listing-btn');
+      const stickyContainer = document.getElementById('sticky-threads-list');
+      const normalContainer = document.getElementById('normal-threads-list');
+
+      const PIN_SVG = `
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" style="flex-shrink:0;" aria-hidden="true">
+          <path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/>
+        </svg>
+      `;
+
+      const CHAT_SVG = `
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb8c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+      `;
+
+      const LIGHTNING_SVG = `
+        <svg class="lightning-spark" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      `;
+
+      const SIMPLE_PFP_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <rect width="64" height="64" fill="#2b313a"/>
+          <circle cx="32" cy="24" r="10" fill="#999999"/>
+          <path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#999999"/>
+        </svg>
+      `)}`;
+
+      const DARK_EDGY_WORDS = [
+        'grim', 'void', 'dusk', 'hex', 'ash', 'rot', 'bleed', 'ghoul', 'abyss', 'crypt',
+        'doom', 'bane', 'scar', 'fang', 'wraith', 'night', 'gloom', 'curse', 'thorn', 'ruin',
+        'shade', 'skull', 'grave', 'murk', 'spite', 'dire', 'flesh', 'blood', 'chasm', 'vein',
+        'dread', 'husk', 'cinder', 'mire', 'slit', 'ghast', 'nox', 'pale', 'hollow', 'wrath',
+        'scorch', 'bone'
+      ].filter((w) => w.length >= 2 && w.length <= 5 && /^[a-z]+$/i.test(w));
+
+      function generateRandomDateAfterApr17_2025(seed) {
+        const start = new Date(2026, 10, 29).getTime();
+        const end = new Date(2026, 11, 17).getTime();
+        const span = end - start;
+        const hash = ((seed * 2654435761) >>> 0) % 1000003;
+        const offset = Math.floor((hash / 1000003) * span);
+        const d = new Date(start + offset);
+        const m = d.getMonth() + 1;
+        const day = d.getDate();
+        const y = d.getFullYear();
+        return `${m}/${day}/${y}`;
+      }
+
+      function generateFakeComments(totalCount) {
+        const list = [];
+        for (let i = 0; i < totalCount; i++) {
+          const nameIdx = ((i * 13) + (i % 7) * 3) % DARK_EDGY_WORDS.length;
+          list.push({
+            id: i + 1,
+            author: DARK_EDGY_WORDS[nameIdx],
+            avatar: SIMPLE_PFP_SVG,
+            body: 'bump',
+            timestamp: generateRandomDateAfterApr17_2025(i + 1)
+          });
+        }
+        return list;
+      }
+
+      function escapeHtml(str) {
+        if (typeof str !== 'string') return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function getAuthorClass(thread) {
+        if (thread.glowGreenBlackLightning) return 'author-glow-green-black-lightning';
+        if (thread.glowRedBlack) return 'author-glow-red-black';
+        if (thread.glowPink) return 'author-glow-pink';
+        return 'author-name';
+      }
+
+      function formatAuthorHtml(thread) {
+        const safeAuthor = escapeHtml(getThreadAuthor(thread));
+        const cls = getAuthorClass(thread);
+        if (thread.glowGreenBlackLightning) {
+          return `<span class="${cls}">${LIGHTNING_SVG}${safeAuthor}${LIGHTNING_SVG}</span>`;
+        }
+        return `<span class="${cls}">${safeAuthor}</span>`;
+      }
+
+      function renderThreadDetailContent(thread) {
+        if (!thread) return;
+        const localized = getThreadLocalized(thread);
+
+        const viewPinEl = document.getElementById('thread-view-pin');
+        if (viewPinEl) {
+          viewPinEl.style.display = thread.pinned ? '' : 'none';
+        }
+
+        const viewTitleEl = document.getElementById('thread-view-title');
+        viewTitleEl.textContent = localized.title;
+
+        const authorEl = document.getElementById('thread-view-author');
+        authorEl.innerHTML = thread.glowGreenBlackLightning
+          ? `${LIGHTNING_SVG}${escapeHtml(getThreadAuthor(thread))}${LIGHTNING_SVG}`
+          : escapeHtml(getThreadAuthor(thread));
+        authorEl.className = getAuthorClass(thread);
+
+        document.getElementById('thread-view-replies').textContent = '';
+        document.getElementById('thread-view-time').textContent = thread.timestamp || '11/29/2026';
+
+        const infoBox = document.querySelector('.nitro-info-box');
+        if (infoBox) {
+          if (typeof thread.contentHtml === 'string' && thread.contentHtml.trim()) {
+            infoBox.innerHTML = thread.contentHtml;
+          } else {
+            infoBox.innerHTML = localized.bodyHtml;
+          }
+        }
+      }
+
+      function showThreadView(thread) {
+        activeThread = thread;
+        renderThreadDetailContent(thread);
+        applySavedMediaState();
+        listingView.classList.add('is-hidden');
+        threadView.classList.remove('is-active');
+        void threadView.offsetWidth;
+        threadView.classList.add('is-active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showListingView() {
+        closeCustomFullscreen();
+        document.querySelectorAll('#thread-view video').forEach((vid) => {
+          vid.pause();
+        });
+        activeThread = null;
+        threadView.classList.remove('is-active');
+        listingView.classList.remove('is-hidden');
+        void listingView.offsetWidth;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openThread(thread) {
+        if (thread && thread.externalUrl) {
+          window.open(thread.externalUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        showThreadView(thread);
+      }
+
+      backToListingBtn.addEventListener('click', showListingView);
+
+      function createThreadBlockElement(thread) {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+        const localized = getThreadLocalized(thread);
+
+        const block = document.createElement('div');
+        block.className = 'thread-block';
+
+        const row = document.createElement('div');
+        row.className = 'thread-row';
+
+        const targetUrl = thread.externalUrl || thread.url || '#thread-nitro';
+
+        let prefixHtml = '';
+        if (thread.pinned) prefixHtml += PIN_SVG;
+
+        const authorHtml = formatAuthorHtml(thread);
+
+        const postTimestamp = thread.timestamp || '11/29/2026';
+
+        row.innerHTML = `
+          <a href="${escapeHtml(targetUrl)}" ${thread.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="thread-row__main" draggable="false">
+            <div class="thread-content">
+              <div class="thread-title-line">
+                ${prefixHtml}
+                <span class="thread-title-text">${escapeHtml(localized.title)}</span>
+              </div>
+              <div class="thread-meta-line">
+                <span>${escapeHtml(dict.byPrefix)}</span>
+                ${authorHtml}
+              </div>
+            </div>
+          </a>
+          <button
+            type="button"
+            class="thread-row__replies"
+            aria-expanded="false"
+            title="${escapeHtml(dict.toggleCommentsTitle)}"
+          >
+            ${CHAT_SVG}
+          </button>
+          <div class="thread-row__time">
+            ${escapeHtml(postTimestamp)}
+          </div>
+        `;
+
+        const panel = document.createElement('div');
+        panel.className = 'replies-panel';
+        panel.innerHTML = `
+          <div class="locked-comments-box">
+            <span class="locked-comments-box__title">${escapeHtml(dict.commentsError)}</span>
+          </div>
+        `;
+
+        const mainLink = row.querySelector('.thread-row__main');
+        mainLink.addEventListener('click', (e) => {
+          if (thread.externalUrl) {
+            return;
+          }
+          e.preventDefault();
+          openThread(thread);
+        });
+
+        const commentsBtn = row.querySelector('.thread-row__replies');
+        commentsBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const isOpen = panel.classList.toggle('is-open');
+          commentsBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        block.appendChild(row);
+        block.appendChild(panel);
+        return block;
+      }
+
+      function renderSection(container, threads, emptyMessage) {
+        container.innerHTML = '';
+        if (!threads || threads.length === 0) {
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-state-box';
+          emptyDiv.textContent = emptyMessage;
+          container.appendChild(emptyDiv);
           return;
         }
 
-        goToStep(currentStep + 1, 'next');
-      });
+        const orderedThreads = container === stickyContainer
+          ? [...threads].sort((a, b) => (a.id === 'custom-post' ? 1 : 0) - (b.id === 'custom-post' ? 1 : 0))
+          : threads;
 
-      prevBtn.addEventListener('click', () => {
-        if (currentStep > 0) {
-          goToStep(currentStep - 1, 'prev');
-        }
-      });
+        orderedThreads.forEach((thread) => {
+          container.appendChild(createThreadBlockElement(thread));
+        });
+      }
 
-      reviewEditBtn.addEventListener('click', () => {
-        goToStep(0, 'prev');
-      });
+      function renderAll() {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
+        renderSection(stickyContainer, state.sticky, dict.emptySticky);
+        renderSection(normalContainer, state.normal, dict.emptyNormal);
+      }
 
-      submitListingBtn.addEventListener('click', async () => {
-        clearError();
-        submitListingBtn.disabled = true;
-        reviewEditBtn.disabled = true;
-        const originalText = submitListingBtn.textContent;
-        submitListingBtn.textContent = 'Submitting...';
-
+      function applyLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'ru';
+        document.documentElement.lang = currentLang;
         try {
-          await sendToDiscordWebhook();
-          saveListing();
-          summaryBox.innerHTML = buildRowsHtml();
-          goToStep(DONE_STEP, 'next');
-        } catch (err) {
-          showError('Failed to send listing. Please try again.');
-        } finally {
-          submitListingBtn.disabled = false;
-          reviewEditBtn.disabled = false;
-          submitListingBtn.textContent = originalText;
+          window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (_) {}
+
+        const dict = TRANSLATIONS[currentLang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+
+        const langLabel = document.getElementById('lang-toggle-label');
+        if (langLabel) {
+          langLabel.textContent = dict.langButton;
+        }
+
+        backToListingBtn.setAttribute('title', dict.backTitle);
+        backToListingBtn.setAttribute('aria-label', dict.backTitle);
+
+        renderAll();
+
+        if (activeThread) {
+          renderThreadDetailContent(activeThread);
+        }
+      }
+
+      const langToggleBtn = document.getElementById('lang-toggle-btn');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'ru' ? 'en' : 'ru');
+        });
+      }
+
+      window.ForumUI = {
+        addThread(threadData) {
+          const section = threadData.section === 'sticky' ? 'sticky' : 'normal';
+          const entry = {
+            pinned: section === 'sticky',
+            timestamp: '11/29/2026',
+            comments: [],
+            ...threadData,
+            author: threadData.author || AUTHOR_NAME
+          };
+          state[section].push(entry);
+          renderAll();
+        },
+        clearThreads() {
+          state.sticky = [];
+          state.normal = [];
+          renderAll();
+        },
+        getState() {
+          return {
+            sticky: [...state.sticky],
+            normal: [...state.normal]
+          };
+        }
+      };
+
+      const fakeComments = generateFakeComments(427);
+      const customPostComments = generateFakeComments(162);
+      const telegramUsernamesComments = generateFakeComments(218);
+      const boostsComments = generateFakeComments(94);
+
+      window.ForumUI.addThread({
+        id: 'nitro-gift',
+        section: 'sticky',
+        title: '1 месяц Nitro — ссылка-подарок',
+        author: AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowRedBlack: true,
+        replies: fakeComments.length,
+        comments: fakeComments,
+        timestamp: '11/29/2026',
+        url: '#thread-nitro'
+      });
+
+      window.ForumUI.addThread({
+        id: 'custom-post',
+        section: 'sticky',
+        title: 'Хотите разместить собственный пост на форуме?',
+        author: AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowRedBlack: true,
+        replies: customPostComments.length,
+        comments: customPostComments,
+        timestamp: '12/14/2026',
+        url: '#thread-custom-post'
+      });
+
+      window.ForumUI.addThread({
+        id: 'telegram-usernames-auto',
+        section: 'normal',
+        title: 'Продайте нам свои юзернеймы Telegram мгновенно | Автоматический листинг',
+        author: ADMIN_AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowGreenBlackLightning: true,
+        replies: telegramUsernamesComments.length,
+        comments: telegramUsernamesComments,
+        timestamp: '12/18/2026',
+        url: 'https://illicit.me/telegram/',
+        externalUrl: 'https://illicit.me/telegram/'
+      });
+
+      window.ForumUI.addThread({
+        id: 'discord-boosts-14',
+        section: 'sticky',
+        title: 'Discord — 14 бустов сервера на 1 месяц',
+        author: AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowRedBlack: true,
+        replies: boostsComments.length,
+        comments: boostsComments,
+        timestamp: '12/17/2026',
+        url: '#thread-discord-boosts-14'
+      });
+
+      applyLanguage('ru');
+
+      const lightbox = document.getElementById('custom-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxVideo = document.getElementById('lightbox-video');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openCustomFullscreenImage(imgEl) {
+        if (!imgEl || !imgEl.src) return;
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute('src');
+        lightboxVideo.style.display = 'none';
+        lightboxImg.src = imgEl.src;
+        lightboxImg.style.display = 'block';
+        lightbox.classList.remove('is-open');
+        void lightbox.offsetWidth;
+        lightbox.classList.add('is-open');
+      }
+
+      function openCustomFullscreenVideo(src) {
+        if (!src) return;
+        document.querySelectorAll('#thread-view video').forEach((vid) => vid.pause());
+        lightboxImg.removeAttribute('src');
+        lightboxImg.style.display = 'none';
+        lightboxVideo.src = src;
+        lightboxVideo.style.display = 'block';
+        lightbox.classList.remove('is-open');
+        void lightbox.offsetWidth;
+        lightbox.classList.add('is-open');
+        lightboxVideo.play().catch(() => {});
+      }
+
+      function closeCustomFullscreen() {
+        lightbox.classList.remove('is-open');
+        lightboxVideo.pause();
+      }
+
+      lightboxClose.addEventListener('click', closeCustomFullscreen);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeCustomFullscreen();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCustomFullscreen();
+          hideContextMenu();
         }
       });
 
-      form.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && (currentStep < 2 || currentStep === 4)) {
+      const ctxMenu = document.getElementById('custom-context-menu');
+      const ctxSave = document.getElementById('ctx-save');
+      const ctxCopy = document.getElementById('ctx-copy');
+      const ctxCopyLink = document.getElementById('ctx-copy-link');
+      let targetImgEl = null;
+
+      function hideContextMenu() {
+        ctxMenu.classList.remove('is-open');
+      }
+
+      function showContextMenuAt(x, y, imgEl) {
+        targetImgEl = imgEl;
+        const menuW = 204;
+        const menuH = 108;
+        const left = Math.min(window.innerWidth - menuW - 8, Math.max(8, x));
+        const top = Math.min(window.innerHeight - menuH - 8, Math.max(8, y));
+        ctxMenu.style.left = `${left}px`;
+        ctxMenu.style.top = `${top}px`;
+        ctxMenu.classList.remove('is-open');
+        void ctxMenu.offsetWidth;
+        ctxMenu.classList.add('is-open');
+      }
+
+      document.addEventListener('contextmenu', (e) => {
+        const card = e.target.closest('.media-card');
+        const img = card ? card.querySelector('.media-frame img') : null;
+        if (lightbox.classList.contains('is-open') && lightboxImg.style.display !== 'none' && lightboxImg.src && (e.target.closest('.lightbox-box') || e.target.id === 'lightbox-img')) {
           e.preventDefault();
-          nextBtn.click();
+          showContextMenuAt(e.clientX, e.clientY, lightboxImg);
+        } else if (img && img.src) {
+          e.preventDefault();
+          showContextMenuAt(e.clientX, e.clientY, img);
+        } else {
+          e.preventDefault();
+          hideContextMenu();
         }
       });
 
-      newBtn.addEventListener('click', () => {
-        answers.username = '';
-        answers.price = '';
-        answers.counterPrice = null;
-        answers.mmWilling = null;
-        answers.mmSelected = [];
-        answers.contactType = '';
-        answers.contactValue = '';
-        usernameInput.value = '';
-        priceInput.value = '';
-        contactTypeSelect.value = '';
-        contactValueInput.value = '';
-        contactValueInput.placeholder = 'Select a contact method first...';
-        syncChoiceUI();
-        goToStep(0, 'prev');
+      document.addEventListener('click', (e) => {
+        if (!ctxMenu.contains(e.target)) {
+          hideContextMenu();
+        }
       });
 
-      syncChoiceUI();
+      ctxSave.addEventListener('click', async () => {
+        if (!targetImgEl || !targetImgEl.src) return;
+        const url = targetImgEl.src;
+        hideContextMenu();
+        try {
+          const res = await fetch(url);
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = 'image.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+        } catch (_) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'image.png';
+          a.target = '_blank';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      });
+
+      ctxCopy.addEventListener('click', async () => {
+        if (!targetImgEl || !targetImgEl.src) return;
+        const url = targetImgEl.src;
+        hideContextMenu();
+        try {
+          const res = await fetch(url);
+          const blob = await res.blob();
+          const pngBlob = blob.type === 'image/png' ? blob : await new Promise((resolve) => {
+            const c = document.createElement('canvas');
+            c.width = targetImgEl.naturalWidth || 640;
+            c.height = targetImgEl.naturalHeight || 400;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(targetImgEl, 0, 0);
+            c.toBlob((b) => resolve(b || blob), 'image/png');
+          });
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ [pngBlob.type || 'image/png']: pngBlob })]);
+          }
+        } catch (_) {}
+      });
+
+      ctxCopyLink.addEventListener('click', async () => {
+        if (!targetImgEl || !targetImgEl.src) return;
+        const url = targetImgEl.src;
+        hideContextMenu();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          }
+        } catch (_) {}
+      });
+
+      mediaItems.forEach((item, idx) => {
+        const card = item.frame ? item.frame.closest('.media-card, .video-card') : null;
+        if (card) {
+          card.style.setProperty('--card-index', String(idx));
+        }
+
+        const frame = item.frame;
+        if (!frame) return;
+
+        const img = frame.querySelector('img');
+        const vid = frame.querySelector('video');
+        const expandBtn = frame.querySelector('.video-expand-btn');
+
+        if (img) {
+          frame.addEventListener('click', () => {
+            if (!frame.classList.contains('is-revealed')) {
+              frame.classList.add('is-revealed');
+              return;
+            }
+            openCustomFullscreenImage(img);
+          });
+        }
+
+        if (vid) {
+          if (expandBtn) {
+            expandBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (!frame.classList.contains('is-revealed')) {
+                frame.classList.add('is-revealed');
+                vid.controls = true;
+              }
+              openCustomFullscreenVideo(vid.currentSrc || vid.src);
+            });
+          }
+
+          frame.addEventListener('click', () => {
+            if (!frame.classList.contains('is-revealed')) {
+              frame.classList.add('is-revealed');
+              vid.controls = true;
+              vid.play().catch(() => {});
+            }
+          });
+        }
+      });
+
+      applySavedMediaState();
     })();
+
+    // Copy button using execCommand fallback for iframe compatibility
+    document.querySelectorAll('.nitro-copy-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const text = button.dataset.copy;
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+          const oldText = button.textContent;
+          button.textContent = document.documentElement.lang === 'en' ? 'Copied' : 'Скопировано';
+          button.classList.add('is-copied');
+          setTimeout(() => {
+            button.textContent = oldText;
+            button.classList.remove('is-copied');
+          }, 1400);
+        } catch (_) {}
+      });
+    });
   </script>
 </body>
 </html>
