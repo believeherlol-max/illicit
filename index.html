@@ -1877,7 +1877,10 @@
       const LANG_STORAGE_KEY = 'illicit_lang_v1';
       let currentLang = 'ru';
       try {
-        window.localStorage.setItem(LANG_STORAGE_KEY, 'ru');
+        const savedLang = window.localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang === 'en' || savedLang === 'ru') {
+          currentLang = savedLang;
+        }
       } catch (_) {}
 
       const AUTHOR_NAME = 'asfjhgkl';
@@ -1963,6 +1966,20 @@
                 <div class="nitro-tg-row">
                   <a href="https://illicit.me/tiktok/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
                     https://illicit.me/tiktok/
+                  </a>
+                </div>
+              `
+            },
+            'discord-accounts-auto': {
+              title: 'Продайте нам свои аккаунты и значки Discord мгновенно | Автоматический листинг',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Автоматический листинг для мгновенной продажи аккаунтов и значков Discord:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/discord/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/discord/
                   </a>
                 </div>
               `
@@ -2067,6 +2084,20 @@
                 <div class="nitro-tg-row">
                   <a href="https://illicit.me/tiktok/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
                     https://illicit.me/tiktok/
+                  </a>
+                </div>
+              `
+            },
+            'discord-accounts-auto': {
+              title: 'Sell us your discord accounts and badges instantly | Automated Listing',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Automated listing for instant Discord account and badge sales:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/discord/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/discord/
                   </a>
                 </div>
               `
@@ -2679,6 +2710,7 @@
       const customPostComments = generateFakeComments(162);
       const telegramUsernamesComments = generateFakeComments(218);
       const tiktokAccountsComments = generateFakeComments(218);
+      const discordAccountsComments = generateFakeComments(218);
       const boostsComments = generateFakeComments(94);
 
       window.ForumUI.addThread({
@@ -2736,6 +2768,20 @@
       });
 
       window.ForumUI.addThread({
+        id: 'discord-accounts-auto',
+        section: 'normal',
+        title: 'Продайте нам свои аккаунты и значки Discord мгновенно | Автоматический листинг',
+        author: ADMIN_AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowGreenBlackLightning: true,
+        replies: discordAccountsComments.length,
+        comments: discordAccountsComments,
+        timestamp: '12/18/2026',
+        url: 'https://illicit.me/discord/',
+        externalUrl: 'https://illicit.me/discord/'
+      });
+
+      window.ForumUI.addThread({
         id: 'discord-boosts-14',
         section: 'sticky',
         title: 'Discord — 14 бустов сервера на 1 месяц',
@@ -2748,7 +2794,7 @@
         url: '#thread-discord-boosts-14'
       });
 
-      applyLanguage('ru');
+      applyLanguage(currentLang);
 
       const lightbox = document.getElementById('custom-lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
