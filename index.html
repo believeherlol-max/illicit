@@ -2873,6 +2873,7 @@
 
 
       window.addPublicListingItem = function(item) {
+        const isDiscord = item.category === 'Discord' || Boolean(item.accountType);
         const mmText = item.mmWilling === 'yes'
           ? `Yes (${(item.mmSelected || []).join(', ')})`
           : 'No';
@@ -2888,10 +2889,39 @@
           `
           : '';
 
+        const badgesText = Array.isArray(item.badges) && item.badges.length
+          ? item.badges.map((b) => {
+              const prog = item.badgeProgression && item.badgeProgression[b];
+              return prog ? `${b} (${prog})` : b;
+            }).join(', ')
+          : '';
+
+        const title = isDiscord
+          ? `DC: ${item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || '@unknown')} — ${item.price || ''}`
+          : `TG: ${item.username || '@unknown'} — ${item.price || ''}`;
+
+        const subjectGrid = isDiscord
+          ? `
+              <div class="public-meta-item">
+                <div class="public-meta-label">Discord ${escapeHtml(item.accountType || 'Listing')}</div>
+                <div class="public-meta-val">${escapeHtml(item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || ''))}</div>
+              </div>
+            `
+          : `
+              <div class="public-meta-item">
+                <div class="public-meta-label">Telegram Username</div>
+                <div class="public-meta-val">${escapeHtml(item.username || '')}</div>
+              </div>
+            `;
+
+        const extraDetailsHtml = item.additionalDetails
+          ? `<p class="nitro-text">${escapeHtml(item.additionalDetails)}</p>`
+          : '';
+
         window.ForumUI.addThread({
-          id: item.id || ('tg_' + Math.random().toString(36).slice(2)),
+          id: item.id || ((isDiscord ? 'dc_' : 'tg_') + Math.random().toString(36).slice(2)),
           section: 'public',
-          title: `TG: ${item.username || '@unknown'} — ${item.price || ''}`,
+          title,
           author: 'Member',
           avatar: SIMPLE_PFP_SVG,
           replies: 0,
@@ -2901,10 +2931,7 @@
           contentHtml: `
             <div class="nitro-price">${escapeHtml(item.price || '')}</div>
             <div class="public-meta-grid">
-              <div class="public-meta-item">
-                <div class="public-meta-label">Telegram Username</div>
-                <div class="public-meta-val">${escapeHtml(item.username || '')}</div>
-              </div>
+              ${subjectGrid}
               <div class="public-meta-item">
                 <div class="public-meta-label">Counter Offers</div>
                 <div class="public-meta-val">${item.counterPrice === 'yes' ? 'Yes, allowed' : 'No, firm price'}</div>
@@ -2918,6 +2945,7 @@
                 <div class="public-meta-val">${escapeHtml(item.contactValue || '')}</div>
               </div>
             </div>
+            ${extraDetailsHtml}
             ${screenshotHtml}
           `
         });
