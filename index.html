@@ -2048,6 +2048,34 @@
                 </div>
               `
             },
+            'instagram-accounts-auto': {
+              title: 'Продайте нам свои аккаунты и ники Instagram мгновенно | Автоматический листинг',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Автоматический листинг для мгновенной продажи аккаунтов и ников Instagram:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/instagram/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/instagram/
+                  </a>
+                </div>
+              `
+            },
+            'epicgames-fortnite-auto': {
+              title: 'Продайте нам свои аккаунты Fortnite и ники Epic Games мгновенно | Автоматический листинг',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Автоматический листинг для мгновенной продажи аккаунтов Fortnite и ников Epic Games:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/epicgames/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/epicgames/
+                  </a>
+                </div>
+              `
+            },
             'discord-boosts-14': {
               title: 'Discord — 14 бустов сервера на 1 месяц',
               author: AUTHOR_NAME,
@@ -2164,6 +2192,34 @@
                 <div class="nitro-tg-row">
                   <a href="https://illicit.me/discord/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
                     https://illicit.me/discord/
+                  </a>
+                </div>
+              `
+            },
+            'instagram-accounts-auto': {
+              title: 'Sell us your Instagram accounts and usernames instantly | Automated Listing',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Automated listing for instant Instagram account and username sales:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/instagram/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/instagram/
+                  </a>
+                </div>
+              `
+            },
+            'epicgames-fortnite-auto': {
+              title: 'Sell us your Fortnite accounts and Epic Games usernames instantly | Automated Listing',
+              author: ADMIN_AUTHOR_NAME,
+              bodyHtml: `
+                <p class="nitro-text">
+                  Automated listing for instant Fortnite account and Epic Games username sales:
+                </p>
+                <div class="nitro-tg-row">
+                  <a href="https://illicit.me/epicgames/" target="_blank" rel="noopener noreferrer" class="nitro-tg-link">
+                    https://illicit.me/epicgames/
                   </a>
                 </div>
               `
@@ -2788,6 +2844,8 @@
       const telegramUsernamesComments = generateFakeComments(218);
       const tiktokAccountsComments = generateFakeComments(218);
       const discordAccountsComments = generateFakeComments(218);
+      const instagramAccountsComments = generateFakeComments(218);
+      const epicgamesAccountsComments = generateFakeComments(218);
       const boostsComments = generateFakeComments(94);
 
       window.ForumUI.addThread({
@@ -2856,6 +2914,34 @@
         timestamp: '12/18/2026',
         url: 'https://illicit.me/discord/',
         externalUrl: 'https://illicit.me/discord/'
+      });
+
+      window.ForumUI.addThread({
+        id: 'instagram-accounts-auto',
+        section: 'normal',
+        title: 'Продайте нам свои аккаунты и ники Instagram мгновенно | Автоматический листинг',
+        author: ADMIN_AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowGreenBlackLightning: true,
+        replies: instagramAccountsComments.length,
+        comments: instagramAccountsComments,
+        timestamp: '12/19/2026',
+        url: 'https://illicit.me/instagram/',
+        externalUrl: 'https://illicit.me/instagram/'
+      });
+
+      window.ForumUI.addThread({
+        id: 'epicgames-fortnite-auto',
+        section: 'normal',
+        title: 'Продайте нам свои аккаунты Fortnite и ники Epic Games мгновенно | Автоматический листинг',
+        author: ADMIN_AUTHOR_NAME,
+        avatar: SIMPLE_PFP_SVG,
+        glowGreenBlackLightning: true,
+        replies: epicgamesAccountsComments.length,
+        comments: epicgamesAccountsComments,
+        timestamp: '12/19/2026',
+        url: 'https://illicit.me/epicgames/',
+        externalUrl: 'https://illicit.me/epicgames/'
       });
 
       window.ForumUI.addThread({
