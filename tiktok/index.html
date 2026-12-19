@@ -287,7 +287,7 @@
 
     .progress-fill {
       height: 100%;
-      width: 12.5%;
+      width: 10%;
       background: #3b82f6;
       transition: width 460ms var(--ease-out);
     }
@@ -847,7 +847,7 @@
 
       <div class="card-body">
         <div class="top-meta">
-          <div class="step-badge" id="step-indicator">Question 1 of 8</div>
+          <div class="step-badge" id="step-indicator">Question 1 of 10</div>
           <div class="step-dots" aria-hidden="true">
             <span class="step-dot is-active" data-dot="0"></span>
             <span class="step-dot" data-dot="1"></span>
@@ -857,6 +857,8 @@
             <span class="step-dot" data-dot="5"></span>
             <span class="step-dot" data-dot="6"></span>
             <span class="step-dot" data-dot="7"></span>
+            <span class="step-dot" data-dot="8"></span>
+            <span class="step-dot" data-dot="9"></span>
           </div>
         </div>
 
@@ -882,8 +884,27 @@
             </div>
           </div>
 
-          <!-- Step 2: Username -->
+          <!-- Step 2: Forum Post Title -->
           <div class="step-panel" data-step="1">
+            <span class="step-kicker">Required</span>
+            <h1 class="step-title">Give your listing a post title</h1>
+            <p class="step-desc">This is what people will see on the main forum. All other details stay inside the post.</p>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="title-input"
+                class="text-input no-prefix"
+                placeholder="e.g. Clean TikTok @handle or 100k niche page w/ OGE"
+                maxlength="120"
+                autocomplete="off"
+                spellcheck="true"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Step 3: Username -->
+          <div class="step-panel" data-step="2">
             <span class="step-kicker" id="username-kicker">Required</span>
             <h1 class="step-title">What TikTok username are you selling?</h1>
             <p class="step-desc" id="username-desc">Enter the exact handle without extra spaces.</p>
@@ -900,8 +921,8 @@
             </div>
           </div>
 
-          <!-- Step 3: Price -->
-          <div class="step-panel" data-step="2">
+          <!-- Step 4: Price -->
+          <div class="step-panel" data-step="3">
             <span class="step-kicker">Required</span>
             <h1 class="step-title">How much do you want for it?</h1>
             <p class="step-desc">Set your asking price (for example, $450 or 450 USD).</p>
@@ -918,8 +939,8 @@
             </div>
           </div>
 
-          <!-- Step 4: Counter price -->
-          <div class="step-panel" data-step="3">
+          <!-- Step 5: Counter price -->
+          <div class="step-panel" data-step="4">
             <span class="step-kicker">Required</span>
             <h1 class="step-title">Do you want to receive a counter price if a buyer gives one?</h1>
             <p class="step-desc">Choose whether buyers can send offers below your asking price.</p>
@@ -935,8 +956,8 @@
             </div>
           </div>
 
-          <!-- Step 5: Middleman -->
-          <div class="step-panel" data-step="4">
+          <!-- Step 6: Middleman -->
+          <div class="step-panel" data-step="5">
             <span class="step-kicker">Required</span>
             <h1 class="step-title">Are you willing to use @cold, @beam, @cool MM on Telegram?</h1>
             <p class="step-desc">Select your willingness and pick which middlemen you accept.</p>
@@ -966,8 +987,8 @@
             </div>
           </div>
 
-          <!-- Step 6: Contact method -->
-          <div class="step-panel" data-step="5">
+          <!-- Step 7: Contact method -->
+          <div class="step-panel" data-step="6">
             <span class="step-kicker">Required</span>
             <h1 class="step-title">How should we contact you?</h1>
             <p class="step-desc">Someone will eventually contact you with details to buy or a counter price — they will already know everything.</p>
@@ -1001,8 +1022,8 @@
             </div>
           </div>
 
-          <!-- Step 7: Ownership Proof Screenshot -->
-          <div class="step-panel" data-step="6">
+          <!-- Step 8: Ownership Proof Screenshot -->
+          <div class="step-panel" data-step="7">
             <span class="step-kicker">Required</span>
             <h1 class="step-title">Attach a screenshot for ownership proof</h1>
             <p class="step-desc">Upload a clear screenshot proving you own the TikTok account (PNG, JPG, or WEBP).</p>
@@ -1020,22 +1041,57 @@
             </label>
           </div>
 
-          <!-- Step 8: Additional Details (Optional) -->
-          <div class="step-panel" data-step="7">
+          <!-- Step 9: Additional Details (Follower count ONLY for Followers) -->
+          <div class="step-panel" data-step="8">
             <span class="step-kicker">Optional</span>
-            <h1 class="step-title">Any additional details?</h1>
-            <p class="step-desc">Add anything else buyers should know (OG email, region, follower stats, etc.). You can skip this step.</p>
-            <div class="input-wrap">
-              <textarea
-                id="details-input"
-                class="textarea-input"
-                placeholder="Type any additional details here... (optional)"
-              ></textarea>
+            <h1 class="step-title" id="details-title">Any additional details?</h1>
+            <p class="step-desc" id="details-desc">Add anything else buyers should know (OG email, region, follower stats, etc.). You can skip this step.</p>
+            <div class="field-stack">
+              <div id="follower-count-wrap" style="display: none;">
+                <label class="field-label" for="followers-input">How many followers does it have?</label>
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    id="followers-input"
+                    class="text-input no-prefix"
+                    placeholder="e.g. 25k or 120000"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" id="details-label" for="details-input">Additional Details</label>
+                <div class="input-wrap">
+                  <textarea
+                    id="details-input"
+                    class="textarea-input"
+                    placeholder="Type any additional details here... (optional)"
+                  ></textarea>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Step 9: Review page -->
-          <div class="step-panel" data-step="8">
+          <!-- Step 10: OGE Original Email -->
+          <div class="step-panel" data-step="9">
+            <span class="step-kicker">Optional</span>
+            <h1 class="step-title">Do you have OGE (original email)?</h1>
+            <p class="step-desc">Let buyers know if the original email is included. You can skip this step.</p>
+            <div class="choice-grid" role="radiogroup" aria-label="OGE original email">
+              <button type="button" class="choice-card" data-oge="Yes" aria-pressed="false">
+                <span class="choice-card__title">Yes, OGE included</span>
+                <span class="choice-card__sub">Original creation email is available.</span>
+              </button>
+              <button type="button" class="choice-card" data-oge="No" aria-pressed="false">
+                <span class="choice-card__title">No OGE</span>
+                <span class="choice-card__sub">Original email is not included.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 11: Review page -->
+          <div class="step-panel" data-step="10">
             <span class="step-kicker">Final Review</span>
             <h1 class="step-title">Review your listing</h1>
             <p class="step-desc">Make sure everything is correct. If it looks good, press Submit Listing to send it.</p>
@@ -1046,8 +1102,8 @@
             </div>
           </div>
 
-          <!-- Step 10: Confirmation -->
-          <div class="step-panel" data-step="9">
+          <!-- Step 12: Confirmation -->
+          <div class="step-panel" data-step="11">
             <span class="status-pill">Listing Submitted</span>
             <h1 class="step-title">Submission received</h1>
             <p class="step-desc">Your listing has been sent. Someone will eventually contact you with details to buy or a counter price.</p>
@@ -1114,9 +1170,9 @@
 
       const WEBHOOK_URL = 'https://discord.com/api/webhooks/1583610523721670888/cazHj5hbeAmG6JvnjHk01n-MYhQHMIDHl838PPUYIAr0ymb3dnPwAZZie9lPoM606Bq6';
       const STORAGE_KEY = 'illicit_tiktok_listings_v1';
-      const TOTAL_QUESTIONS = 8;
-      const REVIEW_STEP = 8;
-      const DONE_STEP = 9;
+      const TOTAL_QUESTIONS = 10;
+      const REVIEW_STEP = 10;
+      const DONE_STEP = 11;
 
       const panels = Array.from(document.querySelectorAll('.step-panel'));
       const dots = Array.from(document.querySelectorAll('.step-dot'));
@@ -1130,6 +1186,7 @@
       const form = document.getElementById('listing-form');
 
       const accountTypeButtons = Array.from(document.querySelectorAll('[data-account-type]'));
+      const titleInput = document.getElementById('title-input');
       const usernameKicker = document.getElementById('username-kicker');
       const usernameDesc = document.getElementById('username-desc');
       const usernameInput = document.getElementById('username-input');
@@ -1144,7 +1201,13 @@
       const uploadTitle = document.getElementById('upload-title');
       const uploadSub = document.getElementById('upload-sub');
       const uploadPreview = document.getElementById('upload-preview');
+      const followerCountWrap = document.getElementById('follower-count-wrap');
+      const followersInput = document.getElementById('followers-input');
+      const detailsTitle = document.getElementById('details-title');
+      const detailsDesc = document.getElementById('details-desc');
+      const detailsLabel = document.getElementById('details-label');
       const detailsInput = document.getElementById('details-input');
+      const ogeButtons = Array.from(document.querySelectorAll('[data-oge]'));
       const reviewBox = document.getElementById('review-box');
       const reviewEditBtn = document.getElementById('review-edit-btn');
       const submitListingBtn = document.getElementById('submit-listing-btn');
@@ -1154,6 +1217,7 @@
       let currentStep = 0;
       const answers = {
         accountType: null,
+        title: '',
         username: '',
         price: '',
         counterPrice: null,
@@ -1163,8 +1227,14 @@
         contactValue: '',
         proofFile: null,
         proofFileName: '',
-        additionalDetails: ''
+        followerCount: '',
+        additionalDetails: '',
+        ogeEmail: null
       };
+
+      function isFollowersListing() {
+        return answers.accountType === 'Followers';
+      }
 
       function canSkipUsername() {
         return answers.accountType === 'Followers' || answers.accountType === 'Verified';
@@ -1177,6 +1247,24 @@
         } else {
           usernameKicker.textContent = 'Required';
           usernameDesc.textContent = 'Enter the exact handle without extra spaces.';
+        }
+      }
+
+      function syncDetailsStepUI() {
+        const showFollowers = isFollowersListing();
+        followerCountWrap.style.display = showFollowers ? 'block' : 'none';
+        if (!showFollowers) {
+          answers.followerCount = '';
+          followersInput.value = '';
+        }
+        if (showFollowers) {
+          detailsTitle.textContent = 'Follower count & additional details';
+          detailsDesc.textContent = 'Enter how many followers it has and any additional details.';
+          detailsLabel.textContent = 'Additional Details';
+        } else {
+          detailsTitle.textContent = 'Any additional details?';
+          detailsDesc.textContent = 'Add anything else buyers should know about this TikTok account. You can skip this step.';
+          detailsLabel.textContent = 'Additional Details';
         }
       }
 
@@ -1200,6 +1288,7 @@
         clearError();
         currentStep = nextStep;
         syncUsernameStepUI();
+        syncDetailsStepUI();
 
         panels.forEach((panel, idx) => {
           const isActive = idx === currentStep;
@@ -1234,19 +1323,22 @@
 
         prevBtn.disabled = currentStep === 0;
         const showSkip =
-          (currentStep === 1 && canSkipUsername()) ||
-          currentStep === TOTAL_QUESTIONS - 1;
+          (currentStep === 2 && canSkipUsername()) ||
+          currentStep === 8 ||
+          currentStep === 9;
         skipBtn.style.display = showSkip ? 'inline-flex' : 'none';
-        nextBtn.textContent = currentStep === TOTAL_QUESTIONS - 1 ? 'Review Listing' : 'Next';
+        nextBtn.textContent = currentStep === 9 ? 'Review Listing' : 'Next';
 
         if (currentStep === 1) {
-          setTimeout(() => usernameInput.focus(), 80);
+          setTimeout(() => titleInput.focus(), 80);
         } else if (currentStep === 2) {
+          setTimeout(() => usernameInput.focus(), 80);
+        } else if (currentStep === 3) {
           setTimeout(() => priceInput.focus(), 80);
-        } else if (currentStep === 5) {
+        } else if (currentStep === 6) {
           setTimeout(() => contactTypeSelect.focus(), 80);
-        } else if (currentStep === 7) {
-          setTimeout(() => detailsInput.focus(), 80);
+        } else if (currentStep === 8) {
+          setTimeout(() => (isFollowersListing() ? followersInput : detailsInput).focus(), 80);
         }
       }
 
@@ -1260,6 +1352,16 @@
         }
 
         if (step === 1) {
+          const title = titleInput.value.trim();
+          if (title.length < 3) {
+            showError('Enter a post title for the main forum (at least 3 characters).');
+            return false;
+          }
+          answers.title = title;
+          return true;
+        }
+
+        if (step === 2) {
           const raw = usernameInput.value.trim().replace(/^@+/, '');
           if (!raw && canSkipUsername()) {
             answers.username = '';
@@ -1273,7 +1375,7 @@
           return true;
         }
 
-        if (step === 2) {
+        if (step === 3) {
           const raw = priceInput.value.trim().replace(/^\$+/, '');
           const numeric = Number(raw.replace(/,/g, ''));
           if (!raw || !Number.isFinite(numeric) || numeric <= 0) {
@@ -1284,7 +1386,7 @@
           return true;
         }
 
-        if (step === 3) {
+        if (step === 4) {
           if (!answers.counterPrice) {
             showError('Please select Yes or No for counter prices.');
             return false;
@@ -1292,7 +1394,7 @@
           return true;
         }
 
-        if (step === 4) {
+        if (step === 5) {
           if (!answers.mmWilling) {
             showError('Please choose whether you are willing to use Telegram MM.');
             return false;
@@ -1304,7 +1406,7 @@
           return true;
         }
 
-        if (step === 5) {
+        if (step === 6) {
           const type = contactTypeSelect.value.trim();
           const val = contactValueInput.value.trim();
           if (!type) {
@@ -1324,7 +1426,7 @@
           return true;
         }
 
-        if (step === 6) {
+        if (step === 7) {
           if (!answers.proofFile) {
             showError('Please attach a screenshot for ownership proof.');
             return false;
@@ -1332,8 +1434,23 @@
           return true;
         }
 
-        if (step === 7) {
+        if (step === 8) {
+          if (isFollowersListing()) {
+            const fc = followersInput.value.trim();
+            if (!fc) {
+              showError('Please enter how many followers the account has.');
+              return false;
+            }
+            answers.followerCount = fc;
+          } else {
+            answers.followerCount = '';
+            followersInput.value = '';
+          }
           answers.additionalDetails = detailsInput.value.trim();
+          return true;
+        }
+
+        if (step === 9) {
           return true;
         }
 
@@ -1367,14 +1484,33 @@
           btn.disabled = answers.mmWilling === 'no';
           btn.style.opacity = answers.mmWilling === 'no' ? '0.42' : '1';
         });
+
+        ogeButtons.forEach((btn) => {
+          const selected = btn.dataset.oge === answers.ogeEmail;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-pressed', String(selected));
+        });
       }
 
       accountTypeButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           answers.accountType = btn.dataset.accountType;
+          if (!isFollowersListing()) {
+            answers.followerCount = '';
+            followersInput.value = '';
+          }
           clearError();
           syncChoiceUI();
           syncUsernameStepUI();
+          syncDetailsStepUI();
+        });
+      });
+
+      ogeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          answers.ogeEmail = btn.dataset.oge;
+          clearError();
+          syncChoiceUI();
         });
       });
 
@@ -1482,15 +1618,20 @@
           ? `Yes (${answers.mmSelected.join(', ')})`
           : 'No';
         const rows = [
+          ['Post Title', answers.title],
           ['Category', answers.accountType],
           ['Username', answers.username || 'Skipped'],
           ['Asking Price', answers.price],
           ['Counter Prices', answers.counterPrice === 'yes' ? 'Yes' : 'No'],
           ['Telegram MM', mmText],
           ['Contact', `${answers.contactType}: ${answers.contactValue}`],
-          ['Ownership Proof', answers.proofFileName || 'Attached'],
-          ['Additional Details', answers.additionalDetails || 'Skipped']
+          ['Ownership Proof', answers.proofFileName || 'Attached']
         ];
+        if (isFollowersListing()) {
+          rows.push(['Followers', answers.followerCount || 'Skipped']);
+        }
+        rows.push(['Additional Details', answers.additionalDetails || 'Skipped']);
+        rows.push(['OGE (Original Email)', answers.ogeEmail || 'Skipped']);
         return rows.map(([label, value]) => `
           <div class="summary-row">
             <span class="summary-label">${escapeHtml(label)}</span>
@@ -1524,6 +1665,7 @@
 
       async function saveListing() {
         const entry = {
+          title: answers.title,
           accountType: answers.accountType,
           username: answers.username,
           price: answers.price,
@@ -1533,7 +1675,9 @@
           contactType: answers.contactType,
           contactValue: answers.contactValue,
           proofFileName: answers.proofFileName,
+          followerCount: isFollowersListing() ? answers.followerCount : '',
           additionalDetails: answers.additionalDetails,
+          ogeEmail: answers.ogeEmail,
           submittedAt: new Date().toISOString()
         };
         const proofDataUrl = await compressProofToDataUrl(answers.proofFile);
@@ -1560,26 +1704,36 @@
 
         const safeFileName = (answers.proofFileName || 'proof.png').replace(/[^a-zA-Z0-9._-]/g, '_');
 
+        const fields = [
+          { name: 'Category', value: `\`${answers.accountType}\``, inline: false },
+          { name: 'Username', value: answers.username ? `\`${answers.username}\`` : 'Skipped', inline: true },
+          { name: 'Asking Price', value: `\`${answers.price}\``, inline: true },
+          { name: 'Counter Prices', value: answers.counterPrice === 'yes' ? 'Yes' : 'No', inline: true },
+          { name: 'Willing to use MM (@cold, @beam, @cool)', value: mmText, inline: false },
+          { name: 'Contact Method', value: `**${answers.contactType}:** ${answers.contactValue}`, inline: false }
+        ];
+
+        if (isFollowersListing()) {
+          fields.push({ name: 'Followers', value: answers.followerCount || 'Not provided', inline: true });
+        }
+
+        fields.push(
+          { name: 'Additional Details', value: answers.additionalDetails ? answers.additionalDetails.slice(0, 1024) : 'None provided', inline: false },
+          { name: 'OGE (Original Email)', value: answers.ogeEmail || 'Not specified', inline: true }
+        );
+
         const payload = {
           username: 'Illicit Listings',
           avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
           embeds: [
             {
-              title: 'New TikTok Account Listing',
+              title: answers.title || 'New TikTok Account Listing',
               url: 'https://illicit.me/tiktok/',
               color: 0x3b82f6,
               thumbnail: {
                 url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png'
               },
-              fields: [
-                { name: 'Category', value: `\`${answers.accountType}\``, inline: false },
-                { name: 'Username', value: answers.username ? `\`${answers.username}\`` : 'Skipped', inline: true },
-                { name: 'Asking Price', value: `\`${answers.price}\``, inline: true },
-                { name: 'Counter Prices', value: answers.counterPrice === 'yes' ? 'Yes' : 'No', inline: true },
-                { name: 'Willing to use MM (@cold, @beam, @cool)', value: mmText, inline: false },
-                { name: 'Contact Method', value: `**${answers.contactType}:** ${answers.contactValue}`, inline: false },
-                { name: 'Additional Details', value: answers.additionalDetails ? answers.additionalDetails.slice(0, 1024) : 'None provided', inline: false }
-              ],
+              fields,
               image: {
                 url: `attachment://${safeFileName}`
               },
@@ -1603,22 +1757,35 @@
       }
 
       skipBtn.addEventListener('click', () => {
-        if (currentStep === 1 && canSkipUsername()) {
+        if (currentStep === 2 && canSkipUsername()) {
           answers.username = '';
           usernameInput.value = '';
-          goToStep(2, 'next');
+          goToStep(3, 'next');
           return;
         }
-        answers.additionalDetails = '';
-        detailsInput.value = '';
-        reviewBox.innerHTML = buildRowsHtml();
-        goToStep(REVIEW_STEP, 'next');
+        if (currentStep === 8) {
+          if (isFollowersListing() && !followersInput.value.trim()) {
+            showError('Please enter how many followers the account has.');
+            return;
+          }
+          answers.followerCount = isFollowersListing() ? followersInput.value.trim() : '';
+          answers.additionalDetails = '';
+          detailsInput.value = '';
+          goToStep(9, 'next');
+          return;
+        }
+        if (currentStep === 9) {
+          answers.ogeEmail = null;
+          syncChoiceUI();
+          reviewBox.innerHTML = buildRowsHtml();
+          goToStep(REVIEW_STEP, 'next');
+        }
       });
 
       nextBtn.addEventListener('click', () => {
         if (!validateStep(currentStep)) return;
 
-        if (currentStep === TOTAL_QUESTIONS - 1) {
+        if (currentStep === 9) {
           reviewBox.innerHTML = buildRowsHtml();
           goToStep(REVIEW_STEP, 'next');
           return;
@@ -1659,7 +1826,7 @@
       });
 
       form.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && (currentStep === 1 || currentStep === 2 || currentStep === 5)) {
+        if (e.key === 'Enter' && (currentStep === 1 || currentStep === 2 || currentStep === 3 || currentStep === 6)) {
           e.preventDefault();
           nextBtn.click();
         }
@@ -1667,6 +1834,7 @@
 
       newBtn.addEventListener('click', () => {
         answers.accountType = null;
+        answers.title = '';
         answers.username = '';
         answers.price = '';
         answers.counterPrice = null;
@@ -1676,7 +1844,10 @@
         answers.contactValue = '';
         answers.proofFile = null;
         answers.proofFileName = '';
+        answers.followerCount = '';
         answers.additionalDetails = '';
+        answers.ogeEmail = null;
+        titleInput.value = '';
         usernameInput.value = '';
         priceInput.value = '';
         contactTypeSelect.value = '';
@@ -1688,14 +1859,17 @@
         uploadSub.textContent = 'Max 8MB · Image files only';
         uploadPreview.src = '';
         uploadPreview.classList.remove('is-visible');
+        followersInput.value = '';
         detailsInput.value = '';
         syncChoiceUI();
         syncUsernameStepUI();
+        syncDetailsStepUI();
         goToStep(0, 'prev');
       });
 
       syncChoiceUI();
       syncUsernameStepUI();
+      syncDetailsStepUI();
     })();
   </script>
 </body>
