@@ -595,6 +595,13 @@
       animation: barSlideIn 360ms var(--ease-snappy) both;
     }
 
+    .lang-bar__right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .dashboard-link-btn {
       position: relative;
       display: inline-flex;
@@ -661,6 +668,167 @@
 
     .lang-switch-btn:active {
       transform: scale(0.96);
+    }
+
+    body.is-admin #admin-panel-btn {
+      border-color: rgba(34, 197, 94, 0.65);
+      color: #86efac;
+    }
+
+    .admin-badge {
+      display: none;
+      align-items: center;
+      padding: 5px 9px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: #86efac;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    body.is-admin .admin-badge {
+      display: inline-flex;
+    }
+
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10005;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 12, 15, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .admin-modal-backdrop.is-open {
+      display: flex;
+      animation: modalBackdropIn 220ms var(--ease-out-smooth) both;
+    }
+
+    .admin-modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: modalCardPop 300ms var(--ease-spring) both;
+    }
+
+    .admin-modal-card.is-shake {
+      animation: modalShake 360ms ease both;
+    }
+
+    .admin-modal-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .admin-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      padding: 9px 11px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .admin-input:focus {
+      border-color: var(--accent-green);
+    }
+
+    .admin-modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .admin-error {
+      font-size: 11.5px;
+      color: #fb7185;
+      min-height: 16px;
+    }
+
+    .admin-row-delete {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+      border: none;
+      border-left: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(42, 20, 24, 0.72);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0 14px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    body.is-admin .thread-row[data-firestore-id] .admin-row-delete {
+      display: flex;
+    }
+
+    @media (hover: hover) {
+      body.is-admin .thread-row[data-firestore-id]:hover .admin-row-delete,
+      body.is-admin .thread-row[data-firestore-id]:focus-within .admin-row-delete {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    @media (hover: none) {
+      body.is-admin .thread-row[data-firestore-id] .admin-row-delete {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    .admin-row-delete:hover {
+      background: #7f1d1d;
+      color: #ffffff;
+    }
+
+    .admin-delete-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #2a1418;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    body.is-admin .admin-delete-btn {
+      display: inline-flex;
+    }
+
+    .admin-delete-btn:hover {
+      background: #45161d;
+      color: #ffffff;
     }
 
     .section-bar {
@@ -1786,9 +1954,13 @@
             <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
         </a>
-        <button type="button" id="lang-toggle-btn" class="lang-switch-btn" aria-live="polite">
-          <span id="lang-toggle-label">Switch to English</span>
-        </button>
+        <div class="lang-bar__right">
+          <span class="admin-badge">ADMIN</span>
+          <button type="button" id="admin-panel-btn" class="lang-switch-btn">Admin Login</button>
+          <button type="button" id="lang-toggle-btn" class="lang-switch-btn" aria-live="polite">
+            <span id="lang-toggle-label">Switch to English</span>
+          </button>
+        </div>
       </div>
 
       <div class="top-warning-strip" role="note" aria-label="Warning">
@@ -1896,6 +2068,20 @@
         </section>
       </div>
     </main>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-heading">
+    <form id="admin-login-form" class="admin-modal-card">
+      <div id="admin-modal-heading" class="admin-modal-title">Admin Sign In</div>
+      <input id="admin-email" type="email" class="admin-input" placeholder="Admin email" required autocomplete="username" />
+      <input id="admin-password" type="password" class="admin-input" placeholder="Password" required autocomplete="current-password" />
+      <div id="admin-error" class="admin-error" role="alert"></div>
+      <div class="admin-modal-actions">
+        <button type="button" id="admin-cancel-btn" class="lang-switch-btn">Cancel</button>
+        <button type="submit" class="dashboard-link-btn">Sign In</button>
+      </div>
+    </form>
   </div>
 
   <!-- Custom overlay modal -->
@@ -2280,7 +2466,7 @@
 
       /* ==================== ORIGINAL FORUM LOGIC ==================== */
       document.addEventListener('selectstart', (e) => {
-        if (!e.target.closest('.nitro-info-box')) {
+        if (!e.target.closest('.nitro-info-box, .admin-modal-card')) {
           e.preventDefault();
         }
       });
@@ -2712,6 +2898,26 @@
           </div>
         `;
 
+        if (thread.section === 'public' && thread.firestoreId) {
+          row.setAttribute('data-firestore-id', thread.firestoreId);
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'admin-row-delete';
+          delBtn.textContent = currentLang === 'en' ? 'Delete' : 'Удалить';
+          delBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!window.ForumUI || typeof window.ForumUI.deletePublicListing !== 'function') return;
+            delBtn.disabled = true;
+            try {
+              await window.ForumUI.deletePublicListing(thread.firestoreId);
+            } finally {
+              delBtn.disabled = false;
+            }
+          });
+          row.appendChild(delBtn);
+        }
+
         const panel = document.createElement('div');
         panel.className = 'replies-panel';
         panel.innerHTML = `
@@ -2805,7 +3011,7 @@
         });
       }
 
-      window.ForumUI = {
+      window.ForumUI = Object.assign(window.ForumUI || {}, {
         addThread(threadData) {
           const section = threadData.section === 'sticky'
             ? 'sticky'
@@ -2837,7 +3043,7 @@
             public: [...state.public]
           };
         }
-      };
+      });
 
       const fakeComments = generateFakeComments(427);
       const customPostComments = generateFakeComments(162);
@@ -2957,7 +3163,6 @@
         url: '#thread-discord-boosts-14'
       });
 
-
       window.addPublicListingItem = function(item) {
         const rawCategory = String(item.category || '').toLowerCase();
         const isTikTok = rawCategory === 'tiktok';
@@ -3067,9 +3272,21 @@
           : '';
 
         const prefixId = isTikTok ? 'tt_' : (isInstagram ? 'ig_' : (isDiscord ? 'dc_' : (isEpicGames ? 'eg_' : 'tg_')));
+        const realFirestoreId = item.id || '';
+
+        const deleteBtnHtml = realFirestoreId
+          ? `
+            <div class="nitro-tg-row">
+              <button type="button" class="admin-delete-btn" onclick="window.ForumUI && window.ForumUI.deletePublicListing && window.ForumUI.deletePublicListing('${escapeHtml(realFirestoreId)}')">
+                Delete Listing
+              </button>
+            </div>
+          `
+          : '';
 
         window.ForumUI.addThread({
-          id: item.id || (prefixId + Math.random().toString(36).slice(2)),
+          id: realFirestoreId || (prefixId + Math.random().toString(36).slice(2)),
+          firestoreId: realFirestoreId,
           section: 'public',
           title,
           author: 'Member',
@@ -3077,7 +3294,7 @@
           replies: 0,
           comments: [],
           timestamp: dateStr,
-          url: '#public-' + (item.id || ''),
+          url: '#public-' + realFirestoreId,
           contentHtml: `
             <div class="nitro-price">${escapeHtml(item.price || '')}</div>
             <div class="public-meta-grid">
@@ -3097,6 +3314,7 @@
             </div>
             ${extraDetailsHtml}
             ${screenshotHtml}
+            ${deleteBtnHtml}
           `
         });
       };
@@ -3146,6 +3364,7 @@
         if (e.key === 'Escape') {
           closeCustomFullscreen();
           hideContextMenu();
+          document.getElementById('admin-login-modal')?.classList.remove('is-open');
         }
       });
 
@@ -3325,7 +3544,8 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBiKPCPFeAAZhHgg2yDacCiAxV-C-X4RpM",
@@ -3339,13 +3559,81 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const modal = document.getElementById("admin-login-modal");
+    const modalCard = modal?.querySelector(".admin-modal-card");
+    const form = document.getElementById("admin-login-form");
+    const emailInput = document.getElementById("admin-email");
+    const passwordInput = document.getElementById("admin-password");
+    const errorEl = document.getElementById("admin-error");
+    const panelBtn = document.getElementById("admin-panel-btn");
+    const cancelBtn = document.getElementById("admin-cancel-btn");
+
+    async function deletePublicListing(docId) {
+      if (!auth.currentUser || !docId) return;
+      const ok = window.confirm("Delete this public listing permanently?");
+      if (!ok) return;
+      await deleteDoc(doc(db, "public_listings", docId));
+      const threadView = document.getElementById("thread-view");
+      if (threadView && threadView.classList.contains("is-active")) {
+        document.getElementById("back-to-listing-btn")?.click();
+      }
+    }
+
+    window.ForumUI = Object.assign(window.ForumUI || {}, {
+      deletePublicListing
+    });
+
+    panelBtn?.addEventListener("click", async () => {
+      if (auth.currentUser) {
+        await signOut(auth);
+        return;
+      }
+      if (errorEl) errorEl.textContent = "";
+      if (passwordInput) passwordInput.value = "";
+      modal?.classList.add("is-open");
+      emailInput?.focus();
+    });
+
+    cancelBtn?.addEventListener("click", () => {
+      modal?.classList.remove("is-open");
+    });
+
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("is-open");
+    });
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (errorEl) errorEl.textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, (emailInput?.value || "").trim(), passwordInput?.value || "");
+        modal?.classList.remove("is-open");
+      } catch (err) {
+        if (errorEl) errorEl.textContent = err?.code || "Sign-in failed.";
+        if (modalCard) {
+          modalCard.classList.remove("is-shake");
+          void modalCard.offsetWidth;
+          modalCard.classList.add("is-shake");
+        }
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      const isAdmin = Boolean(user);
+      document.body.classList.toggle("is-admin", isAdmin);
+      if (panelBtn) {
+        panelBtn.textContent = isAdmin ? `Sign Out (${user.email})` : "Admin Login";
+      }
+    });
 
     const q = query(collection(db, "public_listings"), orderBy("submittedAt", "desc"));
     onSnapshot(q, (snapshot) => {
       if (!window.ForumUI || !window.addPublicListingItem) return;
       window.ForumUI.clearPublicThreads();
-      snapshot.forEach((doc) => {
-        window.addPublicListingItem({ id: doc.id, ...doc.data() });
+      snapshot.forEach((snap) => {
+        window.addPublicListingItem({ id: snap.id, ...snap.data() });
       });
     }, (err) => {
       console.error("Failed to load public listings:", err);
