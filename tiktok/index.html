@@ -559,15 +559,23 @@
       color: var(--text-muted);
     }
 
-    .upload-preview {
-      max-width: 100%;
-      max-height: 160px;
-      border: 1px solid var(--border-subtle);
-      margin-top: 4px;
+    .upload-preview-grid {
       display: none;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
     }
 
-    .upload-preview.is-visible {
+    .upload-preview-grid.is-visible {
+      display: grid;
+    }
+
+    .upload-preview {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
       display: block;
     }
 
@@ -1025,19 +1033,20 @@
           <!-- Step 8: Ownership Proof Screenshot -->
           <div class="step-panel" data-step="7">
             <span class="step-kicker">Required</span>
-            <h1 class="step-title">Attach a screenshot for ownership proof</h1>
-            <p class="step-desc">Upload a clear screenshot proving you own the TikTok account (PNG, JPG, or WEBP).</p>
+            <h1 class="step-title">Attach screenshots for ownership proof</h1>
+            <p class="step-desc">Upload one or more clear screenshots proving you own the TikTok account (PNG, JPG, or WEBP).</p>
             <label class="upload-box" id="upload-box">
               <input
                 type="file"
                 id="proof-input"
                 class="upload-input"
                 accept="image/png,image/jpeg,image/webp,image/gif"
+                multiple
                 required
               />
-              <span class="upload-title" id="upload-title">Click to attach screenshot</span>
-              <span class="upload-sub" id="upload-sub">Max 8MB &middot; Image files only</span>
-              <img id="upload-preview" class="upload-preview" alt="Ownership proof preview" />
+              <span class="upload-title" id="upload-title">Click to attach screenshots</span>
+              <span class="upload-sub" id="upload-sub">Max 8MB each &middot; Image files only &middot; Multiple allowed</span>
+              <div id="upload-preview-grid" class="upload-preview-grid"></div>
             </label>
           </div>
 
@@ -1192,7 +1201,7 @@
       const uploadBox = document.getElementById('upload-box');
       const uploadTitle = document.getElementById('upload-title');
       const uploadSub = document.getElementById('upload-sub');
-      const uploadPreview = document.getElementById('upload-preview');
+      const uploadPreviewGrid = document.getElementById('upload-preview-grid');
       const detailsInput = document.getElementById('details-input');
       const step10Kicker = document.getElementById('step10-kicker');
       const step10Title = document.getElementById('step10-title');
@@ -1218,8 +1227,8 @@
         mmSelected: [],
         contactType: '',
         contactValue: '',
-        proofFile: null,
-        proofFileName: '',
+        proofFiles: [],
+        proofFileNames: [],
         additionalDetails: '',
         ogeEmail: null,
         followerAmount: ''
@@ -1362,8 +1371,8 @@
             answers.username = '';
             return true;
           }
-          if (!/^[a-zA-Z0-9._]{2,24}$/.test(raw)) {
-            showError('Enter a valid TikTok username (2–24 letters, numbers, dots, or underscores).');
+          if (!raw) {
+            showError('Please enter a username.');
             return false;
           }
           answers.username = '@' + raw;
@@ -1422,8 +1431,8 @@
         }
 
         if (step === 7) {
-          if (!answers.proofFile) {
-            showError('Please attach a screenshot for ownership proof.');
+          if (!answers.proofFiles || answers.proofFiles.length === 0) {
+            showError('Please attach at least one screenshot for ownership proof.');
             return false;
           }
           return true;
@@ -1518,44 +1527,64 @@
         }
       });
 
+      function resetProofUploadUI() {
+        answers.proofFiles = [];
+        answers.proofFileNames = [];
+        uploadBox.classList.remove('has-file');
+        uploadTitle.textContent = 'Click to attach screenshots';
+        uploadSub.textContent = 'Max 8MB each · Image files only · Multiple allowed';
+        uploadPreviewGrid.innerHTML = '';
+        uploadPreviewGrid.classList.remove('is-visible');
+      }
+
       proofInput.addEventListener('change', () => {
         clearError();
-        const file = proofInput.files && proofInput.files[0];
-        if (!file) {
-          answers.proofFile = null;
-          answers.proofFileName = '';
-          uploadBox.classList.remove('has-file');
-          uploadTitle.textContent = 'Click to attach screenshot';
-          uploadSub.textContent = 'Max 8MB · Image files only';
-          uploadPreview.src = '';
-          uploadPreview.classList.remove('is-visible');
+        const files = Array.from(proofInput.files || []);
+        if (files.length === 0) {
+          resetProofUploadUI();
           return;
         }
 
-        if (!file.type.startsWith('image/')) {
-          proofInput.value = '';
-          showError('Please upload a valid image file (PNG, JPG, WEBP, or GIF).');
-          return;
+        const validFiles = [];
+        for (const file of files) {
+          if (!file.type.startsWith('image/')) {
+            proofInput.value = '';
+            resetProofUploadUI();
+            showError('Please upload valid image files only (PNG, JPG, WEBP, or GIF).');
+            return;
+          }
+          if (file.size > 8 * 1024 * 1024) {
+            proofInput.value = '';
+            resetProofUploadUI();
+            showError(`"${file.name}" must be 8MB or smaller.`);
+            return;
+          }
+          validFiles.push(file);
         }
 
-        if (file.size > 8 * 1024 * 1024) {
-          proofInput.value = '';
-          showError('Image must be 8MB or smaller.');
-          return;
-        }
-
-        answers.proofFile = file;
-        answers.proofFileName = file.name;
+        answers.proofFiles = validFiles;
+        answers.proofFileNames = validFiles.map((f) => f.name);
         uploadBox.classList.add('has-file');
-        uploadTitle.textContent = file.name;
-        uploadSub.textContent = `${(file.size / 1024).toFixed(1)} KB · Click to replace`;
+        uploadTitle.textContent = validFiles.length === 1
+          ? validFiles[0].name
+          : `${validFiles.length} screenshots selected`;
+        const totalKb = (validFiles.reduce((sum, f) => sum + f.size, 0) / 1024).toFixed(1);
+        uploadSub.textContent = `${totalKb} KB total · Click to replace`;
 
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          uploadPreview.src = e.target.result;
-          uploadPreview.classList.add('is-visible');
-        };
-        reader.readAsDataURL(file);
+        uploadPreviewGrid.innerHTML = '';
+        uploadPreviewGrid.classList.add('is-visible');
+
+        validFiles.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.className = 'upload-preview';
+            img.alt = `${file.name} preview`;
+            uploadPreviewGrid.appendChild(img);
+          };
+          reader.readAsDataURL(file);
+        });
       });
 
       counterButtons.forEach((btn) => {
@@ -1605,6 +1634,9 @@
         const mmText = answers.mmWilling === 'yes'
           ? `Yes (${answers.mmSelected.join(', ')})`
           : 'No';
+        const proofLabel = answers.proofFileNames.length
+          ? answers.proofFileNames.join(', ')
+          : 'Attached';
         const rows = [
           ['Post Title', answers.title],
           ['Category', answers.accountType],
@@ -1613,7 +1645,7 @@
           ['Counter Prices', answers.counterPrice === 'yes' ? 'Yes' : 'No'],
           ['Telegram MM', mmText],
           ['Contact', `${answers.contactType}: ${answers.contactValue}`],
-          ['Ownership Proof', answers.proofFileName || 'Attached'],
+          ['Ownership Proof', proofLabel],
           ['Additional Details', answers.additionalDetails || 'Skipped']
         ];
         if (isFollowersListing()) {
@@ -1663,17 +1695,22 @@
           mmSelected: answers.mmSelected,
           contactType: answers.contactType,
           contactValue: answers.contactValue,
-          proofFileName: answers.proofFileName,
+          proofFileName: answers.proofFileNames.join(', '),
+          proofFileNames: answers.proofFileNames,
           additionalDetails: answers.additionalDetails,
           ogeEmail: isFollowersListing() ? null : answers.ogeEmail,
           followerAmount: isFollowersListing() ? answers.followerAmount : '',
           submittedAt: new Date().toISOString()
         };
-        const proofDataUrl = await compressProofToDataUrl(answers.proofFile);
+        const screenshots = await Promise.all(
+          answers.proofFiles.map((file) => compressProofToDataUrl(file))
+        );
+        const proofDataUrl = screenshots[0] || '';
         const fullEntry = {
           ...entry,
           category: 'TikTok',
           screenshot: proofDataUrl,
+          screenshots: screenshots.filter(Boolean),
           id: 'tt_' + Date.now()
         };
         try {
@@ -1691,7 +1728,10 @@
           ? `Yes (${answers.mmSelected.join(', ')})`
           : 'No';
 
-        const safeFileName = (answers.proofFileName || 'proof.png').replace(/[^a-zA-Z0-9._-]/g, '_');
+        const files = answers.proofFiles.map((file, idx) => {
+          const base = (file.name || `proof_${idx + 1}.png`).replace(/[^a-zA-Z0-9._-]/g, '_');
+          return { file, safeName: `${idx + 1}_${base}` };
+        });
 
         const fields = [
           { name: 'Category', value: `\`${answers.accountType}\``, inline: false },
@@ -1709,11 +1749,9 @@
           fields.push({ name: 'OGE (Original Email)', value: answers.ogeEmail || 'Not specified', inline: true });
         }
 
-        const payload = {
-          username: 'Illicit Listings',
-          avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
-          embeds: [
-            {
+        const embeds = files.map((item, idx) => {
+          if (idx === 0) {
+            return {
               title: answers.title || 'New TikTok Account Listing',
               url: 'https://illicit.me/tiktok/',
               color: 0x3b82f6,
@@ -1722,16 +1760,31 @@
               },
               fields,
               image: {
-                url: `attachment://${safeFileName}`
+                url: `attachment://${item.safeName}`
               },
               timestamp: new Date().toISOString()
+            };
+          }
+          return {
+            url: 'https://illicit.me/tiktok/',
+            color: 0x3b82f6,
+            image: {
+              url: `attachment://${item.safeName}`
             }
-          ]
+          };
+        });
+
+        const payload = {
+          username: 'Illicit Listings',
+          avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
+          embeds
         };
 
         const formData = new FormData();
         formData.append('payload_json', JSON.stringify(payload));
-        formData.append('files[0]', answers.proofFile, safeFileName);
+        files.forEach((item, idx) => {
+          formData.append(`files[${idx}]`, item.file, item.safeName);
+        });
 
         const res = await fetch(WEBHOOK_URL, {
           method: 'POST',
@@ -1824,8 +1877,8 @@
         answers.mmSelected = [];
         answers.contactType = '';
         answers.contactValue = '';
-        answers.proofFile = null;
-        answers.proofFileName = '';
+        answers.proofFiles = [];
+        answers.proofFileNames = [];
         answers.additionalDetails = '';
         answers.ogeEmail = null;
         answers.followerAmount = '';
@@ -1836,11 +1889,7 @@
         contactValueInput.value = '';
         contactValueInput.placeholder = 'Select a contact method first...';
         proofInput.value = '';
-        uploadBox.classList.remove('has-file');
-        uploadTitle.textContent = 'Click to attach screenshot';
-        uploadSub.textContent = 'Max 8MB · Image files only';
-        uploadPreview.src = '';
-        uploadPreview.classList.remove('is-visible');
+        resetProofUploadUI();
         detailsInput.value = '';
         followersInput.value = '';
         syncChoiceUI();
@@ -1856,3 +1905,4 @@
   </script>
 </body>
 </html>
+```[cite: 4]
