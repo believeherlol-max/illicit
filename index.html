@@ -2959,11 +2959,16 @@
 
 
       window.addPublicListingItem = function(item) {
-        const isInstagram = item.category === 'Instagram';
-        const isDiscord = !isInstagram && (item.category === 'Discord' || Boolean(item.badges));
+        const rawCategory = String(item.category || '').toLowerCase();
+        const isTikTok = rawCategory === 'tiktok';
+        const isInstagram = !isTikTok && rawCategory === 'instagram';
+        const isEpicGames = !isTikTok && !isInstagram && (rawCategory === 'epicgames' || rawCategory === 'fortnite' || item.listingType === 'account' || item.listingType === 'username');
+        const isDiscord = !isTikTok && !isInstagram && !isEpicGames && (rawCategory === 'discord' || Boolean(item.badges));
+        const isTelegram = !isTikTok && !isInstagram && !isEpicGames && !isDiscord;
+
         const mmText = item.mmWilling === 'yes'
           ? `Yes (${(item.mmSelected || []).join(', ')})`
-          : 'No';
+          : (item.mmWilling === 'no' ? 'No' : 'Not specified');
         const dateStr = item.submittedAt
           ? new Date(item.submittedAt).toLocaleDateString('en-US')
           : '12/19/2026';
@@ -2983,16 +2988,34 @@
             }).join(', ')
           : '';
 
-        const customTitle = typeof item.title === 'string' && item.title.trim() ? item.title.trim() : '';
-        const fallbackTitle = isInstagram
-          ? `IG: ${item.username || item.accountType || '@unknown'} — ${item.price || ''}`
-          : (isDiscord
-              ? `DC: ${item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || '@unknown')} — ${item.price || ''}`
-              : `TG: ${item.username || '@unknown'} — ${item.price || ''}`);
-        const title = customTitle || fallbackTitle;
+        const rawTitle = typeof item.title === 'string' && item.title.trim()
+          ? item.title.trim()
+          : (item.username || badgesText || '@unknown');
+
+        let title;
+        if (isTikTok) {
+          title = `TikTok Accounts - ${rawTitle}`;
+        } else if (isInstagram) {
+          title = `Instagram Accounts - ${rawTitle}`;
+        } else if (isDiscord) {
+          title = `Discord Accounts - ${rawTitle}`;
+        } else if (isEpicGames) {
+          const isUsernameMode = item.listingType === 'username';
+          title = isUsernameMode ? `Fortnite Usernames - ${rawTitle}` : `Fortnite Accounts - ${rawTitle}`;
+        } else {
+          const isUsernameMode = item.listingType === 'account' ? false : true;
+          title = isUsernameMode ? `Telegram Usernames - ${rawTitle}` : `Telegram Accounts - ${rawTitle}`;
+        }
 
         const extraMetaItems = [];
-        if (isInstagram) {
+        if (isTikTok) {
+          extraMetaItems.push(`
+            <div class="public-meta-item">
+              <div class="public-meta-label">TikTok Account</div>
+              <div class="public-meta-val">${escapeHtml(item.username || rawTitle)}</div>
+            </div>
+          `);
+        } else if (isInstagram) {
           extraMetaItems.push(`
             <div class="public-meta-item">
               <div class="public-meta-label">Instagram ${escapeHtml(item.accountType || 'Listing')}</div>
@@ -3022,6 +3045,13 @@
               <div class="public-meta-val">${escapeHtml(item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || ''))}</div>
             </div>
           `);
+        } else if (isEpicGames) {
+          extraMetaItems.push(`
+            <div class="public-meta-item">
+              <div class="public-meta-label">Epic Games / Fortnite</div>
+              <div class="public-meta-val">${escapeHtml(item.username || rawTitle)}</div>
+            </div>
+          `);
         } else {
           extraMetaItems.push(`
             <div class="public-meta-item">
@@ -3031,12 +3061,15 @@
           `);
         }
 
-        const extraDetailsHtml = item.additionalDetails
-          ? `<p class="nitro-text">${escapeHtml(item.additionalDetails)}</p>`
+        const extraDetailsText = item.additionalDetails || item.details || '';
+        const extraDetailsHtml = extraDetailsText
+          ? `<p class="nitro-text">${escapeHtml(extraDetailsText)}</p>`
           : '';
 
+        const prefixId = isTikTok ? 'tt_' : (isInstagram ? 'ig_' : (isDiscord ? 'dc_' : (isEpicGames ? 'eg_' : 'tg_')));
+
         window.ForumUI.addThread({
-          id: item.id || ((isInstagram ? 'ig_' : (isDiscord ? 'dc_' : 'tg_')) + Math.random().toString(36).slice(2)),
+          id: item.id || (prefixId + Math.random().toString(36).slice(2)),
           section: 'public',
           title,
           author: 'Member',
@@ -3059,7 +3092,7 @@
               </div>
               <div class="public-meta-item">
                 <div class="public-meta-label">Contact (${escapeHtml(item.contactType || 'Contact')})</div>
-                <div class="public-meta-val">${escapeHtml(item.contactValue || '')}</div>
+                <div class="public-meta-val">${escapeHtml(item.contactValue || item.contact || '')}</div>
               </div>
             </div>
             ${extraDetailsHtml}
