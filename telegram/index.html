@@ -287,7 +287,7 @@
 
     .progress-fill {
       height: 100%;
-      width: 20%;
+      width: 16.66%;
       background: #3b82f6;
       transition: width 460ms var(--ease-out);
     }
@@ -323,14 +323,14 @@
     }
 
     .step-dot {
-      width: 18px;
+      width: 16px;
       height: 4px;
       background: #2f2f2f;
       transition: background 280ms var(--ease-out), width 280ms var(--ease-out);
     }
 
     .step-dot.is-active {
-      width: 26px;
+      width: 24px;
       background: var(--accent-blue);
     }
 
@@ -547,6 +547,81 @@
       line-height: 1.4;
     }
 
+    /* Screenshot upload dropzone */
+    .upload-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      width: 100%;
+      padding: 26px 18px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-hover);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), transform 220ms var(--ease-spring);
+    }
+
+    .upload-zone:hover,
+    .upload-zone.is-dragover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .upload-zone__icon {
+      color: #60a5fa;
+    }
+
+    .upload-preview-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #111111;
+      border: 1px solid var(--border-subtle);
+      padding: 10px;
+    }
+
+    .upload-preview-wrap.is-visible {
+      display: flex;
+    }
+
+    .upload-preview-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      display: block;
+      background: #0d0d0d;
+    }
+
+    .upload-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .remove-img-btn {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #f87171;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .remove-img-btn:hover {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
     /* MM chips */
     .mm-grid {
       display: grid;
@@ -630,6 +705,7 @@
       font-weight: 700;
       border: 1px solid var(--border-subtle);
       cursor: pointer;
+      text-decoration: none;
       transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 220ms var(--ease-spring), opacity 180ms ease;
     }
 
@@ -707,6 +783,16 @@
       word-break: break-word;
     }
 
+    .summary-screenshot {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      display: block;
+      background: #111111;
+      border: 1px solid var(--border-subtle);
+      margin-top: 4px;
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -766,13 +852,14 @@
 
       <div class="card-body">
         <div class="top-meta">
-          <div class="step-badge" id="step-indicator">Question 1 of 5</div>
+          <div class="step-badge" id="step-indicator">Question 1 of 6</div>
           <div class="step-dots" aria-hidden="true">
             <span class="step-dot is-active" data-dot="0"></span>
             <span class="step-dot" data-dot="1"></span>
             <span class="step-dot" data-dot="2"></span>
             <span class="step-dot" data-dot="3"></span>
             <span class="step-dot" data-dot="4"></span>
+            <span class="step-dot" data-dot="5"></span>
           </div>
         </div>
 
@@ -897,11 +984,35 @@
             </div>
           </div>
 
-          <!-- Step 6: Review page -->
+          <!-- Step 6: Screenshot Upload -->
           <div class="step-panel" data-step="5">
+            <span class="step-kicker">Optional (Recommended)</span>
+            <h1 class="step-title">Attach a proof screenshot</h1>
+            <p class="step-desc">Upload a screenshot proving ownership of the username. It will be displayed inside your Public forum post.</p>
+            <label for="screenshot-input" class="upload-zone" id="upload-zone">
+              <input type="file" id="screenshot-input" accept="image/*" style="display: none;" />
+              <svg class="upload-zone__icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span class="choice-card__title" id="screenshot-label">Click or drag to upload screenshot</span>
+              <span class="choice-card__sub">PNG, JPG, or WEBP (auto-resized for fast loading)</span>
+            </label>
+            <div class="upload-preview-wrap" id="upload-preview-wrap">
+              <img id="screenshot-preview" class="upload-preview-img" alt="Screenshot preview" />
+              <div class="upload-preview-bar">
+                <span id="screenshot-filename">screenshot.jpg</span>
+                <button type="button" class="remove-img-btn" id="remove-screenshot-btn">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 7: Review page -->
+          <div class="step-panel" data-step="6">
             <span class="step-kicker">Final Review</span>
             <h1 class="step-title">Review your listing</h1>
-            <p class="step-desc">Make sure everything is correct. If it looks good, press Submit Listing to send it.</p>
+            <p class="step-desc">Make sure everything is correct. Submitting will post it to the Public forum section and send it to our team.</p>
             <div class="summary-box" id="review-box"></div>
             <div class="summary-actions">
               <button type="button" class="btn btn--ghost" id="review-edit-btn">Edit Answers</button>
@@ -909,14 +1020,15 @@
             </div>
           </div>
 
-          <!-- Step 7: Confirmation -->
-          <div class="step-panel" data-step="6">
+          <!-- Step 8: Confirmation -->
+          <div class="step-panel" data-step="7">
             <span class="status-pill">Listing Submitted</span>
-            <h1 class="step-title">Submission received</h1>
-            <p class="step-desc">Your listing has been sent. Someone will eventually contact you with details to buy or a counter price.</p>
+            <h1 class="step-title">Posted to Public Forums</h1>
+            <p class="step-desc">Your listing has been sent and published under the Public section on the main forums.</p>
             <div class="summary-box" id="summary-box"></div>
             <div class="summary-actions">
-              <button type="button" class="btn btn--primary" id="new-btn" style="margin-left: 0;">Submit Another</button>
+              <a href="https://illicit.me/" class="btn btn--ghost">View on Forums</a>
+              <button type="button" class="btn btn--primary" id="new-btn">Submit Another</button>
             </div>
           </div>
 
@@ -930,6 +1042,28 @@
       </div>
     </section>
   </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBiKPCPFeAAZhHgg2yDacCiAxV-C-X4RpM",
+      authDomain: "illicit-forums.firebaseapp.com",
+      projectId: "illicit-forums",
+      storageBucket: "illicit-forums.firebasestorage.app",
+      messagingSenderId: "205648129238",
+      appId: "1:205648129238:web:b44507ff9805d31ecd6d77",
+      measurementId: "G-FSH1NT0X2Z"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.saveListingToFirebase = async function(entry) {
+      await addDoc(collection(db, "public_listings"), entry);
+    };
+  </script>
 
   <script>
     (function () {
@@ -952,9 +1086,10 @@
 
       const WEBHOOK_URL = 'https://discord.com/api/webhooks/1583610523721670888/cazHj5hbeAmG6JvnjHk01n-MYhQHMIDHl838PPUYIAr0ymb3dnPwAZZie9lPoM606Bq6';
       const STORAGE_KEY = 'illicit_tg_username_listings_v1';
-      const TOTAL_QUESTIONS = 5;
-      const REVIEW_STEP = 5;
-      const DONE_STEP = 6;
+      const PUBLIC_FORUM_KEY = 'illicit_public_listings_v1';
+      const TOTAL_QUESTIONS = 6;
+      const REVIEW_STEP = 6;
+      const DONE_STEP = 7;
 
       const panels = Array.from(document.querySelectorAll('.step-panel'));
       const dots = Array.from(document.querySelectorAll('.step-dot'));
@@ -973,6 +1108,15 @@
       const mmPillButtons = Array.from(document.querySelectorAll('[data-mm]'));
       const contactTypeSelect = document.getElementById('contact-type');
       const contactValueInput = document.getElementById('contact-value');
+
+      const uploadZone = document.getElementById('upload-zone');
+      const screenshotInput = document.getElementById('screenshot-input');
+      const screenshotLabel = document.getElementById('screenshot-label');
+      const uploadPreviewWrap = document.getElementById('upload-preview-wrap');
+      const screenshotPreview = document.getElementById('screenshot-preview');
+      const screenshotFilename = document.getElementById('screenshot-filename');
+      const removeScreenshotBtn = document.getElementById('remove-screenshot-btn');
+
       const reviewBox = document.getElementById('review-box');
       const reviewEditBtn = document.getElementById('review-edit-btn');
       const submitListingBtn = document.getElementById('submit-listing-btn');
@@ -980,6 +1124,7 @@
       const newBtn = document.getElementById('new-btn');
 
       let currentStep = 0;
+      let rawScreenshotBlob = null;
       const answers = {
         username: '',
         price: '',
@@ -987,7 +1132,8 @@
         mmWilling: null,
         mmSelected: [],
         contactType: '',
-        contactValue: ''
+        contactValue: '',
+        screenshot: ''
       };
 
       function showError(message) {
@@ -1118,6 +1264,78 @@
         return true;
       }
 
+      function handleScreenshotFile(file) {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showError('Please upload a valid image file (PNG, JPG, or WEBP).');
+          return;
+        }
+        clearError();
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_W = 900;
+            const scale = Math.min(1, MAX_W / img.width);
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            answers.screenshot = canvas.toDataURL('image/jpeg', 0.78);
+            canvas.toBlob((blob) => {
+              rawScreenshotBlob = blob;
+            }, 'image/jpeg', 0.82);
+
+            screenshotPreview.src = answers.screenshot;
+            screenshotFilename.textContent = file.name || 'screenshot.jpg';
+            screenshotLabel.textContent = 'Screenshot attached (click to change)';
+            uploadPreviewWrap.classList.add('is-visible');
+          };
+          img.onerror = () => {
+            showError('Could not load that image. Please try another file.');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearScreenshot() {
+        answers.screenshot = '';
+        rawScreenshotBlob = null;
+        screenshotInput.value = '';
+        screenshotPreview.removeAttribute('src');
+        screenshotFilename.textContent = 'screenshot.jpg';
+        screenshotLabel.textContent = 'Click or drag to upload screenshot';
+        uploadPreviewWrap.classList.remove('is-visible');
+      }
+
+      screenshotInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleScreenshotFile(file);
+      });
+
+      uploadZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadZone.classList.add('is-dragover');
+      });
+
+      uploadZone.addEventListener('dragleave', () => {
+        uploadZone.classList.remove('is-dragover');
+      });
+
+      uploadZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadZone.classList.remove('is-dragover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleScreenshotFile(file);
+      });
+
+      removeScreenshotBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        clearScreenshot();
+      });
+
       function syncChoiceUI() {
         counterButtons.forEach((btn) => {
           const selected = btn.dataset.counter === answers.counterPrice;
@@ -1209,25 +1427,38 @@
           ['Asking Price', answers.price],
           ['Counter Prices', answers.counterPrice === 'yes' ? 'Yes' : 'No'],
           ['Telegram MM', mmText],
-          ['Contact', `${answers.contactType}: ${answers.contactValue}`]
+          ['Contact', `${answers.contactType}: ${answers.contactValue}`],
+          ['Screenshot', answers.screenshot ? 'Attached' : 'None']
         ];
-        return rows.map(([label, value]) => `
+        const rowsHtml = rows.map(([label, value]) => `
           <div class="summary-row">
             <span class="summary-label">${escapeHtml(label)}</span>
             <span class="summary-value">${escapeHtml(value)}</span>
           </div>
         `).join('');
+
+        const imgHtml = answers.screenshot
+          ? `<img src="${escapeHtml(answers.screenshot)}" alt="Proof screenshot" class="summary-screenshot" />`
+          : '';
+
+        return rowsHtml + imgHtml;
       }
 
       function saveListing() {
         const entry = {
           ...answers,
+          id: 'tg_' + Date.now(),
           submittedAt: new Date().toISOString()
         };
         try {
           const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
           existing.push(entry);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+          // Save to shared Public forum listings store
+          const publicPosts = JSON.parse(localStorage.getItem(PUBLIC_FORUM_KEY) || '[]');
+          publicPosts.unshift(entry);
+          localStorage.setItem(PUBLIC_FORUM_KEY, JSON.stringify(publicPosts));
         } catch (_) {}
       }
 
@@ -1236,34 +1467,48 @@
           ? `Yes (${answers.mmSelected.join(', ')})`
           : 'No';
 
-        const payload = {
-          username: 'Illicit Listings',
-          avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
-          embeds: [
-            {
-              title: 'New Telegram Username Listing',
-              url: 'https://illicit.me/telegram/',
-              color: 0x3b82f6,
-              thumbnail: {
-                url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png'
-              },
-              fields: [
-                { name: 'Username', value: `\`${answers.username}\``, inline: true },
-                { name: 'Asking Price', value: `\`${answers.price}\``, inline: true },
-                { name: 'Counter Prices', value: answers.counterPrice === 'yes' ? 'Yes' : 'No', inline: true },
-                { name: 'Willing to use MM (@cold, @beam, @cool)', value: mmText, inline: false },
-                { name: 'Contact Method', value: `**${answers.contactType}:** ${answers.contactValue}`, inline: false }
-              ],
-              timestamp: new Date().toISOString()
-            }
-          ]
+        const embed = {
+          title: 'New Telegram Username Listing',
+          url: 'https://illicit.me/telegram/',
+          color: 0x3b82f6,
+          thumbnail: {
+            url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png'
+          },
+          fields: [
+            { name: 'Username', value: `\`${answers.username}\``, inline: true },
+            { name: 'Asking Price', value: `\`${answers.price}\``, inline: true },
+            { name: 'Counter Prices', value: answers.counterPrice === 'yes' ? 'Yes' : 'No', inline: true },
+            { name: 'Willing to use MM (@cold, @beam, @cool)', value: mmText, inline: false },
+            { name: 'Contact Method', value: `**${answers.contactType}:** ${answers.contactValue}`, inline: false }
+          ],
+          timestamp: new Date().toISOString()
         };
 
-        const res = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        let res;
+        if (rawScreenshotBlob) {
+          embed.image = { url: 'attachment://screenshot.jpg' };
+          const formData = new FormData();
+          formData.append('payload_json', JSON.stringify({
+            username: 'Illicit Listings',
+            avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
+            embeds: [embed]
+          }));
+          formData.append('file', rawScreenshotBlob, 'screenshot.jpg');
+          res = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            body: formData
+          });
+        } else {
+          res = await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: 'Illicit Listings',
+              avatar_url: 'https://raw.githubusercontent.com/believeherlol-max/illicit/main/favicon.png',
+              embeds: [embed]
+            })
+          });
+        }
 
         if (!res.ok) {
           throw new Error(`Webhook error: ${res.status}`);
@@ -1302,6 +1547,19 @@
         try {
           await sendToDiscordWebhook();
           saveListing();
+          if (typeof window.saveListingToFirebase === 'function') {
+            await window.saveListingToFirebase({
+              username: answers.username,
+              price: answers.price,
+              counterPrice: answers.counterPrice,
+              mmWilling: answers.mmWilling,
+              mmSelected: answers.mmSelected,
+              contactType: answers.contactType,
+              contactValue: answers.contactValue,
+              screenshot: answers.screenshot || '',
+              submittedAt: new Date().toISOString()
+            });
+          }
           summaryBox.innerHTML = buildRowsHtml();
           goToStep(DONE_STEP, 'next');
         } catch (err) {
@@ -1333,6 +1591,7 @@
         contactTypeSelect.value = '';
         contactValueInput.value = '';
         contactValueInput.placeholder = 'Select a contact method first...';
+        clearScreenshot();
         syncChoiceUI();
         goToStep(0, 'prev');
       });
