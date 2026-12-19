@@ -3178,10 +3178,20 @@
           ? new Date(item.submittedAt).toLocaleDateString('en-US')
           : '12/19/2026';
 
-        const screenshotHtml = item.screenshot
+        const images = Array.isArray(item.screenshots) && item.screenshots.length
+          ? item.screenshots.filter(Boolean)
+          : (item.screenshot ? [item.screenshot] : []);
+
+        const screenshotHtml = images.length
           ? `
-            <div class="public-screenshot-wrap" onclick="const img=this.querySelector('img'); if(img){document.getElementById('lightbox-video').style.display='none'; document.getElementById('lightbox-img').src=img.src; document.getElementById('lightbox-img').style.display='block'; document.getElementById('custom-lightbox').classList.add('is-open');}">
-              <img src="${escapeHtml(item.screenshot)}" alt="Proof Screenshot" />
+            <div class="media-grid" style="margin-top: 8px;">
+              ${images.map((src, i) => `
+                <div class="media-card" style="opacity: 1;">
+                  <div class="media-frame is-revealed" onclick="event.stopPropagation(); const img=this.querySelector('img'); if(img){document.getElementById('lightbox-video').style.display='none'; document.getElementById('lightbox-img').src=img.src; document.getElementById('lightbox-img').style.display='block'; document.getElementById('custom-lightbox').classList.add('is-open');}">
+                    <img src="${escapeHtml(src)}" alt="Proof Screenshot ${i + 1}" />
+                  </div>
+                </div>
+              `).join('')}
             </div>
           `
           : '';
@@ -3658,3 +3668,4 @@
   </script>
 </body>
 </html>
+```[cite: 1, 2]
