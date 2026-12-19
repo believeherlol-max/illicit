@@ -417,6 +417,21 @@
       }
     }
 
+    @keyframes iceFrostGlow {
+      0%, 100% {
+        color: #93c5fd;
+        text-shadow:
+          0 0 6px rgba(147, 197, 253, 0.75),
+          0 0 14px rgba(59, 130, 246, 0.45);
+      }
+      50% {
+        color: #e0f2fe;
+        text-shadow:
+          0 0 10px rgba(224, 242, 254, 0.95),
+          0 0 22px rgba(147, 197, 253, 0.75);
+      }
+    }
+
     @keyframes adminGreenBlackLightning {
       0% {
         background-position: 0% 50%;
@@ -670,12 +685,12 @@
       transform: scale(0.96);
     }
 
-    body.is-admin #admin-panel-btn {
+    body.is-signed-in #account-btn {
       border-color: rgba(34, 197, 94, 0.65);
       color: #86efac;
     }
 
-    .admin-badge {
+    .user-badge {
       display: none;
       align-items: center;
       padding: 5px 9px;
@@ -688,7 +703,7 @@
       text-transform: uppercase;
     }
 
-    body.is-admin .admin-badge {
+    body.is-signed-in .user-badge {
       display: inline-flex;
     }
 
@@ -702,6 +717,7 @@
       padding: 20px;
       background: rgba(10, 12, 15, 0.85);
       backdrop-filter: blur(8px);
+      overflow-y: auto;
     }
 
     .admin-modal-backdrop.is-open {
@@ -711,7 +727,7 @@
 
     .admin-modal-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 440px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hover);
       padding: 20px;
@@ -719,6 +735,8 @@
       flex-direction: column;
       gap: 12px;
       animation: modalCardPop 300ms var(--ease-spring) both;
+      max-height: 90dvh;
+      overflow-y: auto;
     }
 
     .admin-modal-card.is-shake {
@@ -731,6 +749,26 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text-primary);
+    }
+
+    .account-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .account-tab.is-active {
+      border-color: var(--accent-green);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .field-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: -6px;
     }
 
     .admin-input {
@@ -749,57 +787,67 @@
       border-color: var(--accent-green);
     }
 
+    .style-row {
+      display: grid;
+      grid-template-columns: 1fr 90px;
+      gap: 8px;
+      align-items: center;
+    }
+
     .admin-modal-actions {
       display: flex;
       gap: 8px;
       justify-content: flex-end;
+      flex-wrap: wrap;
     }
 
     .admin-error {
       font-size: 11.5px;
       color: #fb7185;
       min-height: 16px;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
-    .admin-row-delete {
-      display: none;
-      align-items: center;
-      justify-content: center;
+    .owner-row-actions {
+      display: flex;
+      align-items: stretch;
+      flex-shrink: 0;
       position: relative;
       z-index: 3;
+    }
+
+    .owner-row-edit,
+    .admin-row-delete {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       border: none;
-      border-left: 1px solid rgba(239, 68, 68, 0.35);
-      background: rgba(42, 20, 24, 0.72);
-      color: #fca5a5;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 0 14px;
+      padding: 0 12px;
       cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease;
+      transition: background-color 160ms ease, color 160ms ease;
     }
 
-    body.is-admin .thread-row[data-firestore-id] .admin-row-delete {
-      display: flex;
+    .owner-row-edit {
+      border-left: 1px solid rgba(147, 197, 253, 0.35);
+      background: rgba(24, 34, 48, 0.82);
+      color: #93c5fd;
     }
 
-    @media (hover: hover) {
-      body.is-admin .thread-row[data-firestore-id]:hover .admin-row-delete,
-      body.is-admin .thread-row[data-firestore-id]:focus-within .admin-row-delete {
-        opacity: 1;
-        pointer-events: auto;
-      }
+    .owner-row-edit:hover {
+      background: #1d4ed8;
+      color: #ffffff;
     }
 
-    @media (hover: none) {
-      body.is-admin .thread-row[data-firestore-id] .admin-row-delete {
-        opacity: 1;
-        pointer-events: auto;
-      }
+    .admin-row-delete {
+      border-left: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(42, 20, 24, 0.72);
+      color: #fca5a5;
     }
 
     .admin-row-delete:hover {
@@ -807,8 +855,34 @@
       color: #ffffff;
     }
 
+    .owner-detail-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .owner-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #172554;
+      border: 1px solid rgba(147, 197, 253, 0.55);
+      color: #bfdbfe;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .owner-edit-btn:hover {
+      background: #1e3a8a;
+      color: #ffffff;
+    }
+
     .admin-delete-btn {
-      display: none;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       background: #2a1418;
@@ -820,10 +894,6 @@
       letter-spacing: 0.04em;
       padding: 6px 10px;
       cursor: pointer;
-    }
-
-    body.is-admin .admin-delete-btn {
-      display: inline-flex;
     }
 
     .admin-delete-btn:hover {
@@ -1118,6 +1188,12 @@
       color: transparent;
       -webkit-text-stroke: 0.4px rgba(239, 68, 68, 0.55);
       animation: darkRedBlackGlow 2.8s ease-in-out infinite;
+    }
+
+    .author-glow-ice {
+      font-weight: 700;
+      color: #93c5fd;
+      animation: iceFrostGlow 2.6s ease-in-out infinite;
     }
 
     /* Glowing green and black lightning name effect on Admin */
@@ -1955,8 +2031,10 @@
           </svg>
         </a>
         <div class="lang-bar__right">
-          <span class="admin-badge">ADMIN</span>
-          <button type="button" id="admin-panel-btn" class="lang-switch-btn">Admin Login</button>
+          <span class="user-badge" id="account-badge">USER</span>
+          <button type="button" id="profile-btn" class="lang-switch-btn" style="display:none;">Profile &amp; Style</button>
+          <button type="button" id="new-post-btn" class="dashboard-link-btn" style="display:none;">+ New Post</button>
+          <button type="button" id="account-btn" class="lang-switch-btn">Sign In / Sign Up</button>
           <button type="button" id="lang-toggle-btn" class="lang-switch-btn" aria-live="polite">
             <span id="lang-toggle-label">Switch to English</span>
           </button>
@@ -2019,6 +2097,7 @@
                   <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
               </button>
+              <img id="thread-view-avatar" class="avatar-box" src="" alt="" style="object-fit:cover;" />
               <div>
                 <div class="thread-title-row">
                   <svg id="thread-view-pin" width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
@@ -2070,16 +2149,95 @@
     </main>
   </div>
 
-  <!-- Admin Login Modal -->
-  <div id="admin-login-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-modal-heading">
-    <form id="admin-login-form" class="admin-modal-card">
-      <div id="admin-modal-heading" class="admin-modal-title">Admin Sign In</div>
-      <input id="admin-email" type="email" class="admin-input" placeholder="Admin email" required autocomplete="username" />
-      <input id="admin-password" type="password" class="admin-input" placeholder="Password" required autocomplete="current-password" />
-      <div id="admin-error" class="admin-error" role="alert"></div>
+  <!-- Account Sign In / Sign Up Modal -->
+  <div id="account-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="account-modal-heading">
+    <form id="account-form" class="admin-modal-card">
+      <div id="account-modal-heading" class="admin-modal-title">Account</div>
+      <div class="account-tabs">
+        <button type="button" id="tab-signin" class="lang-switch-btn account-tab is-active">Sign In</button>
+        <button type="button" id="tab-signup" class="lang-switch-btn account-tab">Create Account</button>
+      </div>
+      <input id="account-email" type="email" class="admin-input" placeholder="Email" required autocomplete="username" />
+      <input id="account-password" type="password" class="admin-input" placeholder="Password (6+ chars)" required autocomplete="current-password" />
+      <div id="account-error" class="admin-error" role="alert"></div>
       <div class="admin-modal-actions">
-        <button type="button" id="admin-cancel-btn" class="lang-switch-btn">Cancel</button>
-        <button type="submit" class="dashboard-link-btn">Sign In</button>
+        <button type="button" id="account-cancel-btn" class="lang-switch-btn">Cancel</button>
+        <button type="submit" id="account-submit-btn" class="dashboard-link-btn">Sign In</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- User Profile & Name Style Modal -->
+  <div id="profile-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-heading">
+    <form id="profile-form" class="admin-modal-card">
+      <div id="profile-modal-heading" class="admin-modal-title">Profile &amp; Name Style</div>
+      <label class="field-label" for="profile-name">Display Name</label>
+      <input id="profile-name" type="text" class="admin-input" maxlength="32" placeholder="Your custom name" required />
+      <label class="field-label" for="profile-avatar-url">Custom PFP (HTTPS URL or upload)</label>
+      <input id="profile-avatar-url" type="url" class="admin-input" placeholder="https://..." />
+      <input id="profile-avatar-file" type="file" accept="image/*" class="admin-input" />
+      <label class="field-label" for="profile-effect">Name Effect</label>
+      <select id="profile-effect" class="admin-input">
+        <option value="none">None (Solid Color)</option>
+        <option value="pink-glow">Pink Glow</option>
+        <option value="red-black">Red &amp; Black Glow</option>
+        <option value="ice-frost">Ice Frost Glow</option>
+      </select>
+      <label class="field-label" for="profile-color-hex">Solid Name Color</label>
+      <div class="style-row">
+        <input id="profile-color-hex" type="text" class="admin-input" placeholder="#f4f6f9" />
+        <input id="profile-color-picker" type="color" class="admin-input" value="#f4f6f9" style="padding:3px;height:36px;" />
+      </div>
+      <div id="profile-error" class="admin-error" role="alert"></div>
+      <div class="admin-modal-actions">
+        <button type="button" id="signout-btn" class="admin-delete-btn">Sign Out</button>
+        <button type="button" id="profile-cancel-btn" class="lang-switch-btn">Cancel</button>
+        <button type="submit" class="dashboard-link-btn">Save Profile</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Create / Edit Post Modal -->
+  <div id="post-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="post-modal-heading">
+    <form id="post-form" class="admin-modal-card">
+      <div id="post-modal-heading" class="admin-modal-title">New Public Post</div>
+      <input type="hidden" id="post-edit-id" />
+      <label class="field-label" for="post-category">Category</label>
+      <select id="post-category" class="admin-input">
+        <option value="telegram">Telegram</option>
+        <option value="discord">Discord</option>
+        <option value="tiktok">TikTok</option>
+        <option value="instagram">Instagram</option>
+        <option value="epicgames">Epic Games / Fortnite</option>
+      </select>
+      <label class="field-label" for="post-title">Title / Username</label>
+      <input id="post-title" type="text" class="admin-input" maxlength="120" placeholder="@username or title" required />
+      <label class="field-label" for="post-price">Price</label>
+      <input id="post-price" type="text" class="admin-input" maxlength="40" placeholder="$25" required />
+      <label class="field-label" for="post-contact">Contact (Telegram / Discord / WhatsApp)</label>
+      <input id="post-contact" type="text" class="admin-input" maxlength="80" placeholder="@contact" required />
+      <label class="field-label" for="post-details">Details</label>
+      <textarea id="post-details" class="admin-input" rows="3" maxlength="1000" placeholder="Optional details..."></textarea>
+      <label class="field-label" for="post-author-name">Post Author Name (defaults to profile)</label>
+      <input id="post-author-name" type="text" class="admin-input" maxlength="32" placeholder="Custom author name" />
+      <label class="field-label" for="post-author-avatar">Post PFP URL (optional)</label>
+      <input id="post-author-avatar" type="url" class="admin-input" placeholder="https://..." />
+      <label class="field-label" for="post-author-effect">Post Name Effect</label>
+      <select id="post-author-effect" class="admin-input">
+        <option value="none">None (Solid Color)</option>
+        <option value="pink-glow">Pink Glow</option>
+        <option value="red-black">Red &amp; Black Glow</option>
+        <option value="ice-frost">Ice Frost Glow</option>
+      </select>
+      <label class="field-label" for="post-author-color">Post Name Color</label>
+      <div class="style-row">
+        <input id="post-author-color" type="text" class="admin-input" placeholder="#f4f6f9" />
+        <input id="post-author-color-picker" type="color" class="admin-input" value="#f4f6f9" style="padding:3px;height:36px;" />
+      </div>
+      <div id="post-error" class="admin-error" role="alert"></div>
+      <div class="admin-modal-actions">
+        <button type="button" id="post-cancel-btn" class="lang-switch-btn">Cancel</button>
+        <button type="submit" id="post-submit-btn" class="dashboard-link-btn">Publish</button>
       </div>
     </form>
   </div>
@@ -2773,20 +2931,46 @@
           .replace(/'/g, '&#039;');
       }
 
+      const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+
+      function sanitizeHexColor(val) {
+        if (typeof val !== 'string') return '';
+        const t = val.trim();
+        return HEX_RE.test(t) ? t : '';
+      }
+
+      function sanitizeAvatarSrc(src) {
+        if (typeof src !== 'string') return SIMPLE_PFP_SVG;
+        const t = src.trim();
+        if (/^https:\/\//i.test(t)) return t;
+        if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(t) && t.length < 350000) {
+          return t;
+        }
+        return SIMPLE_PFP_SVG;
+      }
+
       function getAuthorClass(thread) {
         if (thread.glowGreenBlackLightning) return 'author-glow-green-black-lightning';
-        if (thread.glowRedBlack) return 'author-glow-red-black';
-        if (thread.glowPink) return 'author-glow-pink';
+        if (thread.authorEffect === 'pink-glow' || thread.glowPink) return 'author-glow-pink';
+        if (thread.authorEffect === 'red-black' || thread.glowRedBlack) return 'author-glow-red-black';
+        if (thread.authorEffect === 'ice-frost') return 'author-glow-ice';
         return 'author-name';
       }
 
       function formatAuthorHtml(thread) {
         const safeAuthor = escapeHtml(getThreadAuthor(thread));
         const cls = getAuthorClass(thread);
+        const safeColor = cls === 'author-name' ? sanitizeHexColor(thread.authorColor) : '';
+        const styleAttr = safeColor ? ` style="color:${safeColor};"` : '';
         if (thread.glowGreenBlackLightning) {
-          return `<span class="${cls}">${LIGHTNING_SVG}${safeAuthor}${LIGHTNING_SVG}</span>`;
+          return `<span class="${cls}"${styleAttr}>${LIGHTNING_SVG}${safeAuthor}${LIGHTNING_SVG}</span>`;
         }
-        return `<span class="${cls}">${safeAuthor}</span>`;
+        return `<span class="${cls}"${styleAttr}>${safeAuthor}</span>`;
+      }
+
+      function canManagePublicThread(thread) {
+        const currentUid = window.ForumUI && window.ForumUI.currentUid;
+        return Boolean(thread && thread.section === 'public' && thread.firestoreId && currentUid && thread.ownerUid === currentUid);
       }
 
       function renderThreadDetailContent(thread) {
@@ -2798,25 +2982,42 @@
           viewPinEl.style.display = thread.pinned ? '' : 'none';
         }
 
+        const viewAvatarEl = document.getElementById('thread-view-avatar');
+        if (viewAvatarEl) {
+          viewAvatarEl.src = sanitizeAvatarSrc(thread.avatar);
+          viewAvatarEl.onerror = () => { viewAvatarEl.src = SIMPLE_PFP_SVG; };
+        }
+
         const viewTitleEl = document.getElementById('thread-view-title');
         viewTitleEl.textContent = localized.title;
 
         const authorEl = document.getElementById('thread-view-author');
+        const cls = getAuthorClass(thread);
+        const safeColor = cls === 'author-name' ? sanitizeHexColor(thread.authorColor) : '';
+        authorEl.style.color = safeColor || '';
         authorEl.innerHTML = thread.glowGreenBlackLightning
           ? `${LIGHTNING_SVG}${escapeHtml(getThreadAuthor(thread))}${LIGHTNING_SVG}`
           : escapeHtml(getThreadAuthor(thread));
-        authorEl.className = getAuthorClass(thread);
+        authorEl.className = cls;
 
         document.getElementById('thread-view-replies').textContent = '';
         document.getElementById('thread-view-time').textContent = thread.timestamp || '11/29/2026';
 
         const infoBox = document.querySelector('.nitro-info-box');
         if (infoBox) {
-          if (typeof thread.contentHtml === 'string' && thread.contentHtml.trim()) {
-            infoBox.innerHTML = thread.contentHtml;
-          } else {
-            infoBox.innerHTML = localized.bodyHtml;
+          let html = (typeof thread.contentHtml === 'string' && thread.contentHtml.trim())
+            ? thread.contentHtml
+            : localized.bodyHtml;
+          if (canManagePublicThread(thread)) {
+            const fid = escapeHtml(thread.firestoreId);
+            html += `
+              <div class="owner-detail-actions">
+                <button type="button" class="owner-edit-btn" onclick="window.ForumUI && window.ForumUI.openEditListing && window.ForumUI.openEditListing('${fid}')">Edit Listing</button>
+                <button type="button" class="admin-delete-btn" onclick="window.ForumUI && window.ForumUI.deletePublicListing && window.ForumUI.deletePublicListing('${fid}')">Delete Listing</button>
+              </div>
+            `;
           }
+          infoBox.innerHTML = html;
         }
       }
 
@@ -2869,11 +3070,12 @@
         if (thread.pinned) prefixHtml += PIN_SVG;
 
         const authorHtml = formatAuthorHtml(thread);
-
         const postTimestamp = thread.timestamp || '11/29/2026';
+        const avatarSrc = sanitizeAvatarSrc(thread.avatar);
 
         row.innerHTML = `
           <a href="${escapeHtml(targetUrl)}" ${thread.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="thread-row__main" draggable="false">
+            <img class="thread-avatar" src="${escapeHtml(avatarSrc)}" alt="" onerror="this.src='${SIMPLE_PFP_SVG}'" />
             <div class="thread-content">
               <div class="thread-title-line">
                 ${prefixHtml}
@@ -2898,8 +3100,21 @@
           </div>
         `;
 
-        if (thread.section === 'public' && thread.firestoreId) {
+        if (canManagePublicThread(thread)) {
           row.setAttribute('data-firestore-id', thread.firestoreId);
+          const actionsWrap = document.createElement('div');
+          actionsWrap.className = 'owner-row-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'owner-row-edit';
+          editBtn.textContent = currentLang === 'en' ? 'Edit' : 'Изм.';
+          editBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.ForumUI?.openEditListing?.(thread.firestoreId);
+          });
+
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'admin-row-delete';
@@ -2915,7 +3130,10 @@
               delBtn.disabled = false;
             }
           });
-          row.appendChild(delBtn);
+
+          actionsWrap.appendChild(editBtn);
+          actionsWrap.appendChild(delBtn);
+          row.appendChild(actionsWrap);
         }
 
         const panel = document.createElement('div');
@@ -3012,6 +3230,7 @@
       }
 
       window.ForumUI = Object.assign(window.ForumUI || {}, {
+        currentUid: null,
         addThread(threadData) {
           const section = threadData.section === 'sticky'
             ? 'sticky'
@@ -3036,6 +3255,7 @@
           state.public = [];
           renderAll();
         },
+        renderAll,
         getState() {
           return {
             sticky: [...state.sticky],
@@ -3169,7 +3389,6 @@
         const isInstagram = !isTikTok && rawCategory === 'instagram';
         const isEpicGames = !isTikTok && !isInstagram && (rawCategory === 'epicgames' || rawCategory === 'fortnite' || item.listingType === 'account' || item.listingType === 'username');
         const isDiscord = !isTikTok && !isInstagram && !isEpicGames && (rawCategory === 'discord' || Boolean(item.badges));
-        const isTelegram = !isTikTok && !isInstagram && !isEpicGames && !isDiscord;
 
         const mmText = item.mmWilling === 'yes'
           ? `Yes (${(item.mmSelected || []).join(', ')})`
@@ -3300,24 +3519,24 @@
 
         const prefixId = isTikTok ? 'tt_' : (isInstagram ? 'ig_' : (isDiscord ? 'dc_' : (isEpicGames ? 'eg_' : 'tg_')));
         const realFirestoreId = item.id || '';
-
-        const deleteBtnHtml = realFirestoreId
-          ? `
-            <div class="nitro-tg-row">
-              <button type="button" class="admin-delete-btn" onclick="window.ForumUI && window.ForumUI.deletePublicListing && window.ForumUI.deletePublicListing('${escapeHtml(realFirestoreId)}')">
-                Delete Listing
-              </button>
-            </div>
-          `
-          : '';
+        const authorName = (typeof item.authorName === 'string' && item.authorName.trim()) ? item.authorName.trim() : 'Member';
+        const authorEffect = item.authorEffect || 'none';
+        const authorColor = sanitizeHexColor(item.authorColor);
 
         window.ForumUI.addThread({
           id: realFirestoreId || (prefixId + Math.random().toString(36).slice(2)),
           firestoreId: realFirestoreId,
+          ownerUid: item.ownerUid || '',
           section: 'public',
           title,
-          author: 'Member',
-          avatar: SIMPLE_PFP_SVG,
+          rawTitle,
+          category: item.category || 'telegram',
+          contactValue: item.contactValue || item.contact || '',
+          details: extraDetailsText,
+          author: authorName,
+          authorEffect,
+          authorColor,
+          avatar: sanitizeAvatarSrc(item.authorAvatar),
           replies: 0,
           comments: [],
           timestamp: dateStr,
@@ -3341,7 +3560,6 @@
             </div>
             ${extraDetailsHtml}
             ${screenshotHtml}
-            ${deleteBtnHtml}
           `
         });
       };
@@ -3391,7 +3609,7 @@
         if (e.key === 'Escape') {
           closeCustomFullscreen();
           hideContextMenu();
-          document.getElementById('admin-login-modal')?.classList.remove('is-open');
+          document.querySelectorAll('.admin-modal-backdrop.is-open').forEach((m) => m.classList.remove('is-open'));
         }
       });
 
@@ -3571,8 +3789,14 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, query, orderBy, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, query, orderBy, onSnapshot,
+      doc, deleteDoc, addDoc, updateDoc, getDoc, setDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBiKPCPFeAAZhHgg2yDacCiAxV-C-X4RpM",
@@ -3588,18 +3812,279 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
-    const modal = document.getElementById("admin-login-modal");
-    const modalCard = modal?.querySelector(".admin-modal-card");
-    const form = document.getElementById("admin-login-form");
-    const emailInput = document.getElementById("admin-email");
-    const passwordInput = document.getElementById("admin-password");
-    const errorEl = document.getElementById("admin-error");
-    const panelBtn = document.getElementById("admin-panel-btn");
-    const cancelBtn = document.getElementById("admin-cancel-btn");
+    const ALLOWED_EFFECTS = new Set(["none", "pink-glow", "red-black", "ice-frost"]);
+    const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+
+    function sanitizeEffect(v) {
+      return ALLOWED_EFFECTS.has(v) ? v : "none";
+    }
+
+    function sanitizeHex(v) {
+      if (typeof v !== "string") return "";
+      const t = v.trim();
+      return HEX_RE.test(t) ? t : "";
+    }
+
+    function sanitizeUrl(v) {
+      if (typeof v !== "string") return "";
+      const t = v.trim();
+      return /^https:\/\//i.test(t) ? t : "";
+    }
+
+    function fileToCompressedDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 160;
+            canvas.height = 160;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, 160, 160);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Account modal
+    const accountModal = document.getElementById("account-modal");
+    const accountForm = document.getElementById("account-form");
+    const tabSignin = document.getElementById("tab-signin");
+    const tabSignup = document.getElementById("tab-signup");
+    const accountSubmitBtn = document.getElementById("account-submit-btn");
+    const accountEmail = document.getElementById("account-email");
+    const accountPassword = document.getElementById("account-password");
+    const accountError = document.getElementById("account-error");
+    const accountCancelBtn = document.getElementById("account-cancel-btn");
+    const accountBtn = document.getElementById("account-btn");
+    const accountBadge = document.getElementById("account-badge");
+    let authMode = "signin";
+    let currentProfile = { displayName: "", avatarUrl: "", effect: "none", color: "" };
+    let latestDocs = [];
+
+    function setAuthMode(mode) {
+      authMode = mode === "signup" ? "signup" : "signin";
+      tabSignin?.classList.toggle("is-active", authMode === "signin");
+      tabSignup?.classList.toggle("is-active", authMode === "signup");
+      if (accountSubmitBtn) {
+        accountSubmitBtn.textContent = authMode === "signup" ? "Create Account" : "Sign In";
+      }
+      if (accountError) accountError.textContent = "";
+    }
+
+    tabSignin?.addEventListener("click", () => setAuthMode("signin"));
+    tabSignup?.addEventListener("click", () => setAuthMode("signup"));
+    accountCancelBtn?.addEventListener("click", () => accountModal?.classList.remove("is-open"));
+    accountModal?.addEventListener("click", (e) => { if (e.target === accountModal) accountModal.classList.remove("is-open"); });
+
+    accountForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (accountError) accountError.textContent = "";
+      const email = (accountEmail?.value || "").trim();
+      const pass = accountPassword?.value || "";
+      try {
+        if (authMode === "signup") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await setDoc(doc(db, "users", cred.user.uid), {
+            displayName: email.split("@")[0].slice(0, 32),
+            avatarUrl: "",
+            effect: "none",
+            color: "",
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+        accountModal?.classList.remove("is-open");
+      } catch (err) {
+        if (accountError) accountError.textContent = err?.code || "Authentication failed.";
+      }
+    });
+
+    // Profile modal
+    const profileModal = document.getElementById("profile-modal");
+    const profileForm = document.getElementById("profile-form");
+    const profileBtn = document.getElementById("profile-btn");
+    const profileCancelBtn = document.getElementById("profile-cancel-btn");
+    const signoutBtn = document.getElementById("signout-btn");
+    const profileName = document.getElementById("profile-name");
+    const profileAvatarUrl = document.getElementById("profile-avatar-url");
+    const profileAvatarFile = document.getElementById("profile-avatar-file");
+    const profileEffect = document.getElementById("profile-effect");
+    const profileColorHex = document.getElementById("profile-color-hex");
+    const profileColorPicker = document.getElementById("profile-color-picker");
+    const profileError = document.getElementById("profile-error");
+
+    profileColorPicker?.addEventListener("input", () => {
+      if (profileColorHex) profileColorHex.value = profileColorPicker.value;
+    });
+    profileColorHex?.addEventListener("input", () => {
+      const h = sanitizeHex(profileColorHex.value);
+      if (h && profileColorPicker) profileColorPicker.value = h;
+    });
+
+    profileBtn?.addEventListener("click", () => {
+      if (!auth.currentUser) return;
+      if (profileName) profileName.value = currentProfile.displayName || "";
+      if (profileAvatarUrl) profileAvatarUrl.value = sanitizeUrl(currentProfile.avatarUrl) || "";
+      if (profileAvatarFile) profileAvatarFile.value = "";
+      if (profileEffect) profileEffect.value = sanitizeEffect(currentProfile.effect);
+      const col = sanitizeHex(currentProfile.color) || "#f4f6f9";
+      if (profileColorHex) profileColorHex.value = currentProfile.color || "";
+      if (profileColorPicker) profileColorPicker.value = col;
+      if (profileError) profileError.textContent = "";
+      profileModal?.classList.add("is-open");
+    });
+    profileCancelBtn?.addEventListener("click", () => profileModal?.classList.remove("is-open"));
+    profileModal?.addEventListener("click", (e) => { if (e.target === profileModal) profileModal.classList.remove("is-open"); });
+
+    signoutBtn?.addEventListener("click", async () => {
+      await signOut(auth);
+      profileModal?.classList.remove("is-open");
+    });
+
+    profileForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return;
+      if (profileError) profileError.textContent = "";
+      let avatar = sanitizeUrl(profileAvatarUrl?.value || "");
+      const file = profileAvatarFile?.files?.[0];
+      if (file) {
+        if (file.size > 2 * 1024 * 1024) {
+          if (profileError) profileError.textContent = "Image must be under 2MB.";
+          return;
+        }
+        avatar = await fileToCompressedDataUrl(file);
+      }
+      const nextProfile = {
+        displayName: (profileName?.value || "").trim().slice(0, 32) || "Member",
+        avatarUrl: avatar,
+        effect: sanitizeEffect(profileEffect?.value),
+        color: sanitizeHex(profileColorHex?.value || ""),
+        updatedAt: serverTimestamp()
+      };
+      await setDoc(doc(db, "users", auth.currentUser.uid), nextProfile, { merge: true });
+      currentProfile = nextProfile;
+      profileModal?.classList.remove("is-open");
+    });
+
+    // Post create / edit modal
+    const postModal = document.getElementById("post-modal");
+    const postForm = document.getElementById("post-form");
+    const newPostBtn = document.getElementById("new-post-btn");
+    const postCancelBtn = document.getElementById("post-cancel-btn");
+    const postHeading = document.getElementById("post-modal-heading");
+    const postSubmitBtn = document.getElementById("post-submit-btn");
+    const postEditId = document.getElementById("post-edit-id");
+    const postCategory = document.getElementById("post-category");
+    const postTitle = document.getElementById("post-title");
+    const postPrice = document.getElementById("post-price");
+    const postContact = document.getElementById("post-contact");
+    const postDetails = document.getElementById("post-details");
+    const postAuthorName = document.getElementById("post-author-name");
+    const postAuthorAvatar = document.getElementById("post-author-avatar");
+    const postAuthorEffect = document.getElementById("post-author-effect");
+    const postAuthorColor = document.getElementById("post-author-color");
+    const postAuthorColorPicker = document.getElementById("post-author-color-picker");
+    const postError = document.getElementById("post-error");
+
+    postAuthorColorPicker?.addEventListener("input", () => {
+      if (postAuthorColor) postAuthorColor.value = postAuthorColorPicker.value;
+    });
+    postAuthorColor?.addEventListener("input", () => {
+      const h = sanitizeHex(postAuthorColor.value);
+      if (h && postAuthorColorPicker) postAuthorColorPicker.value = h;
+    });
+
+    function openNewPostModal() {
+      if (!auth.currentUser) return;
+      if (postEditId) postEditId.value = "";
+      if (postHeading) postHeading.textContent = "New Public Post";
+      if (postSubmitBtn) postSubmitBtn.textContent = "Publish";
+      if (postCategory) postCategory.value = "telegram";
+      if (postTitle) postTitle.value = "";
+      if (postPrice) postPrice.value = "";
+      if (postContact) postContact.value = "";
+      if (postDetails) postDetails.value = "";
+      if (postAuthorName) postAuthorName.value = currentProfile.displayName || "";
+      if (postAuthorAvatar) postAuthorAvatar.value = sanitizeUrl(currentProfile.avatarUrl) || "";
+      if (postAuthorEffect) postAuthorEffect.value = sanitizeEffect(currentProfile.effect);
+      const col = sanitizeHex(currentProfile.color) || "#f4f6f9";
+      if (postAuthorColor) postAuthorColor.value = currentProfile.color || "";
+      if (postAuthorColorPicker) postAuthorColorPicker.value = col;
+      if (postError) postError.textContent = "";
+      postModal?.classList.add("is-open");
+    }
+
+    function openEditListing(docId) {
+      const item = latestDocs.find((d) => d.id === docId);
+      if (!item || !auth.currentUser || item.ownerUid !== auth.currentUser.uid) return;
+      if (postEditId) postEditId.value = item.id;
+      if (postHeading) postHeading.textContent = "Edit Public Post";
+      if (postSubmitBtn) postSubmitBtn.textContent = "Save Changes";
+      if (postCategory) postCategory.value = item.category || "telegram";
+      if (postTitle) postTitle.value = item.title || item.username || "";
+      if (postPrice) postPrice.value = item.price || "";
+      if (postContact) postContact.value = item.contactValue || item.contact || "";
+      if (postDetails) postDetails.value = item.additionalDetails || item.details || "";
+      if (postAuthorName) postAuthorName.value = item.authorName || currentProfile.displayName || "";
+      if (postAuthorAvatar) postAuthorAvatar.value = sanitizeUrl(item.authorAvatar) || "";
+      if (postAuthorEffect) postAuthorEffect.value = sanitizeEffect(item.authorEffect);
+      const col = sanitizeHex(item.authorColor) || "#f4f6f9";
+      if (postAuthorColor) postAuthorColor.value = item.authorColor || "";
+      if (postAuthorColorPicker) postAuthorColorPicker.value = col;
+      if (postError) postError.textContent = "";
+      postModal?.classList.add("is-open");
+    }
+
+    newPostBtn?.addEventListener("click", openNewPostModal);
+    postCancelBtn?.addEventListener("click", () => postModal?.classList.remove("is-open"));
+    postModal?.addEventListener("click", (e) => { if (e.target === postModal) postModal.classList.remove("is-open"); });
+
+    postForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return;
+      if (postError) postError.textContent = "";
+      const editId = (postEditId?.value || "").trim();
+      const payload = {
+        category: postCategory?.value || "telegram",
+        title: (postTitle?.value || "").trim().slice(0, 120),
+        price: (postPrice?.value || "").trim().slice(0, 40),
+        contactValue: (postContact?.value || "").trim().slice(0, 80),
+        additionalDetails: (postDetails?.value || "").trim().slice(0, 1000),
+        authorName: ((postAuthorName?.value || "").trim() || currentProfile.displayName || "Member").slice(0, 32),
+        authorAvatar: sanitizeUrl(postAuthorAvatar?.value || "") || sanitizeUrl(currentProfile.avatarUrl) || "",
+        authorEffect: sanitizeEffect(postAuthorEffect?.value),
+        authorColor: sanitizeHex(postAuthorColor?.value || ""),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "public_listings", editId), payload);
+        } else {
+          await addDoc(collection(db, "public_listings"), {
+            ...payload,
+            ownerUid: auth.currentUser.uid,
+            submittedAt: Date.now()
+          });
+        }
+        postModal?.classList.remove("is-open");
+      } catch (err) {
+        if (postError) postError.textContent = err?.code || "Failed to save post.";
+      }
+    });
 
     async function deletePublicListing(docId) {
       if (!auth.currentUser || !docId) return;
-      const ok = window.confirm("Delete this public listing permanently?");
+      const item = latestDocs.find((d) => d.id === docId);
+      if (!item || item.ownerUid !== auth.currentUser.uid) return;
+      const ok = window.confirm("Delete this post permanently?");
       if (!ok) return;
       await deleteDoc(doc(db, "public_listings", docId));
       const threadView = document.getElementById("thread-view");
@@ -3609,63 +4094,60 @@
     }
 
     window.ForumUI = Object.assign(window.ForumUI || {}, {
-      deletePublicListing
+      deletePublicListing,
+      openEditListing
     });
 
-    panelBtn?.addEventListener("click", async () => {
+    accountBtn?.addEventListener("click", async () => {
       if (auth.currentUser) {
         await signOut(auth);
         return;
       }
-      if (errorEl) errorEl.textContent = "";
-      if (passwordInput) passwordInput.value = "";
-      modal?.classList.add("is-open");
-      emailInput?.focus();
+      setAuthMode("signin");
+      if (accountPassword) accountPassword.value = "";
+      accountModal?.classList.add("is-open");
+      accountEmail?.focus();
     });
 
-    cancelBtn?.addEventListener("click", () => {
-      modal?.classList.remove("is-open");
-    });
+    function rebuildPublicListings() {
+      if (!window.ForumUI || !window.addPublicListingItem) return;
+      window.ForumUI.clearPublicThreads();
+      latestDocs.forEach((item) => window.addPublicListingItem(item));
+    }
 
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("is-open");
-    });
-
-    form?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (errorEl) errorEl.textContent = "";
-      try {
-        await signInWithEmailAndPassword(auth, (emailInput?.value || "").trim(), passwordInput?.value || "");
-        modal?.classList.remove("is-open");
-      } catch (err) {
-        if (errorEl) errorEl.textContent = err?.code || "Sign-in failed.";
-        if (modalCard) {
-          modalCard.classList.remove("is-shake");
-          void modalCard.offsetWidth;
-          modalCard.classList.add("is-shake");
-        }
+    onAuthStateChanged(auth, async (user) => {
+      const signedIn = Boolean(user);
+      window.ForumUI.currentUid = user ? user.uid : null;
+      document.body.classList.toggle("is-signed-in", signedIn);
+      if (profileBtn) profileBtn.style.display = signedIn ? "" : "none";
+      if (newPostBtn) newPostBtn.style.display = signedIn ? "" : "none";
+      if (accountBtn) accountBtn.textContent = signedIn ? "Sign Out" : "Sign In / Sign Up";
+      if (user) {
+        try {
+          const snap = await getDoc(doc(db, "users", user.uid));
+          if (snap.exists()) {
+            currentProfile = { ...currentProfile, ...snap.data() };
+          }
+          if (accountBadge) {
+            accountBadge.textContent = currentProfile.displayName || user.email || "USER";
+          }
+        } catch (_) {}
+      } else {
+        currentProfile = { displayName: "", avatarUrl: "", effect: "none", color: "" };
       }
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      const isAdmin = Boolean(user);
-      document.body.classList.toggle("is-admin", isAdmin);
-      if (panelBtn) {
-        panelBtn.textContent = isAdmin ? `Sign Out (${user.email})` : "Admin Login";
-      }
+      rebuildPublicListings();
     });
 
     const q = query(collection(db, "public_listings"), orderBy("submittedAt", "desc"));
     onSnapshot(q, (snapshot) => {
-      if (!window.ForumUI || !window.addPublicListingItem) return;
-      window.ForumUI.clearPublicThreads();
+      latestDocs = [];
       snapshot.forEach((snap) => {
-        window.addPublicListingItem({ id: snap.id, ...snap.data() });
+        latestDocs.push({ id: snap.id, ...snap.data() });
       });
+      rebuildPublicListings();
     }, (err) => {
       console.error("Failed to load public listings:", err);
     });
   </script>
 </body>
 </html>
-```[cite: 1, 2]
