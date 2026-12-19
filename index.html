@@ -3197,11 +3197,28 @@
           ? item.title.trim()
           : (item.username || badgesText || '@unknown');
 
+        const rawListingType = String(item.listingType || item.type || item.discordType || item.categoryType || '').toLowerCase();
+        const isDiscordServer = isDiscord && (
+          rawListingType.includes('server') ||
+          Boolean(item.serverName) ||
+          Boolean(item.invite) ||
+          Boolean(item.guildId)
+        );
+        const isDiscordVanity = isDiscord && !isDiscordServer && (
+          rawListingType.includes('vanity') ||
+          Boolean(item.vanity) ||
+          Boolean(item.vanityUrl)
+        );
+
         let title;
         if (isTikTok) {
           title = `TikTok Accounts - ${rawTitle}`;
         } else if (isInstagram) {
           title = `Instagram Accounts - ${rawTitle}`;
+        } else if (isDiscordServer) {
+          title = `Discord Servers  - ${item.serverName || rawTitle}`;
+        } else if (isDiscordVanity) {
+          title = `Discord Vanities - ${item.vanity || item.vanityUrl || rawTitle}`;
         } else if (isDiscord) {
           title = `Discord Accounts - ${rawTitle}`;
         } else if (isEpicGames) {
