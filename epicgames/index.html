@@ -1235,8 +1235,8 @@
             answers.username = '';
             return true;
           }
-          if (!/^[a-zA-Z0-9._-]{3,32}$/.test(raw)) {
-            showError('Enter a valid Epic Games / Fortnite username (3–32 characters).');
+          if (!raw) {
+            showError('Please enter a username.');
             return false;
           }
           answers.username = '@' + raw;
