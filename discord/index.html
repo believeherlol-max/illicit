@@ -992,6 +992,14 @@
                 <span class="choice-card__title">Badge Account</span>
                 <span class="choice-card__sub">Account with profile badges.</span>
               </button>
+              <button type="button" class="choice-card" data-account-type="Vanity Invite" aria-pressed="false">
+                <span class="choice-card__title">Vanity Invite</span>
+                <span class="choice-card__sub">discord.gg/vanity invite link.</span>
+              </button>
+              <button type="button" class="choice-card" data-account-type="Server" aria-pressed="false">
+                <span class="choice-card__title">Server</span>
+                <span class="choice-card__sub">Discord server listing.</span>
+              </button>
             </div>
           </div>
 
@@ -1202,6 +1210,28 @@
     </section>
   </main>
 
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBiKPCPFeAAZhHgg2yDacCiAxV-C-X4RpM",
+      authDomain: "illicit-forums.firebaseapp.com",
+      projectId: "illicit-forums",
+      storageBucket: "illicit-forums.firebasestorage.app",
+      messagingSenderId: "205648129238",
+      appId: "1:205648129238:web:b44507ff9805d31ecd6d77",
+      measurementId: "G-FSH1NT0X2Z"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.saveDiscordListingToFirebase = async function(entry) {
+      await addDoc(collection(db, "public_listings"), entry);
+    };
+  </script>
+
   <script>
     (function () {
       /* ==================== CHRISTMAS LIGHTS STRING ==================== */
@@ -1342,6 +1372,14 @@
         return answers.accountType === 'Badge Account';
       }
 
+      function isVanityInvite() {
+        return answers.accountType === 'Vanity Invite';
+      }
+
+      function isServerListing() {
+        return answers.accountType === 'Server';
+      }
+
       function renderBadgeDropdown() {
         badgeDropdownMenu.innerHTML = '';
         DISCORD_BADGES.forEach((badge) => {
@@ -1429,12 +1467,33 @@
       });
 
       function syncUsernameStepUI() {
+        const prefixEl = usernameSection.querySelector('.input-prefix');
         if (isBadgeAccount()) {
           usernameKicker.textContent = 'Required';
           usernameTitle.textContent = 'What badges does the account have?';
           usernameDesc.textContent = 'Open the dropdown to choose one or multiple badges. Progression badges will ask for their current progression.';
           usernameSection.style.display = 'none';
           badgeSection.style.display = 'flex';
+        } else if (isVanityInvite()) {
+          usernameKicker.textContent = 'Required';
+          usernameTitle.textContent = 'What Discord vanity invite are you selling?';
+          usernameDesc.textContent = 'Enter the vanity code (for example, discord.gg/example).';
+          usernameSection.style.display = 'flex';
+          badgeSection.style.display = 'none';
+          badgeDropdownMenu.classList.remove('is-open');
+          badgeDropdownTrigger.setAttribute('aria-expanded', 'false');
+          if (prefixEl) prefixEl.textContent = 'discord.gg/';
+          usernameInput.placeholder = 'vanity';
+        } else if (isServerListing()) {
+          usernameKicker.textContent = 'Required';
+          usernameTitle.textContent = 'What Discord server are you selling?';
+          usernameDesc.textContent = 'Enter the server name or invite/vanity.';
+          usernameSection.style.display = 'flex';
+          badgeSection.style.display = 'none';
+          badgeDropdownMenu.classList.remove('is-open');
+          badgeDropdownTrigger.setAttribute('aria-expanded', 'false');
+          if (prefixEl) prefixEl.textContent = '#';
+          usernameInput.placeholder = 'server-name';
         } else {
           usernameKicker.textContent = 'Required';
           usernameTitle.textContent = 'What Discord username are you selling?';
@@ -1443,6 +1502,8 @@
           badgeSection.style.display = 'none';
           badgeDropdownMenu.classList.remove('is-open');
           badgeDropdownTrigger.setAttribute('aria-expanded', 'false');
+          if (prefixEl) prefixEl.textContent = '@';
+          usernameInput.placeholder = 'username';
         }
       }
 
@@ -1517,7 +1578,7 @@
       function validateStep(step) {
         if (step === 0) {
           if (!answers.accountType) {
-            showError('Please select Username or Badge Account.');
+            showError('Please select Username, Badge Account, Vanity Invite, or Server.');
             return false;
           }
           return true;
@@ -1539,6 +1600,29 @@
               answers.badgeProgression[badge] = val;
             }
             answers.username = '';
+            return true;
+          }
+
+          if (isVanityInvite()) {
+            const rawVanity = usernameInput.value.trim()
+              .replace(/^https?:\/\/discord\.gg\//i, '')
+              .replace(/^discord\.gg\//i, '')
+              .replace(/^\/+/, '');
+            if (!/^[a-zA-Z0-9-]{2,32}$/.test(rawVanity)) {
+              showError('Enter a valid Discord vanity code (2–32 letters, numbers, or hyphens).');
+              return false;
+            }
+            answers.username = 'discord.gg/' + rawVanity;
+            return true;
+          }
+
+          if (isServerListing()) {
+            const rawServer = usernameInput.value.trim().replace(/^#+/, '');
+            if (rawServer.length < 2 || rawServer.length > 100) {
+              showError('Enter a valid Discord server name (2–100 characters).');
+              return false;
+            }
+            answers.username = rawServer;
             return true;
           }
 
@@ -1773,7 +1857,7 @@
           ['Category', answers.accountType],
           isBadgeAccount()
             ? ['Badges', formatBadgesSummary()]
-            : ['Username', answers.username || 'Skipped'],
+            : [isVanityInvite() ? 'Vanity Invite' : (isServerListing() ? 'Server' : 'Username'), answers.username || 'Skipped'],
           ['Asking Price', answers.price],
           ['Counter Prices', answers.counterPrice === 'yes' ? 'Yes' : 'No'],
           ['Telegram MM', mmText],
@@ -1789,7 +1873,30 @@
         `).join('');
       }
 
-      function saveListing() {
+      function compressProofToDataUrl(file) {
+        return new Promise((resolve) => {
+          if (!file) return resolve('');
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const MAX_W = 860;
+              const scale = Math.min(1, MAX_W / img.width);
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.75));
+            };
+            img.onerror = () => resolve('');
+            img.src = ev.target.result;
+          };
+          reader.onerror = () => resolve('');
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function saveListing() {
         const entry = {
           accountType: answers.accountType,
           username: answers.username,
@@ -1805,11 +1912,21 @@
           additionalDetails: answers.additionalDetails,
           submittedAt: new Date().toISOString()
         };
+        const proofDataUrl = await compressProofToDataUrl(answers.proofFile);
+        const fullEntry = {
+          ...entry,
+          category: 'Discord',
+          screenshot: proofDataUrl,
+          id: 'dc_' + Date.now()
+        };
         try {
           const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-          existing.push(entry);
+          existing.push(fullEntry);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
         } catch (_) {}
+        if (typeof window.saveDiscordListingToFirebase === 'function') {
+          await window.saveDiscordListingToFirebase(fullEntry);
+        }
       }
 
       async function sendToDiscordWebhook() {
@@ -1826,7 +1943,8 @@
         if (isBadgeAccount()) {
           fields.push({ name: 'Badges & Progression', value: formatBadgesSummary().slice(0, 1024), inline: false });
         } else {
-          fields.push({ name: 'Username', value: answers.username ? `\`${answers.username}\`` : 'Skipped', inline: true });
+          const subjectLabel = isVanityInvite() ? 'Vanity Invite' : (isServerListing() ? 'Server' : 'Username');
+          fields.push({ name: subjectLabel, value: answers.username ? `\`${answers.username}\`` : 'Skipped', inline: true });
         }
 
         fields.push(
@@ -1909,7 +2027,7 @@
 
         try {
           await sendToDiscordWebhook();
-          saveListing();
+          await saveListing();
           summaryBox.innerHTML = buildRowsHtml();
           goToStep(DONE_STEP, 'next');
         } catch (err) {
