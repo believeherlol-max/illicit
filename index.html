@@ -2959,7 +2959,8 @@
 
 
       window.addPublicListingItem = function(item) {
-        const isDiscord = item.category === 'Discord' || Boolean(item.accountType);
+        const isInstagram = item.category === 'Instagram';
+        const isDiscord = !isInstagram && (item.category === 'Discord' || Boolean(item.badges));
         const mmText = item.mmWilling === 'yes'
           ? `Yes (${(item.mmSelected || []).join(', ')})`
           : 'No';
@@ -2982,30 +2983,60 @@
             }).join(', ')
           : '';
 
-        const title = isDiscord
-          ? `DC: ${item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || '@unknown')} — ${item.price || ''}`
-          : `TG: ${item.username || '@unknown'} — ${item.price || ''}`;
+        const customTitle = typeof item.title === 'string' && item.title.trim() ? item.title.trim() : '';
+        const fallbackTitle = isInstagram
+          ? `IG: ${item.username || item.accountType || '@unknown'} — ${item.price || ''}`
+          : (isDiscord
+              ? `DC: ${item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || '@unknown')} — ${item.price || ''}`
+              : `TG: ${item.username || '@unknown'} — ${item.price || ''}`);
+        const title = customTitle || fallbackTitle;
 
-        const subjectGrid = isDiscord
-          ? `
+        const extraMetaItems = [];
+        if (isInstagram) {
+          extraMetaItems.push(`
+            <div class="public-meta-item">
+              <div class="public-meta-label">Instagram ${escapeHtml(item.accountType || 'Listing')}</div>
+              <div class="public-meta-val">${escapeHtml(item.username || 'Not provided')}</div>
+            </div>
+          `);
+          if (item.accountType === 'Followers') {
+            extraMetaItems.push(`
               <div class="public-meta-item">
-                <div class="public-meta-label">Discord ${escapeHtml(item.accountType || 'Listing')}</div>
-                <div class="public-meta-val">${escapeHtml(item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || ''))}</div>
+                <div class="public-meta-label">Followers</div>
+                <div class="public-meta-val">${escapeHtml(item.followerCount || 'Not provided')}</div>
               </div>
-            `
-          : `
+            `);
+          }
+          if (item.ogeEmail) {
+            extraMetaItems.push(`
               <div class="public-meta-item">
-                <div class="public-meta-label">Telegram Username</div>
-                <div class="public-meta-val">${escapeHtml(item.username || '')}</div>
+                <div class="public-meta-label">OGE (Original Email)</div>
+                <div class="public-meta-val">${escapeHtml(item.ogeEmail)}</div>
               </div>
-            `;
+            `);
+          }
+        } else if (isDiscord) {
+          extraMetaItems.push(`
+            <div class="public-meta-item">
+              <div class="public-meta-label">Discord ${escapeHtml(item.accountType || 'Listing')}</div>
+              <div class="public-meta-val">${escapeHtml(item.accountType === 'Badge Account' ? (badgesText || 'Badge Account') : (item.username || ''))}</div>
+            </div>
+          `);
+        } else {
+          extraMetaItems.push(`
+            <div class="public-meta-item">
+              <div class="public-meta-label">Telegram Username</div>
+              <div class="public-meta-val">${escapeHtml(item.username || '')}</div>
+            </div>
+          `);
+        }
 
         const extraDetailsHtml = item.additionalDetails
           ? `<p class="nitro-text">${escapeHtml(item.additionalDetails)}</p>`
           : '';
 
         window.ForumUI.addThread({
-          id: item.id || ((isDiscord ? 'dc_' : 'tg_') + Math.random().toString(36).slice(2)),
+          id: item.id || ((isInstagram ? 'ig_' : (isDiscord ? 'dc_' : 'tg_')) + Math.random().toString(36).slice(2)),
           section: 'public',
           title,
           author: 'Member',
@@ -3017,7 +3048,7 @@
           contentHtml: `
             <div class="nitro-price">${escapeHtml(item.price || '')}</div>
             <div class="public-meta-grid">
-              ${subjectGrid}
+              ${extraMetaItems.join('')}
               <div class="public-meta-item">
                 <div class="public-meta-label">Counter Offers</div>
                 <div class="public-meta-val">${item.counterPrice === 'yes' ? 'Yes, allowed' : 'No, firm price'}</div>
