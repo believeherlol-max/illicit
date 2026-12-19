@@ -1663,7 +1663,61 @@
       }
     }
 
+    .public-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .public-meta-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+    }
+
+    .public-meta-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .public-meta-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f4f6f9;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .public-screenshot-wrap {
+      margin-top: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #0e1115;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .public-screenshot-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      transition: transform 260ms var(--ease-out-smooth);
+    }
+
+    .public-screenshot-wrap:hover img {
+      transform: scale(1.015);
+    }
+
     @media (max-width: 680px) {
+      .public-meta-grid {
+        grid-template-columns: 1fr;
+      }
       .forum-wrapper {
         padding: calc(32px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(52px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
       }
@@ -1773,6 +1827,14 @@
         </div>
 
         <section id="normal-threads-list" class="thread-stack" aria-label="Normal Threads"></section>
+
+        <div class="section-bar section-bar--normal" role="heading" aria-level="2">
+          <div class="section-bar__left">
+            <span class="section-bar__title" data-i18n="publicSection">ПУБЛИЧНЫЕ</span>
+          </div>
+        </div>
+
+        <section id="public-threads-list" class="thread-stack" aria-label="Public Threads"></section>
       </div>
 
       <div id="thread-view" aria-label="Thread Detail">
@@ -1897,6 +1959,8 @@
           normalSection: 'ОБЫЧНЫЕ',
           emptySticky: 'Закреплённых тем пока нет',
           emptyNormal: 'Активных тем пока нет',
+          publicSection: 'ПУБЛИЧНЫЕ',
+          emptyPublic: 'Публичных тем пока нет',
           byPrefix: 'от',
           infoSection: 'ИНФОРМАЦИЯ',
           commentsError: 'Не удалось загрузить комментарии в данный момент. Попробуйте обновить страницу или проверьте подключение.',
@@ -2015,6 +2079,8 @@
           normalSection: 'NORMAL',
           emptySticky: 'No sticky threads yet',
           emptyNormal: 'No active threads yet',
+          publicSection: 'PUBLIC',
+          emptyPublic: 'No public listings yet',
           byPrefix: 'by',
           infoSection: 'INFORMATION',
           commentsError: 'Comments could not be loaded at this time. Please try refreshing the page or check your connection.',
@@ -2135,7 +2201,7 @@
         return {
           title: (localized && localized.title) || thread.title || TRANSLATIONS.ru.threads['nitro-gift'].title,
           author: getThreadAuthor(thread),
-          bodyHtml: (localized && localized.bodyHtml) || TRANSLATIONS.ru.threads['nitro-gift'].bodyHtml
+          bodyHtml: (localized && localized.bodyHtml) || thread.contentHtml || ''
         };
       }
 
@@ -2381,7 +2447,8 @@
 
       const state = {
         sticky: [],
-        normal: []
+        normal: [],
+        public: []
       };
       let activeThread = null;
 
@@ -2390,6 +2457,7 @@
       const backToListingBtn = document.getElementById('back-to-listing-btn');
       const stickyContainer = document.getElementById('sticky-threads-list');
       const normalContainer = document.getElementById('normal-threads-list');
+      const publicContainer = document.getElementById('public-threads-list');
 
       const PIN_SVG = `
         <svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" style="flex-shrink:0;" aria-hidden="true">
@@ -2641,6 +2709,7 @@
         const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
         renderSection(stickyContainer, state.sticky, dict.emptySticky);
         renderSection(normalContainer, state.normal, dict.emptyNormal);
+        renderSection(publicContainer, state.public, dict.emptyPublic);
       }
 
       function applyLanguage(lang) {
@@ -2682,7 +2751,9 @@
 
       window.ForumUI = {
         addThread(threadData) {
-          const section = threadData.section === 'sticky' ? 'sticky' : 'normal';
+          const section = threadData.section === 'sticky'
+            ? 'sticky'
+            : (threadData.section === 'public' ? 'public' : 'normal');
           const entry = {
             pinned: section === 'sticky',
             timestamp: '11/29/2026',
@@ -2696,12 +2767,18 @@
         clearThreads() {
           state.sticky = [];
           state.normal = [];
+          state.public = [];
+          renderAll();
+        },
+        clearPublicThreads() {
+          state.public = [];
           renderAll();
         },
         getState() {
           return {
             sticky: [...state.sticky],
-            normal: [...state.normal]
+            normal: [...state.normal],
+            public: [...state.public]
           };
         }
       };
@@ -2793,6 +2870,58 @@
         timestamp: '12/17/2026',
         url: '#thread-discord-boosts-14'
       });
+
+
+      window.addPublicListingItem = function(item) {
+        const mmText = item.mmWilling === 'yes'
+          ? `Yes (${(item.mmSelected || []).join(', ')})`
+          : 'No';
+        const dateStr = item.submittedAt
+          ? new Date(item.submittedAt).toLocaleDateString('en-US')
+          : '12/19/2026';
+
+        const screenshotHtml = item.screenshot
+          ? `
+            <div class="public-screenshot-wrap" onclick="const img=this.querySelector('img'); if(img){document.getElementById('lightbox-video').style.display='none'; document.getElementById('lightbox-img').src=img.src; document.getElementById('lightbox-img').style.display='block'; document.getElementById('custom-lightbox').classList.add('is-open');}">
+              <img src="${escapeHtml(item.screenshot)}" alt="Proof Screenshot" />
+            </div>
+          `
+          : '';
+
+        window.ForumUI.addThread({
+          id: item.id || ('tg_' + Math.random().toString(36).slice(2)),
+          section: 'public',
+          title: `TG: ${item.username || '@unknown'} — ${item.price || ''}`,
+          author: 'Member',
+          avatar: SIMPLE_PFP_SVG,
+          replies: 0,
+          comments: [],
+          timestamp: dateStr,
+          url: '#public-' + (item.id || ''),
+          contentHtml: `
+            <div class="nitro-price">${escapeHtml(item.price || '')}</div>
+            <div class="public-meta-grid">
+              <div class="public-meta-item">
+                <div class="public-meta-label">Telegram Username</div>
+                <div class="public-meta-val">${escapeHtml(item.username || '')}</div>
+              </div>
+              <div class="public-meta-item">
+                <div class="public-meta-label">Counter Offers</div>
+                <div class="public-meta-val">${item.counterPrice === 'yes' ? 'Yes, allowed' : 'No, firm price'}</div>
+              </div>
+              <div class="public-meta-item">
+                <div class="public-meta-label">Middleman</div>
+                <div class="public-meta-val">${escapeHtml(mmText)}</div>
+              </div>
+              <div class="public-meta-item">
+                <div class="public-meta-label">Contact (${escapeHtml(item.contactType || 'Contact')})</div>
+                <div class="public-meta-val">${escapeHtml(item.contactValue || '')}</div>
+              </div>
+            </div>
+            ${screenshotHtml}
+          `
+        });
+      };
 
       applyLanguage(currentLang);
 
@@ -3014,6 +3143,34 @@
           }, 1400);
         } catch (_) {}
       });
+    });
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBiKPCPFeAAZhHgg2yDacCiAxV-C-X4RpM",
+      authDomain: "illicit-forums.firebaseapp.com",
+      projectId: "illicit-forums",
+      storageBucket: "illicit-forums.firebasestorage.app",
+      messagingSenderId: "205648129238",
+      appId: "1:205648129238:web:b44507ff9805d31ecd6d77",
+      measurementId: "G-FSH1NT0X2Z"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const q = query(collection(db, "public_listings"), orderBy("submittedAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      if (!window.ForumUI || !window.addPublicListingItem) return;
+      window.ForumUI.clearPublicThreads();
+      snapshot.forEach((doc) => {
+        window.addPublicListingItem({ id: doc.id, ...doc.data() });
+      });
+    }, (err) => {
+      console.error("Failed to load public listings:", err);
     });
   </script>
 </body>
