@@ -592,12 +592,6 @@
     .post-extra-box { padding: 2px 0; }
     .post-extra-box__title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #86efac; margin-bottom: 4px; }
     .post-extra-box__body { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-    #pin-post-option[hidden] { display:none !important; }
-    .pin-post-option { display:flex; align-items:flex-start; gap:10px; padding:11px 12px; background:#171717; border:1px solid #454545; color:#f4f6f9; font-size:12px; line-height:1.45; }
-    .pin-post-option input { width:15px; height:15px; margin-top:1px; accent-color:#d4d4d4; flex:0 0 auto; }
-    .pin-post-option strong { display:block; font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
-    .pin-post-option small { display:block; color:#999; margin-top:2px; font-size:10.5px; }
-    .thread-pinned-label { display:inline-flex; align-items:center; gap:5px; color:#d4d4d4; font-size:9px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; margin-left:7px; }
 
     @media (prefers-reduced-motion: reduce) {
       .post-sidebar__name, .thread-meta-line .author-name, .fx-base, [class*="fx-"] { animation: none !important; }
@@ -1013,6 +1007,90 @@
       .thread-row__main { padding: 7px; gap: 6px; }
       .thread-avatar { width: 27px; height: 27px; }
     }
+
+    /* Final responsive polish: preserve right-aligned actions and prevent badge overflow. */
+    .lang-bar { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; gap:12px; }
+    .lang-bar__right { margin-left:auto; justify-content:flex-end; min-width:0; }
+    .prestige-badge-strip { min-width:0; max-width:100%; flex-wrap:wrap; }
+    .thread-row__badge-slot { min-width:0; max-width:100%; padding:0 8px; }
+    .thread-row__badge-slot .prestige-badge-img { max-width:min(100%, 132px); }
+    .member-pin-banner { display:flex; align-items:center; gap:8px; padding:9px 12px; margin-bottom:12px; background:#242424; border:1px solid #666; color:#f4f6f9; font-size:10px; font-weight:800; letter-spacing:.1em; }
+    .member-pin-banner svg { width:14px; height:14px; flex-shrink:0; }
+    #thread-view.is-active { animation:viewSwapIn 360ms var(--ease-snappy) both; }
+    #thread-view .post-forum-layout { animation:cardCascadeIn 420ms var(--ease-out-smooth) both; }
+    .thread-block.is-entering { animation:rowEnter 360ms var(--ease-out-smooth) both; }
+    @media (max-width:680px) {
+      .lang-bar { flex-direction:row !important; align-items:center !important; justify-content:flex-end !important; gap:6px; }
+      .lang-bar__right { width:auto !important; flex:0 1 auto; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:5px; }
+      .lang-bar__right > * { min-width:0; min-height:36px; }
+      .dashboard-link-btn, .lang-switch-btn { white-space:normal; overflow-wrap:anywhere; }
+      .thread-row { grid-template-columns:minmax(0,1fr) 48px 70px !important; }
+      .thread-row__badge-slot { display:none; }
+      .post-forum-layout { grid-template-columns:minmax(0,1fr) !important; }
+      .post-sidebar { display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center; text-align:left; gap:8px 12px; }
+      .post-sidebar__avatar { width:64px; height:64px; grid-row:span 2; }
+      .post-sidebar__meta { grid-column:1 / -1; }
+      .post-sidebar__name { min-width:0; overflow-wrap:anywhere; }
+      .prestige-badge-strip { gap:4px; }
+      .prestige-badge-img { max-width:100%; }
+      .admin-modal-card { max-width:100%; max-height:calc(100dvh - 16px); }
+      .admin-modal-title, .modal-body-scroll { padding-left:14px; padding-right:14px; }
+      .admin-modal-actions { padding-left:14px; padding-right:14px; }
+    }
+    .admin-users-view { margin-top: 14px; }
+    .admin-users-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px; border:1px solid var(--border-subtle); background:#1d1d1d; }
+    .admin-users-subtitle { color:#9299a3; font-size:11px; margin-top:6px; }
+    .admin-users-status { min-height:18px; padding:8px 2px; color:#aab3bd; font-size:12px; }
+    .admin-users-list { display:grid; gap:10px; }
+    .admin-user-card { border:1px solid var(--border-subtle); background:#1d1d1d; padding:14px; display:grid; gap:10px; min-width:0; }
+    .admin-user-head { display:flex; align-items:center; gap:10px; min-width:0; }
+    .admin-user-avatar { width:42px; height:42px; border-radius:3px; object-fit:cover; background:#bfc3ca; flex:0 0 auto; }
+    .admin-user-identity { min-width:0; overflow-wrap:anywhere; }
+    .admin-user-identity strong { color:#f4f6f9; font-size:13px; }
+    .admin-user-identity small { display:block; color:#9299a3; font-size:11px; margin-top:3px; }
+    .admin-user-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .admin-user-fields label { display:grid; gap:5px; color:#aab3bd; font-size:11px; min-width:0; }
+    .admin-user-fields input, .admin-user-fields select { width:100%; min-width:0; box-sizing:border-box; background:#121212; color:#f4f6f9; border:1px solid #393939; padding:9px; font:inherit; }
+    .admin-user-badges { display:flex; gap:12px; flex-wrap:wrap; color:#cbd2da; font-size:11px; }
+    .admin-user-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .admin-user-actions button { border:1px solid #414141; background:#252525; color:#e5e7eb; padding:8px 11px; cursor:pointer; font-size:11px; font-weight:700; }
+    .admin-user-actions .danger { color:#fca5a5; border-color:rgba(239,68,68,.45); background:#2a1418; }
+    @media (max-width:600px) { .admin-users-heading { align-items:flex-start; flex-direction:column; } .admin-user-fields { grid-template-columns:minmax(0,1fr); } }
+
+    @media (max-width:390px) {
+      .lang-bar__right { gap:4px; }
+      .lang-bar__right .dashboard-link-btn, .lang-bar__right .lang-switch-btn { font-size:10px; padding:7px 8px; }
+      .thread-row { grid-template-columns:minmax(0,1fr) 42px 62px !important; }
+    }
+
+    /* Mobile badge alignment and final removal of legacy Public Dashboard controls. */
+    @media (max-width: 680px) {
+      .prestige-badge-strip { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:5px 7px; width:100%; }
+      .prestige-badge-wrap { max-width:100%; }
+      .prestige-badge-img { height:20px; max-width: min(100%, 108px); object-fit:contain; }
+      .post-sidebar .prestige-badge-strip { grid-column:2; min-width:0; }
+      .badge-vault-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .badge-vault-card { min-width:0; padding:10px; }
+      .badge-vault-card__top { align-items:flex-start; flex-wrap:wrap; }
+      .badge-vault-card__img { max-width:100%; height:22px; }
+      .badge-vault-card__status { white-space:nowrap; }
+    }
+    @media (max-width:380px) {
+      .badge-vault-grid { grid-template-columns:minmax(0,1fr); }
+    }
+    #public-dashboard-btn, .public-dashboard-btn, [data-public-dashboard], [data-action="public-dashboard"] { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+
+    .global-announcement {
+      position: fixed; z-index: 100000; top: max(16px, env(safe-area-inset-top)); left: 50%;
+      width: min(760px, calc(100vw - 28px)); transform: translateX(-50%) translateY(-18px);
+      padding: 16px 20px; background: rgba(20,20,20,.97); color: #fff;
+      border: 1px solid #4b5563; border-left: 4px solid #22c55e;
+      box-shadow: 0 18px 60px rgba(0,0,0,.55); font: 700 14px/1.5 Inter, sans-serif;
+      text-align: center; opacity: 0; pointer-events: none; overflow-wrap: anywhere;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .global-announcement.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
   </style>
 </head>
 <body>
@@ -1025,16 +1103,11 @@
   <div id="main-site">
     <main class="forum-wrapper" aria-label="Forum Thread Listing">
       <div class="lang-bar">
-        <a href="https://illicit.me/dashboard/" target="_blank" rel="noopener noreferrer" class="dashboard-link-btn">
-          <span data-i18n="dashboardBtn">Публичный дашборд</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
+
         <div class="lang-bar__right">
           <span class="user-badge" id="account-badge">USER</span>
           <button type="button" id="profile-btn" class="lang-switch-btn" style="display:none;">Personalize</button>
+          <button type="button" id="users-tab-btn" class="lang-switch-btn" style="display:none;">Users</button>
           <button type="button" id="new-post-btn" class="dashboard-link-btn">+ New Post</button>
           <button type="button" id="account-btn" class="lang-switch-btn">Sign In / Sign Up</button>
         </div>
@@ -1061,6 +1134,15 @@
           <button type="button" id="title-search-clear" class="search-clear-btn" title="Clear search" aria-label="Clear search">×</button>
         </div>
       </div>
+
+      <section id="admin-users-view" class="admin-users-view" hidden aria-label="Platform users">
+        <div class="admin-users-heading">
+          <div><div class="section-bar__title">PLATFORM USERS</div><div class="admin-users-subtitle">Manage profiles, roles, badges and member posts.</div></div>
+          <button type="button" id="users-back-btn" class="lang-switch-btn">Back to Posts</button>
+        </div>
+        <div id="admin-users-status" class="admin-users-status" role="status"></div>
+        <div id="admin-users-list" class="admin-users-list"></div>
+      </section>
 
       <div id="listing-view">
         <div class="section-bar" role="heading" aria-level="2">
@@ -1216,9 +1298,9 @@
           <input type="checkbox" id="post-as-guest" />
           <span>Post as Guest (username shows as <strong>member</strong>, badges hidden)</span>
         </label>
-        <label class="pin-post-option" id="pin-post-option" for="post-is-pinned" hidden>
+        <label class="guest-toggle-row" id="post-pin-permission-row" style="display:none;">
           <input type="checkbox" id="post-is-pinned" />
-          <span><strong>Pin this post</strong><small>Available to members with an unlocked Admin, Trusted, Verified, or Mentor badge. Pinned posts appear above regular posts.</small></span>
+          <span><strong>Pin this post</strong> — keep it at the top of the public forum</span>
         </label>
 
         <label class="field-label">Listing Type</label>
@@ -1369,10 +1451,6 @@
         { id: 'mentor', label: 'MENTOR', url: './mentor.gif', desc: 'Community mentor' },
         { id: 'verified', label: 'VERIFIED', url: './verifieduser.gif', desc: 'Verified community member' }
       ];
-      const ADMIN_GRANTED_BADGES_BY_ACCOUNT = {
-        'ACC-OVD4DBOP': ['trusted'],
-        'ACC-IJH89B3E': ['admin', 'verified']
-      };
       let searchKeyword = '';
 
       function formatRelativeTime(timestampMs, fallbackDateStr) {
@@ -1394,7 +1472,6 @@
       const TRANSLATIONS = {
         ru: {
           langButton: 'Switch to English',
-          dashboardBtn: 'Публичный дашборд',
           verifyTitle: 'Проверка вашего браузера',
           verifySub: 'Это займёт всего несколько секунд.',
           warningStrip: 'Возникли проблемы с загрузкой комментариев. Обязательно укажите свой Telegram, Discord или WhatsApp в публикации, чтобы люди могли связаться с вами.',
@@ -1429,7 +1506,6 @@
         },
         en: {
           langButton: 'Переключить на Русский',
-          dashboardBtn: 'Public Dashboard',
           verifyTitle: 'Verifying your browser',
           verifySub: 'This should only take a few seconds.',
           warningStrip: 'There were issues loading comments. Be sure to include your Telegram, Discord, or WhatsApp in your post so people can contact you.',
@@ -1570,7 +1646,7 @@
       const PIN_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="#22c55e" style="flex-shrink:0;" aria-hidden="true"><path d="M16 3H8v2h1v5.586l-2.707 2.707A1 1 0 0 0 7 15h4v6l1 1 1-1v-6h4a1 1 0 0 0 .707-1.707L15 10.586V5h1V3z"/></svg>`;
       const CHAT_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb8c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`;
       const LIGHTNING_SVG = `<svg class="lightning-spark" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`;
-      const SIMPLE_PFP_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#2b313a"/><circle cx="32" cy="24" r="10" fill="#999999"/><path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#999999"/></svg>`)}`;
+      const SIMPLE_PFP_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#bfc3ca"/><circle cx="32" cy="24" r="10" fill="#777d87"/><path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#777d87"/></svg>`)}`;
 
       function escapeHtml(str) {
         if (typeof str !== 'string') return '';
@@ -1612,12 +1688,22 @@
 
       function getUnlockedBadgesForAccount(accountId, extraUnlocked) {
         const normalized = String(accountId || '').trim().toUpperCase();
-        const granted = new Set(ADMIN_GRANTED_BADGES_BY_ACCOUNT[normalized] || []);
-        if (Array.isArray(extraUnlocked)) {
-          extraUnlocked.forEach((id) => {
-            if (BADGE_CATALOG.some((b) => b.id === id)) granted.add(id);
-          });
-        }
+        // This account ID is a permanent administrator and always owns every badge.
+        if (normalized === 'ACC-IJH89B3E') return BADGE_CATALOG.map((badge) => badge.id);
+        const granted = new Set();
+        const profileData = Array.isArray(extraUnlocked) ? { unlockedBadges: extraUnlocked } : (extraUnlocked || {});
+        const candidates = [
+          ...(Array.isArray(profileData.grantedBadges) ? profileData.grantedBadges : []),
+          ...(Array.isArray(profileData.unlockedBadges) ? profileData.unlockedBadges : []),
+          ...(Array.isArray(profileData.badges) ? profileData.badges : []),
+          ...(Array.isArray(profileData.roles) ? profileData.roles : []),
+          profileData.role
+        ];
+        candidates.forEach((candidate) => {
+          const id = String(candidate || '').trim().toLowerCase();
+          if (BADGE_CATALOG.some((b) => b.id === id)) granted.add(id);
+          if (id === 'administrator') granted.add('admin');
+        });
         return Array.from(granted);
       }
 
@@ -1760,7 +1846,9 @@
 
       function canManagePublicThread(thread) {
         const currentUid = window.ForumUI && window.ForumUI.currentUid;
-        return Boolean(thread && (thread.section === 'public' || thread.section === 'sticky') && thread.firestoreId && currentUid && thread.ownerUid === currentUid);
+        const isOwner = Boolean(currentUid && thread && thread.ownerUid === currentUid);
+        const isAdmin = Boolean(window.ForumUI && typeof window.ForumUI.isAdmin === 'function' && window.ForumUI.isAdmin());
+        return Boolean(thread && thread.section === 'public' && thread.firestoreId && (isOwner || isAdmin));
       }
 
       function renderThreadDetailContent(thread) {
@@ -1770,7 +1858,7 @@
         const effectiveBadges = getEffectiveBadges(thread);
 
         const viewPinEl = document.getElementById('thread-view-pin');
-        if (viewPinEl) viewPinEl.style.display = (thread.pinned || thread.userPinned) ? '' : 'none';
+        if (viewPinEl) viewPinEl.style.display = (thread.pinned || thread.isPinned) ? '' : 'none';
 
         const viewAvatarEl = document.getElementById('thread-view-avatar');
         if (viewAvatarEl) {
@@ -1801,6 +1889,7 @@
           let html = thread.pinned
             ? getStickyDetailHtml(thread)
             : ((typeof thread.contentHtml === 'string' && thread.contentHtml.trim()) ? thread.contentHtml : localized.bodyHtml);
+          if (thread.isPinned && !thread.pinned) html = `<div class="member-pin-banner">${PIN_SVG}<span>PINNED POST</span></div>` + html;
           if (canManagePublicThread(thread)) {
             const fid = escapeHtml(thread.firestoreId);
             html += `
@@ -1864,7 +1953,7 @@
         row.className = 'thread-row';
 
         const targetUrl = thread.externalUrl || thread.url || '#thread-nitro';
-        const prefixHtml = (thread.pinned || thread.userPinned) ? `${PIN_SVG}${thread.userPinned ? '<span class="thread-pinned-label">Pinned</span>' : ''}` : '';
+        const prefixHtml = (thread.pinned || thread.isPinned) ? PIN_SVG : ''; 
         const authorHtml = formatAuthorHtml(thread);
         const postTimestamp = formatRelativeTime(thread.submittedAt, thread.timestamp || '11/29/2026');
         const avatarSrc = sanitizeAvatarSrc(thread.avatar);
@@ -1962,22 +2051,19 @@
       }
 
       function renderSection(container, threads, emptyMessage) {
-        const isStickySection = container === stickyContainer;
-        const stickyHeader = isStickySection ? container.previousElementSibling : null;
-        const hasThreads = Array.isArray(threads) && threads.length > 0;
-        if (isStickySection) {
-          container.hidden = !hasThreads;
-          if (stickyHeader) stickyHeader.hidden = !hasThreads;
-        }
-        const filtered = (threads || []).filter(matchesSearch);
+        const seenKeys = new Set();
+        const filtered = (threads || []).filter((thread) => {
+          const key = String(thread.firestoreId || thread.id || '');
+          if (!key || seenKeys.has(key)) return false;
+          seenKeys.add(key);
+          return matchesSearch(thread);
+        });
         if (filtered.length === 0) {
           container.innerHTML = '';
-          if (!isStickySection || hasThreads) {
-            const emptyDiv = document.createElement('div');
-            emptyDiv.className = 'empty-state-box';
-            emptyDiv.textContent = searchKeyword ? `No matches for "${searchKeyword}"` : emptyMessage;
-            container.appendChild(emptyDiv);
-          }
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-state-box';
+          emptyDiv.textContent = searchKeyword ? `No matches for "${searchKeyword}"` : emptyMessage;
+          container.appendChild(emptyDiv);
           return;
         }
 
@@ -2059,21 +2145,24 @@
         getUnlockedBadgesForAccount,
         renderPrestigeBadgesHtml,
         addThread(threadData) {
-          const section = threadData.section === 'sticky' ? 'sticky' : 'public';
+          const section = threadData.isPinned ? 'sticky' : 'public';
           const entry = {
-            pinned: Boolean(threadData.pinned),
-            userPinned: Boolean(threadData.userPinned),
+            pinned: false,
             tradeType: threadData.tradeType === 'buying' ? 'buying' : 'selling',
             timestamp: '11/29/2026',
             comments: [],
             ...threadData,
-            author: threadData.isGuest ? 'member' : (section === 'sticky' ? AUTHOR_NAME : (threadData.author || AUTHOR_NAME))
+            author: threadData.isGuest ? 'member' : (threadData.author || AUTHOR_NAME)
           };
+          const stableKey = String(entry.firestoreId || entry.id || '');
+          // A Firestore document is rendered once, and pin/unpin moves that same entry.
+          state.sticky = state.sticky.filter((item) => String(item.firestoreId || item.id || '') !== stableKey);
+          state.public = state.public.filter((item) => String(item.firestoreId || item.id || '') !== stableKey);
           state[section].push(entry);
           renderAll();
         },
         clearThreads() { state.sticky = []; state.public = []; renderAll(); },
-        clearPublicThreads() { state.public = []; },
+        clearPublicThreads() { state.sticky = []; state.public = []; },
         renderAll,
         getState() { return { sticky: [...state.sticky], public: [...state.public] }; }
       });
@@ -2139,8 +2228,9 @@
           : '';
 
         const isGuest = Boolean(item.isGuest);
-        const realFirestoreId = item.id || '';
-        const isFixedSticky = Boolean(item.isFixedSticky === true || item.isSticky === true || item.section === 'sticky-fixed' || item.sticky === true);
+        const realFirestoreId = item.firestoreId || item.id || '';
+        const isFixedSticky = Boolean(item.pinned || item.isSticky || item.section === 'sticky' || item.sticky === true);
+        const isMemberPinned = Boolean(item.isPinned);
         const authorName = isFixedSticky ? 'Discord' : (isGuest ? 'member' : ((typeof item.authorName === 'string' && item.authorName.trim()) ? item.authorName.trim() : 'Member'));
         const authorEffect = isGuest ? 'none' : (item.authorEffect || 'none');
         const authorColor = isGuest ? '' : sanitizeHexColor(item.authorColor);
@@ -2180,9 +2270,8 @@
           firestoreId: realFirestoreId,
           ownerUid: item.ownerUid || '',
           isGuest,
-          section: item.isPinned ? 'sticky' : 'public',
-          pinned: false,
-          userPinned: Boolean(item.isPinned),
+          section: 'public',
+          isPinned: isMemberPinned,
           tradeType,
           title,
           rawTitle,
@@ -2331,8 +2420,8 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, query, orderBy, onSnapshot,
-      doc, deleteDoc, addDoc, updateDoc, getDoc, setDoc, serverTimestamp
+      getFirestore, collection, query, orderBy, where, getDocs, onSnapshot,
+      doc, deleteDoc, updateDoc, getDoc, setDoc, serverTimestamp, arrayUnion
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
       getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
@@ -2436,7 +2525,7 @@
       "cosmic-dust": "fx-base fx-grad fx-cosmic-dust", "obsidian-fire": "fx-base fx-grad fx-obsidian-fire"
     };
     const HEX_RE = /^#[0-9a-fA-F]{6}$/;
-    const FALLBACK_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#2b313a"/><circle cx="32" cy="24" r="10" fill="#999999"/><path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#999999"/></svg>`)}`;
+    const FALLBACK_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#bfc3ca"/><circle cx="32" cy="24" r="10" fill="#777d87"/><path d="M14 54c2.5-10 10-16 18-16s15.5 6 18 16" fill="#777d87"/></svg>`)}`;
 
     function populateEffectSelect(selectEl) {
       if (!selectEl) return;
@@ -2518,6 +2607,183 @@
     let currentProfile = { displayName: "", avatarUrl: "", bio: "", effect: "none", color: "", accountId: "", joinedAt: "", equippedBadges: [] };
     let selectedBadgesDraft = [];
     let latestDocs = [];
+    const usersTabBtn = document.getElementById("users-tab-btn");
+    const usersView = document.getElementById("admin-users-view");
+    const usersList = document.getElementById("admin-users-list");
+    const usersStatus = document.getElementById("admin-users-status");
+    const usersBackBtn = document.getElementById("users-back-btn");
+    let usersCache = [];
+    window.ForumUI.isAdmin = isCurrentUserAdmin;
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function isCurrentUserAdmin() {
+      if (!auth.currentUser) return false;
+      const accountId = String(currentProfile?.accountId || "").trim().toUpperCase();
+      const role = String(currentProfile?.role || "").trim().toLowerCase();
+      return accountId === "ACC-IJH89B3E" || role === "admin" || role === "administrator";
+    }
+
+    let globalAnnouncementTimer = null;
+    let lastAnnouncementIdShown = "";
+    const globalAnnouncementEl = document.getElementById("global-announcement");
+
+    function showGlobalAnnouncement(message, expiresAt, id) {
+      if (!globalAnnouncementEl || !message || !id) return;
+      const remaining = Number(expiresAt) - Date.now();
+      if (remaining <= 0) return;
+      if (id !== lastAnnouncementIdShown) {
+        lastAnnouncementIdShown = id;
+        globalAnnouncementEl.textContent = String(message).slice(0, 500);
+        globalAnnouncementEl.classList.add("is-visible");
+      }
+      clearTimeout(globalAnnouncementTimer);
+      globalAnnouncementTimer = setTimeout(() => globalAnnouncementEl.classList.remove("is-visible"), remaining);
+    }
+
+    async function publishGlobalAnnouncement() {
+      if (!isCurrentUserAdmin()) return;
+      const message = window.prompt("Message to display to everyone for 5 seconds:");
+      if (!message || !message.trim()) return;
+      const announcementRef = doc(collection(db, "site_announcements"));
+      const expiresAt = Date.now() + 5000;
+      await setDoc(announcementRef, {
+        message: message.trim().slice(0, 500), expiresAt,
+        createdAt: serverTimestamp(), senderUid: auth.currentUser.uid,
+        senderAccountId: currentProfile.accountId || ""
+      });
+    }
+
+    async function grantBadgeByAccountId() {
+      if (!isCurrentUserAdmin()) return;
+      const accountId = window.prompt("Enter the user's account ID:");
+      if (!accountId || !accountId.trim()) return;
+      const normalizedId = accountId.trim().toUpperCase();
+      const badgeOptions = window.ForumUI.BADGE_CATALOG.map((b) => `${b.id} (${b.label})`).join(", ");
+      const requestedBadge = window.prompt(`Enter badge ID: ${badgeOptions}\\nType ALL to grant every badge.`);
+      if (!requestedBadge || !requestedBadge.trim()) return;
+      const selected = requestedBadge.trim().toLowerCase() === "all"
+        ? window.ForumUI.BADGE_CATALOG
+        : window.ForumUI.BADGE_CATALOG.filter((b) => b.id === requestedBadge.trim().toLowerCase());
+      if (!selected.length) { window.alert("Unknown badge ID."); return; }
+
+      const usersSnap = await getDocs(query(collection(db, "users"), where("accountId", "==", normalizedId)));
+      if (usersSnap.empty) { window.alert("No user found with that account ID."); return; }
+      const targetDoc = usersSnap.docs[0];
+      const data = targetDoc.data();
+      const granted = [...new Set([...(data.grantedBadges || []), ...selected.map((b) => b.id)])];
+      const unlocked = [...new Set([...(data.unlockedBadges || []), ...selected.map((b) => b.id)])];
+      const equipped = [...new Set([...(data.equippedBadges || []), ...selected.map((b) => b.id)])];
+      await updateDoc(targetDoc.ref, {
+        grantedBadges: granted, unlockedBadges: unlocked,
+        equippedBadges: equipped, updatedAt: serverTimestamp()
+      });
+      const owned = await getDocs(query(collection(db, "public_listings"), where("ownerUid", "==", targetDoc.id)));
+      for (let i = 0; i < owned.docs.length; i += 400) {
+        await Promise.all(owned.docs.slice(i, i + 400).map((d) =>
+          updateDoc(d.ref, { authorBadges: equipped, authorAccountId: normalizedId })
+        ));
+      }
+      window.alert(`Granted ${selected.map((b) => b.label).join(", ")} to ${normalizedId}.`);
+    }
+
+    document.addEventListener("keydown", async (event) => {
+      if (!isCurrentUserAdmin() || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+      const target = event.target;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      try {
+        if (event.key === "8") { event.preventDefault(); await publishGlobalAnnouncement(); }
+        else if (event.key === "7") { event.preventDefault(); await grantBadgeByAccountId(); }
+      } catch (error) {
+        console.error("Admin shortcut failed:", error);
+        window.alert(`Admin action failed: ${error?.message || error}`);
+      }
+    });
+
+    onSnapshot(collection(db, "site_announcements"), (snapshot) => {
+      const now = Date.now();
+      const active = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+        .filter((item) => Number(item.expiresAt) > now)
+        .sort((a, b) => Number(b.expiresAt) - Number(a.expiresAt))[0];
+      if (active) showGlobalAnnouncement(active.message, active.expiresAt, active.id);
+    }, (error) => console.warn("Global announcements unavailable:", error));
+
+    function showPostsView() {
+      if (usersView) usersView.hidden = true;
+      const listing = document.getElementById("listing-view");
+      if (listing) listing.classList.remove("is-hidden");
+    }
+
+    async function loadPlatformUsers() {
+      if (!isCurrentUserAdmin()) throw new Error("Admin access required.");
+      if (usersStatus) usersStatus.textContent = "Loading users…";
+      const snap = await getDocs(collection(db, "users"));
+      usersCache = snap.docs.map((d) => ({ uid: d.id, ...d.data() })).sort((a,b) => String(a.displayName || "Member").localeCompare(String(b.displayName || "Member")));
+      renderPlatformUsers();
+      if (usersStatus) usersStatus.textContent = `${usersCache.length} registered user${usersCache.length === 1 ? "" : "s"}`;
+    }
+
+    function renderPlatformUsers() {
+      if (!usersList) return;
+      usersList.replaceChildren();
+      usersCache.forEach((user) => {
+        const card = document.createElement("article");
+        card.className = "admin-user-card";
+        const avatar = sanitizeImageSrc(user.avatarUrl || "") || "";
+        const badges = Array.isArray(user.grantedBadges) ? user.grantedBadges : [];
+        const role = String(user.role || "member").toLowerCase();
+        card.innerHTML = `
+          <div class="admin-user-head"><img class="admin-user-avatar" src="${escapeHtml(avatar || "")}" alt="" onerror="this.style.visibility='hidden'"><div class="admin-user-identity"><strong>${escapeHtml(user.displayName || "Member")}</strong><small>${escapeHtml(user.email || "No email")} · ${escapeHtml(user.accountId || user.uid)}</small></div></div>
+          <div class="admin-user-fields">
+            <label>Display name<input data-field="displayName" maxlength="32" value="${escapeHtml(user.displayName || "Member")}"></label>
+            <label>Avatar URL<input data-field="avatarUrl" type="url" value="${escapeHtml(user.avatarUrl || "")}"></label>
+            <label>Bio<input data-field="bio" maxlength="120" value="${escapeHtml(user.bio || "")}"></label>
+            <label>Role<select data-field="role"><option value="member" ${role === "member" ? "selected" : ""}>Member</option><option value="admin" ${role === "admin" || role === "administrator" ? "selected" : ""}>Admin</option></select></label>
+          </div>
+          <div class="admin-user-badges">${window.ForumUI.BADGE_CATALOG.map((b) => `<label><input type="checkbox" data-badge="${b.id}" ${badges.includes(b.id) ? "checked" : ""}> ${b.label}</label>`).join("")}</div>
+          <div class="admin-user-actions"><button type="button" data-action="save">Save Profile</button><button type="button" class="danger" data-action="delete-posts">Delete All Their Posts</button></div>`;
+        card.querySelector('[data-action="save"]').addEventListener("click", async (e) => {
+          const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Saving…";
+          try {
+            if (!isCurrentUserAdmin()) throw new Error("Admin access required.");
+            const values = Object.fromEntries([...card.querySelectorAll("[data-field]")].map((el) => [el.dataset.field, el.value.trim()]));
+            const equippedBadges = [...card.querySelectorAll("[data-badge]:checked")].map((el) => el.dataset.badge);
+            const patch = { displayName: (values.displayName || "Member").slice(0,32), avatarUrl: sanitizeImageSrc(values.avatarUrl) || "", bio: (values.bio || "").slice(0,120), role: values.role === "admin" ? "admin" : "member", grantedBadges: equippedBadges, equippedBadges, updatedAt: serverTimestamp() };
+            await updateDoc(doc(db, "users", user.uid), patch);
+            const owned = await getDocs(query(collection(db, "public_listings"), where("ownerUid", "==", user.uid)));
+            const postPatch = { authorName: patch.displayName, authorAvatar: patch.avatarUrl, authorBio: patch.bio, authorBadges: equippedBadges, profileUpdatedAt: serverTimestamp() };
+            for (let i=0; i<owned.docs.length; i+=400) await Promise.all(owned.docs.slice(i,i+400).map((d) => updateDoc(doc(db,"public_listings",d.id),postPatch)));
+            if (user.uid === auth.currentUser.uid) currentProfile = { ...currentProfile, ...patch };
+            if (usersStatus) usersStatus.textContent = `Saved ${patch.displayName}.`;
+            await loadPlatformUsers(); rebuildPublicListings();
+          } catch (err) { if (usersStatus) usersStatus.textContent = `Could not save user: ${err.message || err}`; }
+          finally { btn.disabled = false; btn.textContent = "Save Profile"; }
+        });
+        card.querySelector('[data-action="delete-posts"]').addEventListener("click", async (e) => {
+          const btn = e.currentTarget;
+          if (!isCurrentUserAdmin()) return;
+          if (!confirm(`Permanently delete every post created by ${user.displayName || "this user"}?`)) return;
+          btn.disabled = true;
+          try {
+            const owned = await getDocs(query(collection(db, "public_listings"), where("ownerUid", "==", user.uid)));
+            for (let i=0; i<owned.docs.length; i+=400) await Promise.all(owned.docs.slice(i,i+400).map((d) => deleteDoc(doc(db,"public_listings",d.id))));
+            if (usersStatus) usersStatus.textContent = `Deleted ${owned.size} post(s).`;
+          } catch (err) { if (usersStatus) usersStatus.textContent = `Could not delete posts: ${err.message || err}`; }
+          finally { btn.disabled = false; }
+        });
+        usersList.appendChild(card);
+      });
+    }
+
+    usersTabBtn?.addEventListener("click", async () => {
+      if (!isCurrentUserAdmin()) return;
+      document.getElementById("listing-view")?.classList.add("is-hidden");
+      if (usersView) usersView.hidden = false;
+      try { await loadPlatformUsers(); } catch (err) { if (usersStatus) usersStatus.textContent = err.message || "Could not load users."; }
+    });
+    usersBackBtn?.addEventListener("click", showPostsView);
 
     function setAuthMode(mode) {
       authMode = mode === "signup" ? "signup" : "signin";
@@ -2588,7 +2854,7 @@
       if (!profileBadgesVault) return;
       const uid = auth.currentUser?.uid || "";
       const acctId = currentProfile.accountId || (uid ? `ACC-${uid.slice(0, 8).toUpperCase()}` : "GUEST");
-      const unlockedSet = new Set(window.ForumUI.getUnlockedBadgesForAccount(acctId, currentProfile.unlockedBadges));
+      const unlockedSet = new Set(window.ForumUI.getUnlockedBadgesForAccount(acctId, currentProfile));
       const selectedSet = new Set(selectedBadgesDraft);
 
       profileBadgesVault.innerHTML = "";
@@ -2606,9 +2872,39 @@
           <div style="font-size:12px;font-weight:800;color:#f4f6f9;">${badge.label}</div>
           <div class="badge-vault-card__desc">${isUnlocked ? "Click to equip/unequip on posts" : "Admin grant required to unlock"}</div>
         `;
-        card.addEventListener("click", () => {
+        card.addEventListener("click", async () => {
           if (!isUnlocked) {
-            if (profileError) profileError.textContent = `${badge.label} badge is locked. Only admins can grant it.`;
+            const admin = Boolean(auth.currentUser && isCurrentUserAdmin());
+            if (!admin) {
+              if (profileError) profileError.textContent = `${badge.label} badge is locked. Only admins can grant it.`;
+              return;
+            }
+            card.disabled = true;
+            if (profileError) profileError.textContent = `Unlocking ${badge.label}…`;
+            try {
+              const userRef = doc(db, "users", auth.currentUser.uid);
+              await updateDoc(userRef, {
+                grantedBadges: arrayUnion(badge.id),
+                unlockedBadges: arrayUnion(badge.id),
+                equippedBadges: arrayUnion(badge.id),
+                updatedAt: serverTimestamp()
+              });
+              currentProfile = {
+                ...currentProfile,
+                grantedBadges: [...new Set([...(currentProfile.grantedBadges || []), badge.id])],
+                unlockedBadges: [...new Set([...(currentProfile.unlockedBadges || []), badge.id])],
+                equippedBadges: [...new Set([...(currentProfile.equippedBadges || []), badge.id])]
+              };
+              window.ForumUI.liveProfile = currentProfile;
+              selectedSet.add(badge.id);
+              selectedBadgesDraft = Array.from(selectedSet);
+              if (profileError) profileError.textContent = `${badge.label} unlocked and equipped.`;
+              renderBadgeVault();
+              updateProfilePreview();
+            } catch (err) {
+              if (profileError) profileError.textContent = `Could not unlock badge: ${err?.message || err}`;
+              card.disabled = false;
+            }
             return;
           }
           if (profileError) profileError.textContent = "";
@@ -2692,7 +2988,7 @@
       const col = sanitizeHex(currentProfile.color) || "#f4f6f9";
       if (profileColorHex) profileColorHex.value = currentProfile.color || "";
       if (profileColorPicker) profileColorPicker.value = col;
-      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile.unlockedBadges);
+      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile);
       selectedBadgesDraft = Array.isArray(currentProfile.equippedBadges)
         ? currentProfile.equippedBadges.filter((id) => unlocked.includes(id))
         : [...unlocked];
@@ -2717,7 +3013,7 @@
       const avatar = profileClearedPfp ? "" : (profileUploadedAvatarData || sanitizeUrl(profileAvatarUrl?.value || ""));
       const acctId = currentProfile.accountId || `ACC-${auth.currentUser.uid.slice(0, 8).toUpperCase()}`;
       const joinedAt = currentProfile.joinedAt || new Date().toLocaleDateString("en-US");
-      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId, currentProfile.unlockedBadges);
+      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId, currentProfile);
       const equippedBadges = selectedBadgesDraft.filter((id) => unlocked.includes(id));
       const nextProfile = {
         displayName: (profileName?.value || "").trim().slice(0, 32) || "Member",
@@ -2736,6 +3032,29 @@
         await setDoc(doc(db, "users", auth.currentUser.uid), nextProfile, { merge: true });
         currentProfile = { ...currentProfile, ...nextProfile };
         window.ForumUI.liveProfile = currentProfile;
+        // Keep the author snapshot on every public listing in sync with the canonical profile.
+        // Each update is owner-scoped; the live Firestore listener refreshes all visitors.
+        try {
+          const ownedListings = await getDocs(query(collection(db, "public_listings"), where("ownerUid", "==", auth.currentUser.uid)));
+          const profilePatch = {
+            authorName: currentProfile.displayName || "Member",
+            authorAvatar: currentProfile.avatarUrl || "",
+            authorEffect: sanitizeEffect(currentProfile.effect),
+            authorColor: sanitizeHex(currentProfile.color),
+            authorAccountId: currentProfile.accountId || acctId,
+            authorBadges: (currentProfile.equippedBadges || []).filter((id) => unlocked.includes(id)),
+            authorJoined: currentProfile.joinedAt || joinedAt,
+            authorBio: currentProfile.bio || "",
+            profileUpdatedAt: serverTimestamp()
+          };
+          for (let i = 0; i < ownedListings.docs.length; i += 400) {
+            await Promise.all(ownedListings.docs.slice(i, i + 400).map((listing) =>
+              updateDoc(doc(db, "public_listings", listing.id), profilePatch)
+            ));
+          }
+        } catch (syncError) {
+          console.warn("Profile saved, but one or more public post snapshots could not sync:", syncError);
+        }
         if (accountBadge) accountBadge.textContent = currentProfile.displayName;
         window.ForumUI.renderAll();
         if (profileFileMeta) profileFileMeta.textContent = "Profile saved";
@@ -2773,14 +3092,26 @@
     });
     const postModal = document.getElementById("post-modal");
     const postForm = document.getElementById("post-form");
+    const postPinPermissionRow = document.getElementById("post-pin-permission-row");
+    const postIsPinned = document.getElementById("post-is-pinned");
+
+    function canPinPublicPosts(profile = currentProfile) {
+      const accountId = profile?.accountId || (auth.currentUser?.uid ? `ACC-${auth.currentUser.uid.slice(0, 8).toUpperCase()}` : "");
+      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(accountId, profile);
+      return Boolean(auth.currentUser && ["admin", "trusted", "verified", "mentor"].some((id) => unlocked.includes(id)));
+    }
+
+    function refreshPinPermissionUI() {
+      const allowed = canPinPublicPosts();
+      if (postPinPermissionRow) postPinPermissionRow.style.display = allowed ? "flex" : "none";
+      if (!allowed && postIsPinned) postIsPinned.checked = false;
+    }
     const newPostBtn = document.getElementById("new-post-btn");
     const postCancelBtn = document.getElementById("post-cancel-btn");
     const postHeading = document.getElementById("post-modal-heading");
     const postSubmitBtn = document.getElementById("post-submit-btn");
     const postEditId = document.getElementById("post-edit-id");
     const postAsGuestCheckbox = document.getElementById("post-as-guest");
-    const pinPostOption = document.getElementById("pin-post-option");
-    const postIsPinnedCheckbox = document.getElementById("post-is-pinned");
     const tradeTypeSellingBtn = document.getElementById("trade-type-selling");
     const tradeTypeBuyingBtn = document.getElementById("trade-type-buying");
     const postTradeTypeInput = document.getElementById("post-trade-type");
@@ -2930,17 +3261,13 @@
       if (isGuest) {
         if (postPreviewBadges) postPreviewBadges.innerHTML = "";
       } else {
-        const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile.unlockedBadges);
+        const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile);
         const badges = (currentProfile.equippedBadges || []).filter((id) => unlocked.includes(id));
         if (postPreviewBadges) postPreviewBadges.innerHTML = window.ForumUI.renderPrestigeBadgesHtml(badges);
       }
     }
 
-    postAsGuestCheckbox?.addEventListener("change", () => {
-      if (postAsGuestCheckbox.checked && postIsPinnedCheckbox) postIsPinnedCheckbox.checked = false;
-      if (pinPostOption) pinPostOption.hidden = postAsGuestCheckbox.checked || !canCurrentUserPinPosts();
-      updatePostPreview();
-    });
+    postAsGuestCheckbox?.addEventListener("change", updatePostPreview);
 
     async function appendPostMediaFiles(fileList) {
       if (!fileList) return;
@@ -2997,23 +3324,6 @@
     postAuthorName?.addEventListener("input", updatePostPreview);
     postAuthorAvatar?.addEventListener("input", () => { if (postAuthorAvatar.value.trim()) { postClearedPfp = false; postUploadedPfpData = ""; } updatePostPreview(); });
 
-    const PIN_ELIGIBLE_BADGES = new Set(["admin", "trusted", "verified", "mentor"]);
-    function canCurrentUserPinPosts() {
-      if (!auth.currentUser || !currentProfile || currentProfile.isGuest) return false;
-      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile.unlockedBadges);
-      const role = String(currentProfile.role || "").trim().toLowerCase();
-      return unlocked.some((id) => PIN_ELIGIBLE_BADGES.has(id)) || ["admin", "trusted", "verified", "mentor"].includes(role);
-    }
-    function syncPinPostControl(checked = false) {
-      const allowed = canCurrentUserPinPosts();
-      if (pinPostOption) pinPostOption.hidden = !allowed;
-      if (postIsPinnedCheckbox) {
-        postIsPinnedCheckbox.checked = Boolean(allowed && checked);
-        postIsPinnedCheckbox.disabled = !allowed;
-      }
-      if (!allowed && postIsPinnedCheckbox) postIsPinnedCheckbox.checked = false;
-    }
-
     function openNewPostModal() {
       if (!auth.currentUser) {
         setAuthMode("signin");
@@ -3029,8 +3339,9 @@
       renderExtraBoxesEditor();
       renderPostMediaPreviews();
       if (postEditId) postEditId.value = "";
+      if (postIsPinned) postIsPinned.checked = false;
+      refreshPinPermissionUI();
       if (postAsGuestCheckbox) postAsGuestCheckbox.checked = false;
-      syncPinPostControl(false);
       if (postTradeTypeInput) postTradeTypeInput.value = "selling";
       syncTradeTypeUI();
       if (postHeading) postHeading.textContent = "New Public Post";
@@ -3055,7 +3366,7 @@
 
     function openEditListing(docId) {
       const item = latestDocs.find((d) => d.id === docId);
-      if (!item || !auth.currentUser || item.ownerUid !== auth.currentUser.uid) return;
+      if (!item || !auth.currentUser || (item.ownerUid !== auth.currentUser.uid && !isCurrentUserAdmin())) return;
       postClearedPfp = false;
       postScreenshots = Array.isArray(item.screenshots) ? item.screenshots.map(sanitizeMediaSrc).filter(Boolean) : [];
       postExtraBoxes = Array.isArray(item.extraBoxes) ? item.extraBoxes.map((b) => ({ label: b.label || "", value: b.value || "" })) : [];
@@ -3063,8 +3374,9 @@
       renderExtraBoxesEditor();
       renderPostMediaPreviews();
       if (postEditId) postEditId.value = item.id;
+      refreshPinPermissionUI();
+      if (postIsPinned) postIsPinned.checked = canPinPublicPosts() && Boolean(item.isPinned);
       if (postAsGuestCheckbox) postAsGuestCheckbox.checked = Boolean(item.isGuest);
-      syncPinPostControl(Boolean(item.isPinned));
       if (postTradeTypeInput) postTradeTypeInput.value = item.tradeType === "buying" ? "buying" : "selling";
       syncTradeTypeUI();
       if (postHeading) postHeading.textContent = "Edit Public Post";
@@ -3087,11 +3399,12 @@
       postModal?.classList.add("is-open");
     }
 
-    newPostBtn?.addEventListener("click", openNewPostModal);
+    newPostBtn?.addEventListener("click", () => { pendingPostDocRef = null; openNewPostModal(); });
     postCancelBtn?.addEventListener("click", () => postModal?.classList.remove("is-open"));
     postModal?.addEventListener("click", (e) => { if (e.target === postModal) postModal.classList.remove("is-open"); });
 
     let postSaveInProgress = false;
+    let pendingPostDocRef = null;
     postForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (postSaveInProgress) return;
@@ -3122,10 +3435,8 @@
         ? []
         : postExtraBoxes.map((b) => ({ label: String(b.label || "").trim().slice(0, 40), value: String(b.value || "").trim().slice(0, 1000) })).filter((b) => b.label || b.value);
       const acctId = currentProfile.accountId || `ACC-${auth.currentUser.uid.slice(0, 8).toUpperCase()}`;
-      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId, currentProfile.unlockedBadges);
+      const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId, currentProfile);
       const authorBadges = isGuest ? [] : (currentProfile.equippedBadges || []).filter((id) => unlocked.includes(id));
-      const pinEligible = !isGuest && canCurrentUserPinPosts();
-      const requestedPin = Boolean(pinEligible && postIsPinnedCheckbox?.checked);
 
       const rawPrice = (postPrice?.value || "").trim().replace(/^\$+/, "").slice(0, 39);
       const formattedPrice = rawPrice ? `$${rawPrice}` : "";
@@ -3148,18 +3459,24 @@
         authorAccountId: isGuest ? "GUEST" : acctId,
         authorBadges,
         authorJoined: isGuest ? "" : (currentProfile.joinedAt || ""),
-        isPinned: requestedPin,
+        isPinned: canPinPublicPosts() ? Boolean(postIsPinned?.checked) : Boolean(editId && latestDocs.find((d) => d.id === editId)?.isPinned),
+        pinnedAt: canPinPublicPosts() ? (postIsPinned?.checked ? (latestDocs.find((d) => d.id === editId)?.pinnedAt || Date.now()) : null) : (latestDocs.find((d) => d.id === editId)?.pinnedAt || null),
         updatedAt: serverTimestamp()
       };
       try {
         if (editId) {
           await updateDoc(doc(db, "public_listings", editId), payload);
         } else {
-          await addDoc(collection(db, "public_listings"), {
+          // Reuse the same generated document reference after an uncertain network result.
+          // This makes retries idempotent instead of creating another copy.
+          if (!pendingPostDocRef) pendingPostDocRef = doc(collection(db, "public_listings"));
+          await setDoc(pendingPostDocRef, {
             ...payload,
             ownerUid: auth.currentUser.uid,
-            submittedAt: Date.now()
+            submittedAt: Date.now(),
+            clientRequestId: pendingPostDocRef.id
           });
+          pendingPostDocRef = null;
         }
         postModal?.classList.remove("is-open");
       } catch (err) {
@@ -3186,7 +3503,7 @@
     async function deletePublicListing(docId) {
       if (!auth.currentUser || !docId) return;
       const item = latestDocs.find((d) => d.id === docId);
-      if (!item || item.ownerUid !== auth.currentUser.uid) return;
+      if (!item || (item.ownerUid !== auth.currentUser.uid && !isCurrentUserAdmin())) return;
       if (!window.confirm("Delete this post permanently?")) return;
       await deleteDoc(doc(db, "public_listings", docId));
       const threadView = document.getElementById("thread-view");
@@ -3210,11 +3527,33 @@
 
     function rebuildPublicListings() {
       if (!window.ForumUI || !window.addPublicListingItem) return;
-      window.ForumUI.clearPublicThreads();
-      const sorted = [...latestDocs].sort((a, b) => {
-        const aPin = a.isPinned === true ? 1 : 0;
-        const bPin = b.isPinned === true ? 1 : 0;
+      window.ForumUI.clearThreads();
+      const uniqueDocsByIdentity = new Map();
+      latestDocs.forEach((item) => {
+        const normalized = (value) => String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+        const media = Array.isArray(item.screenshots) ? item.screenshots.map(normalized).join('|') : normalized(item.screenshot);
+        const fingerprint = [
+          normalized(item.ownerUid || item.authorAccountId || item.authorName),
+          normalized(item.title || item.username), normalized(item.category),
+          normalized(item.price), normalized(item.contactValue || item.contact),
+          normalized(item.additionalDetails || item.details), media
+        ].join('::');
+        const existing = uniqueDocsByIdentity.get(fingerprint);
+        if (!existing) uniqueDocsByIdentity.set(fingerprint, item);
+        else {
+          // Prefer the pinned copy and the newest canonical document while rendering only once.
+          const keep = (item.isPinned && !existing.isPinned) ||
+            ((Number(item.updatedAt?.seconds || item.submittedAt) || 0) > (Number(existing.updatedAt?.seconds || existing.submittedAt) || 0));
+          if (keep) uniqueDocsByIdentity.set(fingerprint, { ...item, isPinned: Boolean(item.isPinned || existing.isPinned) });
+          else if (existing.isPinned && !item.isPinned) existing.isPinned = true;
+        }
+      });
+      const uniqueDocs = [...uniqueDocsByIdentity.values()];
+      const sorted = uniqueDocs.sort((a, b) => {
+        const aPin = a.isPinned || isNevacatFortnitePost(a) ? 1 : 0;
+        const bPin = b.isPinned || isNevacatFortnitePost(b) ? 1 : 0;
         if (aPin !== bPin) return bPin - aPin;
+        if (a.isPinned && b.isPinned) return (Number(b.pinnedAt) || Number(b.submittedAt) || 0) - (Number(a.pinnedAt) || Number(a.submittedAt) || 0);
         return (Number(b.submittedAt) || 0) - (Number(a.submittedAt) || 0);
       });
       sorted.forEach((item) => window.addPublicListingItem(item));
@@ -3236,17 +3575,24 @@
           if (snap.exists()) currentProfile = { ...currentProfile, ...snap.data(), accountId: snap.data().accountId || acctId, joinedAt: snap.data().joinedAt || joinedFallback };
           else await setDoc(doc(db, "users", user.uid), { ...currentProfile, updatedAt: serverTimestamp() }, { merge: true });
         } catch (_) {}
-        const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile.unlockedBadges);
+        const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile);
         if (!Array.isArray(currentProfile.equippedBadges)) {
           currentProfile.equippedBadges = [...unlocked];
         } else {
           currentProfile.equippedBadges = currentProfile.equippedBadges.filter((id) => unlocked.includes(id));
         }
         window.ForumUI.liveProfile = currentProfile;
+        window.ForumUI.isAdmin = isCurrentUserAdmin;
+        if (usersTabBtn) usersTabBtn.style.display = isCurrentUserAdmin() ? "" : "none";
+        refreshPinPermissionUI();
         if (accountBadge) accountBadge.textContent = currentProfile.displayName;
       } else {
         currentProfile = { displayName: "", avatarUrl: "", bio: "", effect: "none", color: "", accountId: "", joinedAt: "", equippedBadges: [] };
         window.ForumUI.liveProfile = null;
+        window.ForumUI.isAdmin = isCurrentUserAdmin;
+        if (usersTabBtn) usersTabBtn.style.display = "none";
+        showPostsView();
+        refreshPinPermissionUI();
       }
       rebuildPublicListings();
     });
@@ -3254,9 +3600,39 @@
     const q = query(collection(db, "public_listings"), orderBy("submittedAt", "desc"));
     onSnapshot(q, (snapshot) => {
       latestDocs = [];
-      snapshot.forEach((snap) => latestDocs.push({ id: snap.id, ...snap.data() }));
+      const seenDocumentIds = new Set();
+      snapshot.forEach((snap) => {
+        if (seenDocumentIds.has(snap.id)) return;
+        seenDocumentIds.add(snap.id);
+        latestDocs.push({ ...snap.data(), id: snap.id, firestoreId: snap.id });
+      });
       rebuildPublicListings();
     }, (err) => console.error("Failed to load public listings:", err));
   </script>
+
+  <script>
+    (() => {
+      const removeLegacyDashboard = (root = document) => {
+        root.querySelectorAll?.('a, button, [role="button"], [data-public-dashboard], #public-dashboard-btn, .public-dashboard-btn').forEach((el) => {
+          const label = (el.textContent || el.getAttribute('aria-label') || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+          if (label === 'public dashboard' || el.matches('[data-public-dashboard], #public-dashboard-btn, .public-dashboard-btn, [data-action="public-dashboard"]')) el.remove();
+        });
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => removeLegacyDashboard());
+      else removeLegacyDashboard();
+      const observer = new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) {
+          if (node.matches?.('a, button, [role="button"], [data-public-dashboard], #public-dashboard-btn, .public-dashboard-btn')) {
+            const label = (node.textContent || node.getAttribute('aria-label') || node.getAttribute('title') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            if (label === 'public dashboard' || node.matches('[data-public-dashboard], #public-dashboard-btn, .public-dashboard-btn, [data-action="public-dashboard"]')) node.remove();
+          }
+          removeLegacyDashboard(node);
+        }
+      })));
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+
+  <div id="global-announcement" class="global-announcement" role="status" aria-live="polite"></div>
 </body>
 </html>
