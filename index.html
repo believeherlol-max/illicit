@@ -628,18 +628,18 @@
     .admin-error { font-size: 11.5px; color: #fb7185; min-height: 16px; padding: 0 22px; }
 
     .post-forum-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px; align-items: start; }
-    .post-sidebar { background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 14px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+    .post-sidebar { background: linear-gradient(145deg, #1b1b1b, #141414); border: 0; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.025); }
     .post-sidebar__name { font-size: 14.5px; line-height: 1.25; word-break: break-word; }
     .post-sidebar__avatar { width: 112px; height: 112px; object-fit: cover; border: 1px solid var(--border-hover); background: #2b313a; }
-    .post-sidebar__meta { width: 100%; border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 11px; text-align: left; }
+    .post-sidebar__meta { width: 100%; border-top: 0; padding-top: 4px; display: flex; flex-direction: column; gap: 9px; font-size: 11px; text-align: left; }
     .post-sidebar__row { display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted); }
     .post-sidebar__row strong { color: var(--text-primary); font-weight: 600; }
-    .post-main-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-    .post-topbar-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-muted); }
+    .post-main-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; background: linear-gradient(145deg, #191919, #131313); padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.025); }
+    .post-topbar-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 0 2px; border-bottom: 0; font-size: 11px; color: var(--text-muted); }
     .post-extra-boxes { display: flex; flex-direction: column; gap: 12px; }
-    .post-extra-box { padding: 2px 0; }
+    .post-extra-box { padding: 12px 14px; background: rgba(255,255,255,.025); }
     .post-extra-box__title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #86efac; margin-bottom: 4px; }
-    .post-extra-box__body { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .post-extra-box__body { font-size: 13.5px; color: #d0d0d0; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
 
     @media (max-width: 780px) {
       .post-forum-layout { grid-template-columns: 1fr; }
@@ -1225,7 +1225,7 @@
         if (savedLang === 'en' || savedLang === 'ru') currentLang = savedLang;
       } catch (_) {}
 
-      const AUTHOR_NAME = 'ACC-IJH89B3E';
+      const AUTHOR_NAME = 'asfjhgkl';
       const CLAIMED_PROFILE = {
         accountId: 'ACC-IJH89B3E',
         displayName: 'asfjhgkl',
@@ -1246,25 +1246,19 @@
       let searchKeyword = '';
 
       function formatRelativeTime(timestampMs, fallbackDateStr) {
-        const ts = Number(timestampMs);
-        if (!ts || !Number.isFinite(ts)) return fallbackDateStr || '11/29/2026';
-        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-        if (diffSec < 60) {
-          return currentLang === 'en' ? `${diffSec}s ago` : `${diffSec} сек. назад`;
-        }
-        const diffMin = Math.floor(diffSec / 60);
-        if (diffMin < 60) {
-          return currentLang === 'en' ? `${diffMin}m ago` : `${diffMin} мин. назад`;
-        }
-        const diffHours = Math.floor(diffMin / 60);
-        if (diffHours < 24) {
-          return currentLang === 'en' ? `${diffHours}h ago` : `${diffHours} ч. назад`;
-        }
-        const diffDays = Math.floor(diffHours / 24);
-        if (diffDays <= 7) {
-          return currentLang === 'en' ? `${diffDays}d ago` : `${diffDays} дн. назад`;
-        }
-        return new Date(ts).toLocaleDateString('en-US');
+        // Always show a stable calendar date; never render ticking relative times.
+        let date = null;
+        try {
+          if (timestampMs && typeof timestampMs.toDate === 'function') date = timestampMs.toDate();
+          else if (timestampMs && typeof timestampMs === 'object' && Number.isFinite(Number(timestampMs.seconds))) {
+            date = new Date(Number(timestampMs.seconds) * 1000);
+          } else {
+            const numeric = Number(timestampMs);
+            if (Number.isFinite(numeric) && numeric > 0) date = new Date(numeric);
+          }
+        } catch (_) { date = null; }
+        if (date && Number.isFinite(date.getTime())) return date.toLocaleDateString('en-US');
+        return fallbackDateStr || '11/29/2026';
       }
 
       const TRANSLATIONS = {
@@ -1545,7 +1539,7 @@
         const allowed = new Set(badgeIds.filter((id) => id !== 'verified'));
         return BADGE_CATALOG
           .filter((b) => allowed.has(b.id))
-          .map((b) => `<span class="prestige-badge-wrap" title="${escapeHtml(b.label)}"><img class="prestige-badge-img" src="${escapeHtml(b.url)}" alt="${escapeHtml(b.label)}" /></span>`)
+          .map((b) => `<span class="prestige-badge-wrap" title="${escapeHtml(b.label)}"><img class="prestige-badge-img" src="${escapeHtml(b.url)}" alt="${escapeHtml(b.label)}" loading="eager" decoding="async" /></span>`)
           .join('');
       }
 
@@ -1555,7 +1549,7 @@
         if (!filtered.length) return '';
         const badge = BADGE_CATALOG.find((b) => b.id === filtered[0]);
         if (!badge) return '';
-        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" /></span>`;
+        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" loading="eager" decoding="async" /></span>`;
       }
 
       function renderCommentShowcaseBadgeHtml(badgeIds) {
@@ -1563,7 +1557,7 @@
         if (!filtered.length) return '';
         const badge = BADGE_CATALOG.find((b) => b.id === filtered[0]);
         if (!badge) return '';
-        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" /></span>`;
+        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" loading="eager" decoding="async" /></span>`;
       }
 
       const EFFECT_CLASS_MAP = {
@@ -1792,7 +1786,7 @@
         const authorHtml = formatAuthorHtml(thread);
         const postTimestamp = formatRelativeTime(thread.submittedAt, thread.timestamp || '11/29/2026');
         const avatarSrc = sanitizeAvatarSrc(thread.avatar);
-        const bigBadgeHtml = renderRowBigBadgeHtml(effectiveBadges);
+        const bigBadgeHtml = renderPrestigeBadgesHtml(effectiveBadges);
 
         row.innerHTML = `
           <a href="${escapeHtml(targetUrl)}" ${thread.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="thread-row__main" draggable="false">
@@ -1931,11 +1925,6 @@
         renderSection(stickyContainer, state.sticky, dict.emptySticky);
         renderSection(publicContainer, state.public, dict.emptyPublic);
       }
-
-      setInterval(() => {
-        renderAll();
-        if (activeThread) renderThreadDetailContent(activeThread);
-      }, 15000);
 
       titleSearchInput?.addEventListener('input', () => {
         searchKeyword = (titleSearchInput.value || '').trim();
