@@ -578,8 +578,8 @@
     .name-preview-text { font-size: 15px; line-height: 1.25; word-break: break-word; }
 
     .upload-thumbs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .upload-thumb-card { position: relative; border: 1px solid var(--border-subtle); background: #121212; aspect-ratio: 16 / 10; overflow: hidden; animation: rowEnter 220ms var(--ease-snappy) both; }
-    .upload-thumb-card img, .upload-thumb-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .upload-thumb-card { position: relative; border: 1px solid var(--border-subtle); background: #121212; overflow: hidden; animation: rowEnter 220ms var(--ease-snappy) both; }
+    .upload-thumb-card img, .upload-thumb-card video { width: 100%; height: auto; max-height: none; object-fit: contain; display: block; }
     .upload-thumb-remove { position: absolute; top: 4px; right: 4px; background: rgba(15, 15, 15, 0.9); border: 1px solid rgba(239, 68, 68, 0.7); color: #fca5a5; font-size: 10px; font-weight: 800; padding: 2px 6px; cursor: pointer; }
     .upload-thumb-remove:hover { background: #7f1d1d; color: #fff; }
     .style-row { display: grid; grid-template-columns: 1fr 90px; gap: 8px; align-items: center; }
@@ -737,6 +737,35 @@
 
     .replies-panel { display: none; flex-direction: column; background-color: var(--bg-elevated); border: 1px solid var(--border-subtle); border-top: none; padding: 14px 16px; overflow: hidden; }
     .replies-panel.is-open { display: flex; animation: panelExpand 340ms var(--ease-snappy) both; }
+    .comments-widget { width:100%; display:flex; flex-direction:column; gap:12px; min-width:0; }
+    .comments-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle); }
+    .comments-heading__title { color:var(--text-primary); font-size:13px; font-weight:800; letter-spacing:.01em; }
+    .comments-heading__count { color:var(--text-muted); font-size:11px; font-weight:600; }
+    .comments-list { display:flex; flex-direction:column; gap:9px; min-width:0; }
+    .comment-card { display:flex; gap:10px; padding:12px; background:#191919; border:1px solid #303030; min-width:0; animation:rowEnter 220ms var(--ease-snappy) both; }
+    .comment-avatar { width:34px; height:34px; flex:0 0 34px; object-fit:cover; background:#303030; border:1px solid #414141; }
+    .comment-main { flex:1; min-width:0; }
+    .comment-top { display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px; margin-bottom:5px; }
+    .comment-author { color:#f3f4f6; font-size:11.5px; font-weight:800; }
+    .comment-time { color:#777; font-size:10px; }
+    .comment-body { color:#d0d0d0; font-size:12.5px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .comment-actions { display:flex; gap:6px; margin-top:8px; }
+    .comment-action { border:1px solid #383838; background:#202020; color:#a8a8a8; padding:4px 8px; font-size:10px; font-weight:700; cursor:pointer; }
+    .comment-action:hover { color:#fff; border-color:#666; }
+    .comment-action.danger:hover { color:#fca5a5; border-color:#854040; }
+    .comment-compose { display:flex; flex-direction:column; gap:8px; padding:12px; background:#171717; border:1px solid #343434; }
+    .comment-compose textarea { width:100%; min-height:76px; resize:vertical; padding:10px 11px; color:#f4f4f5; background:#111; border:1px solid #363636; outline:none; font:inherit; font-size:12px; line-height:1.55; }
+    .comment-compose textarea:focus { border-color:#6b7280; }
+    .comment-compose__bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .comment-hint,.comments-empty,.comments-status { color:#858585; font-size:10.5px; line-height:1.5; }
+    .comment-submit { border:1px solid #3c3c3c; background:#292929; color:#f4f4f5; padding:8px 13px; font-size:10.5px; font-weight:800; cursor:pointer; transition:background .18s ease,border-color .18s ease; }
+    .comment-submit:hover { background:#353535; border-color:#666; }
+    .comment-submit:disabled { opacity:.55; cursor:wait; }
+    .comments-signin { color:#a3a3a3; font-size:11px; padding:11px 12px; background:#171717; border:1px solid #333; }
+    .comment-edit-input { width:100%; min-height:70px; padding:9px; color:#f4f4f5; background:#111; border:1px solid #454545; font:inherit; font-size:12px; resize:vertical; }
+    .comments-error { color:#fca5a5; font-size:10.5px; }
+    .post-comment-showcase { display:none; }
+    @media(max-width:680px) { .comment-card { padding:10px; } .comment-avatar { width:30px;height:30px;flex-basis:30px; } .comments-heading { align-items:flex-start; } }
 
     .locked-comments-box {
       width: 100%; background-color: var(--bg-surface); border: 1px solid var(--border-subtle);
@@ -808,11 +837,10 @@
     }
     #thread-view.is-active .media-card { animation: cardCascadeIn 460ms var(--ease-spring) both; animation-delay: calc(min(var(--card-index, 0), 16) * 32ms); }
     @media (hover: hover) { .media-card:hover { border-color: var(--border-hover); background-color: var(--bg-surface-hover); transform: translateY(-4px) scale(1.01); } }
-    .media-frame { position: relative; width: 100%; aspect-ratio: 16 / 10; background-color: #0e1115; overflow: hidden; cursor: pointer; touch-action: manipulation; }
-    .media-frame img, .media-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-frame img { pointer-events: none; filter: blur(22px) saturate(0.75) brightness(0.72); transform: scale(1.13); transition: filter 640ms var(--ease-out-smooth), transform 700ms var(--ease-snappy); }
-    .media-frame.is-revealed img { filter: blur(0px) saturate(1) brightness(1); transform: scale(1); }
-    @media (hover: hover) { .media-card:hover .media-frame.is-revealed img { transform: scale(1.045); } }
+    .media-frame { position: relative; width: 100%; height: auto; aspect-ratio: auto; background-color: #0e1115; overflow: hidden; cursor: pointer; touch-action: manipulation; }
+    .media-frame img, .media-frame video { width: 100%; height: auto; max-height: none; object-fit: contain; display: block; }
+    .media-frame img { pointer-events: none; filter: blur(22px) saturate(0.75) brightness(0.72); transition: filter 640ms var(--ease-out-smooth); }
+    .media-frame.is-revealed img { filter: blur(0px) saturate(1) brightness(1); }
 
     #custom-lightbox {
       position: fixed; inset: 0; z-index: 9999; background-color: rgba(10, 12, 15, 0.9);
@@ -1863,6 +1891,16 @@
         return Boolean(thread && thread.section === 'public' && thread.firestoreId && (isOwner || isAdmin));
       }
 
+      function commentsWidgetShell(threadId) {
+        const safeId = escapeHtml(threadId || '');
+        return `<section class="comments-widget" data-comments-post="${safeId}">
+          <div class="comments-heading"><span class="comments-heading__title">Comments</span><span class="comments-heading__count" data-comments-count>Loading…</span></div>
+          <div class="comments-list" data-comments-list><div class="comments-empty">Loading comments…</div></div>
+          <div data-comments-compose></div>
+          <div class="comments-status" data-comments-status aria-live="polite"></div>
+        </section>`;
+      }
+
       function renderThreadDetailContent(thread) {
         if (!thread) return;
         const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ru;
@@ -1911,14 +1949,10 @@
               </div>
             `;
           }
-          const showcaseBadgeHtml = renderCommentShowcaseBadgeHtml(effectiveBadges);
-          html += `
-            <div class="post-comment-showcase">
-              <div class="post-comment-showcase__box">${escapeHtml(dict.commentsError)}</div>
-              ${showcaseBadgeHtml ? `<div class="post-comment-showcase__badge-side">${showcaseBadgeHtml}</div>` : ''}
-            </div>
-          `;
+          if (thread.firestoreId) html += commentsWidgetShell(thread.firestoreId);
           infoBox.innerHTML = html;
+          const commentsRoot = infoBox.querySelector('[data-comments-post]');
+          if (commentsRoot) window.ForumUI?.mountComments?.(commentsRoot, thread.firestoreId);
         }
       }
 
@@ -2024,12 +2058,7 @@
 
         const panel = document.createElement('div');
         panel.className = 'replies-panel';
-        panel.innerHTML = `
-          <div class="locked-comments-box">
-            <span class="locked-comments-box__title">${escapeHtml(dict.commentsError)}</span>
-            ${renderPrestigeBadgesHtml(effectiveBadges)}
-          </div>
-        `;
+        panel.innerHTML = thread.firestoreId ? commentsWidgetShell(thread.firestoreId) : '<div class="comments-empty">Comments are unavailable for this thread.</div>';
 
         const mainLink = row.querySelector('.thread-row__main');
         if (thread.id === 'nitro-gift') {
@@ -2052,6 +2081,8 @@
 
         block.appendChild(row);
         block.appendChild(panel);
+        const commentsRoot = panel.querySelector('[data-comments-post]');
+        if (commentsRoot) window.ForumUI?.mountComments?.(commentsRoot, thread.firestoreId);
         return block;
       }
 
@@ -2646,6 +2677,130 @@
       const role = String(currentProfile?.role || "").trim().toLowerCase();
       return accountId === "ACC-IJH89B3E" || role === "admin" || role === "administrator";
     }
+
+    const commentMounts = new WeakMap();
+    const commentObservers = new WeakMap();
+    const COMMENT_TEXT_LIMIT = 3000;
+
+    function commentDate(value) {
+      const date = value?.toDate ? value.toDate() : (value instanceof Date ? value : (value ? new Date(value) : null));
+      if (!date || Number.isNaN(date.getTime())) return 'just now';
+      return date.toLocaleString(undefined, { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
+    }
+
+    function renderCommentItems(root, docs) {
+      const list = root.querySelector('[data-comments-list]');
+      const count = root.querySelector('[data-comments-count]');
+      if (!list || !count) return;
+      count.textContent = `${docs.length} ${docs.length === 1 ? 'comment' : 'comments'}`;
+      const rowTrigger = root.closest('.thread-block')?.querySelector('.thread-row__replies');
+      if (rowTrigger) {
+        let miniCount = rowTrigger.querySelector('.comments-count-mini');
+        if (!miniCount) { miniCount = document.createElement('span'); miniCount.className = 'comments-count-mini'; rowTrigger.appendChild(miniCount); }
+        miniCount.textContent = String(docs.length);
+        rowTrigger.setAttribute('aria-label', `${docs.length} comments`);
+      }
+      const detailCount = root.closest('#thread-view')?.querySelector('#thread-view-replies');
+      if (detailCount) detailCount.textContent = String(docs.length);
+      if (!docs.length) {
+        list.innerHTML = '<div class="comments-empty">No comments yet. Start the conversation.</div>';
+        return;
+      }
+      list.innerHTML = docs.map((item) => {
+        const mine = Boolean(auth.currentUser && item.ownerUid === auth.currentUser.uid);
+        const admin = isCurrentUserAdmin();
+        const canManage = mine || admin;
+        const avatar = sanitizeImageSrc(item.authorAvatar || '') || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23333333%22/%3E%3Ccircle cx=%2220%22 cy=%2215%22 r=%227%22 fill=%22%23888888%22/%3E%3Cpath d=%22M6 40c1-10 7-15 14-15s13 5 14 15%22 fill=%22%23888888%22/%3E%3C/svg%3E';
+        const author = escapeHtml(item.authorName || 'Member');
+        const textValue = escapeHtml(item.text || '');
+        const edited = item.editedAt ? ' · edited' : '';
+        const badges = Array.isArray(item.authorBadges) && window.ForumUI?.renderPrestigeBadgesHtml
+          ? window.ForumUI.renderPrestigeBadgesHtml(item.authorBadges) : '';
+        return `<article class="comment-card" data-comment-id="${escapeHtml(item.id)}">
+          <img class="comment-avatar" src="${escapeHtml(avatar)}" alt="" loading="lazy" onerror="this.style.opacity='.35'">
+          <div class="comment-main"><div class="comment-top"><span class="comment-author">${author}</span>${badges}<span class="comment-time">${escapeHtml(commentDate(item.createdAt))}${edited}</span></div>
+          <div class="comment-body">${textValue}</div>
+          ${canManage ? `<div class="comment-actions"><button class="comment-action" type="button" data-comment-edit="${escapeHtml(item.id)}">Edit</button><button class="comment-action danger" type="button" data-comment-delete="${escapeHtml(item.id)}">Delete</button></div>` : ''}</div>
+        </article>`;
+      }).join('');
+      list.querySelectorAll('[data-comment-edit]').forEach((button) => button.addEventListener('click', () => {
+        const item = docs.find((entry) => entry.id === button.dataset.commentEdit);
+        const card = button.closest('.comment-card');
+        if (!item || !card) return;
+        const body = card.querySelector('.comment-body');
+        const actions = card.querySelector('.comment-actions');
+        body.innerHTML = `<textarea class="comment-edit-input" maxlength="${COMMENT_TEXT_LIMIT}"></textarea>`;
+        const textarea = body.querySelector('textarea'); textarea.value = item.text || '';
+        actions.innerHTML = '<button class="comment-action" type="button" data-save-edit>Save</button><button class="comment-action" type="button" data-cancel-edit>Cancel</button>';
+        actions.querySelector('[data-cancel-edit]').addEventListener('click', () => renderCommentItems(root, docs));
+        actions.querySelector('[data-save-edit]').addEventListener('click', async (event) => {
+          const save = event.currentTarget; const value = textarea.value.trim();
+          if (!value || value.length > COMMENT_TEXT_LIMIT) return;
+          save.disabled = true; save.textContent = 'Saving…';
+          try {
+            if (!(auth.currentUser && (item.ownerUid === auth.currentUser.uid || isCurrentUserAdmin()))) throw new Error('You cannot edit this comment.');
+            await updateDoc(doc(db, 'public_listings', root.dataset.commentsPost, 'comments', item.id), { text:value, editedAt:serverTimestamp() });
+          } catch (error) { const status=root.querySelector('[data-comments-status]'); if(status) status.textContent=error.message || 'Could not update comment.'; save.disabled=false; save.textContent='Save'; }
+        });
+      }));
+      list.querySelectorAll('[data-comment-delete]').forEach((button) => button.addEventListener('click', async () => {
+        const item = docs.find((entry) => entry.id === button.dataset.commentDelete);
+        if (!item || !(auth.currentUser && (item.ownerUid === auth.currentUser.uid || isCurrentUserAdmin()))) return;
+        if (!window.confirm('Delete this comment?')) return;
+        button.disabled = true;
+        try { await deleteDoc(doc(db, 'public_listings', root.dataset.commentsPost, 'comments', item.id)); }
+        catch (error) { const status=root.querySelector('[data-comments-status]'); if(status) status.textContent=error.message || 'Could not delete comment.'; button.disabled=false; }
+      }));
+    }
+
+    function mountComments(root, postId) {
+      if (!root || !postId) return;
+      if (root.dataset.commentsMounted === 'true') {
+        commentMounts.get(root)?.();
+        commentObservers.get(root)?.disconnect();
+      }
+      root.dataset.commentsMounted = 'true';
+      const compose = root.querySelector('[data-comments-compose]');
+      const status = root.querySelector('[data-comments-status]');
+      const uid = auth.currentUser?.uid;
+      if (uid) {
+        compose.innerHTML = `<form class="comment-compose"><textarea name="comment" maxlength="${COMMENT_TEXT_LIMIT}" placeholder="Write a thoughtful comment…" required></textarea><div class="comment-compose__bottom"><span class="comment-hint">Be respectful. Up to ${COMMENT_TEXT_LIMIT.toLocaleString()} characters.</span><button class="comment-submit" type="submit">Post comment</button></div></form>`;
+        compose.querySelector('form').addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const form = event.currentTarget; const textarea = form.querySelector('textarea'); const button = form.querySelector('button[type="submit"]');
+          const value = textarea.value.trim();
+          if (!value || value.length > COMMENT_TEXT_LIMIT || !auth.currentUser) return;
+          button.disabled = true; button.textContent = 'Posting…'; if(status) status.textContent='';
+          try {
+            const badges = Array.isArray(currentProfile.equippedBadges) ? currentProfile.equippedBadges.slice(0,12) : [];
+            const commentRef = doc(collection(db, 'public_listings', postId, 'comments'));
+            await setDoc(commentRef, { ownerUid:auth.currentUser.uid, authorName:String(currentProfile.displayName || auth.currentUser.email?.split('@')[0] || 'Member').slice(0,32), authorAvatar:sanitizeImageSrc(currentProfile.avatarUrl || ''), authorBadges:badges, text:value, createdAt:serverTimestamp() });
+            form.reset();
+          } catch (error) { if(status) status.textContent = error.code === 'permission-denied' ? 'Firebase blocked this comment. Check the comment rules below.' : (error.message || 'Could not post comment.'); }
+          finally { button.disabled=false; button.textContent='Post comment'; }
+        });
+      } else {
+        compose.innerHTML = '<div class="comments-signin">Sign in to join the conversation and leave a comment.</div>';
+      }
+      const commentsQuery = query(collection(db, 'public_listings', postId, 'comments'), orderBy('createdAt', 'asc'));
+      const unsubscribe = onSnapshot(commentsQuery, (snapshot) => {
+        const docs = snapshot.docs.map((snap) => ({ id:snap.id, ...snap.data() }));
+        renderCommentItems(root, docs);
+        if(status) status.textContent='';
+      }, (error) => {
+        const list=root.querySelector('[data-comments-list]');
+        if(list) list.innerHTML = `<div class="comments-error">${escapeHtml(error.code === 'permission-denied' ? 'Comments are blocked by Firestore rules. Publish the comment rules supplied with this update.' : 'Comments could not be loaded. Please refresh and try again.')}</div>`;
+      });
+      commentMounts.set(root, unsubscribe);
+      if (typeof MutationObserver !== 'undefined') {
+        const observer = new MutationObserver(() => {
+          if (!root.isConnected) { unsubscribe(); observer.disconnect(); }
+        });
+        observer.observe(document.body, { childList:true, subtree:true });
+        commentObservers.set(root, observer);
+      }
+    }
+    window.ForumUI.mountComments = mountComments;
 
     let globalAnnouncementTimer = null;
     let lastAnnouncementIdShown = "";
@@ -3641,6 +3796,9 @@
         refreshPinPermissionUI();
       }
       rebuildPublicListings();
+      document.querySelectorAll('[data-comments-post]').forEach((root) => {
+        mountComments(root, root.dataset.commentsPost);
+      });
     });
 
     const q = query(collection(db, "public_listings"), orderBy("submittedAt", "desc"));
