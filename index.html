@@ -4008,7 +4008,7 @@
       }
     }
     async function openMemberProfile(uid) {
-      if (!uid || uid === "guest" || !auth.currentUser) return;
+      if (!uid || uid === "guest") return;
       viewedProfileUid = uid;
       memberProfileModal.classList.add("is-open");
       memberProfileName.textContent = "Loading profile…";
@@ -4018,9 +4018,10 @@
         const snap = await getDoc(doc(db, "public_profiles", uid));
         if (!snap.exists() || uid !== viewedProfileUid) { memberProfileName.textContent = "Profile unavailable"; return; }
         const profile = snap.data();
+        const viewer = auth.currentUser;
         const [followingSnap, reverseSnap, followersSnap, followingCountSnap, postsSnap] = await Promise.all([
-          getDoc(doc(db, "user_follows", `${auth.currentUser.uid}_${uid}`)),
-          getDoc(doc(db, "user_follows", `${uid}_${auth.currentUser.uid}`)),
+          viewer ? getDoc(doc(db, "user_follows", `${viewer.uid}_${uid}`)) : Promise.resolve({ exists: () => false }),
+          viewer ? getDoc(doc(db, "user_follows", `${uid}_${viewer.uid}`)) : Promise.resolve({ exists: () => false }),
           getDocs(query(collection(db, "user_follows"), where("followedUid", "==", uid))),
           getDocs(query(collection(db, "user_follows"), where("followerUid", "==", uid))),
           getDocs(query(collection(db, "public_listings"), where("ownerUid", "==", uid)))
@@ -4038,11 +4039,20 @@
         memberProfileFollowing.textContent = String(followingCountSnap.size);
         memberProfilePosts.textContent = String(postsSnap.size);
         const isFollowing = followingSnap.exists();
-        memberFollowBtn.textContent = uid === auth.currentUser.uid ? "Your Profile" : (isFollowing ? "Following" : (reverseSnap.exists() ? "Follow Back" : "Follow"));
-        memberFollowBtn.disabled = uid === auth.currentUser.uid;
-        memberIgnoreBtn.style.display = uid === auth.currentUser.uid ? "none" : "";
+        memberFollowBtn.textContent = !viewer ? "Sign in to follow" : (uid === viewer.uid ? "Your Profile" : (isFollowing ? "Following" : (reverseSnap.exists() ? "Follow Back" : "Follow")));
+        memberFollowBtn.disabled = Boolean(viewer && uid === viewer.uid);
+        memberIgnoreBtn.style.display = viewer && uid !== viewer.uid ? "" : "none";
         memberIgnoreBtn.textContent = ignoredUserIds.has(uid) ? "Unignore" : "Ignore";
-        memberProfileCommentForm.style.display = uid === auth.currentUser.uid ? "none" : "flex";
+        memberProfileCommentForm.style.display = viewer && uid !== viewer.uid ? "flex" : "none";
+        let guestbookLogin = document.getElementById("member-profile-guestbook-login");
+        if (!viewer && !guestbookLogin) {
+          guestbookLogin = document.createElement("p");
+          guestbookLogin.id = "member-profile-guestbook-login";
+          guestbookLogin.className = "member-profile-empty";
+          guestbookLogin.textContent = "Sign in to leave a guestbook comment.";
+          memberProfileCommentForm.insertAdjacentElement("afterend", guestbookLogin);
+        }
+        if (guestbookLogin) guestbookLogin.style.display = !viewer && uid !== (viewer?.uid || "") ? "" : "none";
         await loadMemberProfileComments(uid);
       } catch (err) { console.warn("Could not open member profile:", err); memberProfileName.textContent = "Could not load profile"; }
     }
@@ -4066,7 +4076,14 @@
     memberFollowBtn?.addEventListener("click", async () => {
       const viewer = auth.currentUser;
       const target = viewedProfileUid;
-      if (!viewer || !target || viewer.uid === target) return;
+      if (!viewer) {
+        setAuthMode("signin");
+        if (accountPassword) accountPassword.value = "";
+        accountModal?.classList.add("is-open");
+        accountEmail?.focus();
+        return;
+      }
+      if (!target || viewer.uid === target) return;
       memberFollowBtn.disabled = true;
       try {
         const followRef = doc(db, "user_follows", `${viewer.uid}_${target}`);
