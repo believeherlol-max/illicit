@@ -1045,15 +1045,41 @@
       .thread-avatar { width: 27px; height: 27px; }
     }
 
-    .member-profile-card { max-width:420px; position:relative; }
-    .member-profile-banner { height:132px; background:#292929 center/cover no-repeat; border-bottom:1px solid var(--border-subtle); }
-    .member-profile-content { padding:0 20px 20px; text-align:center; }
-    .member-profile-avatar { width:76px;height:76px;object-fit:cover;border:3px solid #202020;background:#2b313a;margin-top:-38px;position:relative; }
-    .member-profile-name { font-size:18px;font-weight:800;margin-top:10px;overflow-wrap:anywhere; }
-    .member-profile-bio { color:var(--text-secondary);font-size:12px;line-height:1.55;margin:8px auto;white-space:pre-wrap;overflow-wrap:anywhere; }
-    .member-profile-counts,.member-profile-actions { display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--text-muted); }
-    .member-profile-actions { gap:8px; }
+    /* Premium public profile card */
+    #member-profile-modal { z-index:1200; backdrop-filter:blur(12px); padding:18px; }
+    .member-profile-card { width:min(520px,100%); max-width:520px; max-height:min(90vh,820px); overflow:hidden; padding:0; border:1px solid rgba(255,255,255,.12); border-radius:22px; background:linear-gradient(160deg,#171a20 0%,#101216 62%,#151922 100%); box-shadow:0 28px 100px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.025) inset; }
+    .member-profile-hero { height:178px; position:relative; overflow:hidden; background:radial-gradient(ellipse at 18% 5%,rgba(94,128,190,.52),transparent 48%),radial-gradient(ellipse at 82% 80%,rgba(100,75,150,.36),transparent 48%),linear-gradient(125deg,#222b3a,#171b25 58%,#292337); background-position:center;background-size:cover; }
+    .member-profile-hero:after { content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(8,10,14,.08) 42%,rgba(12,14,18,.72));pointer-events:none; }
+    .member-profile-close { position:absolute;z-index:2;right:13px;top:13px;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(10,12,16,.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px); }
+    .member-profile-content { padding:0 24px 22px; position:relative; }
+    .member-profile-top { display:flex;align-items:flex-end;gap:15px;margin-top:-48px;position:relative;z-index:1;text-align:left; }
+    .member-profile-avatar { width:96px;height:96px;flex:0 0 96px;object-fit:cover;border:4px solid #171a20;border-radius:25px;background:#292f3a;box-shadow:0 8px 28px rgba(0,0,0,.48); }
+    .member-profile-identity { min-width:0;padding-bottom:5px; }
+    .member-profile-name { font-size:22px;line-height:1.15;font-weight:850;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere;color:#fff; }
+    .member-profile-handle { color:#929baa;font-size:11px;margin-top:5px;letter-spacing:.02em; }
+    .member-profile-badges { display:flex;flex-wrap:wrap;gap:5px;margin-top:8px; }
+    .member-profile-bio { color:#c3c9d3;font-size:13px;line-height:1.65;margin:17px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left; }
+    .member-profile-counts { display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;padding:13px 8px;border:1px solid rgba(255,255,255,.075);border-radius:14px;background:rgba(255,255,255,.035); }
+    .member-profile-stat { text-align:center;color:#929baa;font-size:10px;letter-spacing:.07em;text-transform:uppercase; }
+    .member-profile-stat strong { display:block;color:#f4f6f9;font-size:17px;letter-spacing:0;margin-bottom:3px; }
+    .member-profile-actions { display:flex;gap:9px;margin:14px 0 19px; }
+    .member-profile-actions button { flex:1;min-height:40px;border-radius:11px;font-weight:750; }
+    .member-profile-section-title { display:flex;align-items:center;justify-content:space-between;color:#f1f3f7;font-size:13px;font-weight:800;margin:18px 0 10px; }
+    .member-profile-section-title span { color:#788292;font-size:10px;font-weight:600; }
+    .member-profile-comment-form { display:flex;gap:8px;align-items:flex-end;padding:9px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.035); }
+    .member-profile-comment-form textarea { flex:1;min-width:0;min-height:42px;max-height:100px;resize:vertical;border:0;outline:0;background:transparent;color:#f4f6f9;font:inherit;font-size:12px;padding:8px; }
+    .member-profile-comment-form button { min-height:36px;padding:0 14px;border-radius:9px; }
+    .member-profile-comments { display:flex;flex-direction:column;gap:9px;max-height:205px;overflow:auto;padding:2px 2px 4px; }
+    .member-profile-comment { display:flex;gap:9px;padding:10px;border:1px solid rgba(255,255,255,.065);border-radius:12px;background:rgba(255,255,255,.025);text-align:left; }
+    .member-profile-comment img { width:30px;height:30px;flex:0 0 30px;object-fit:cover;border-radius:10px;background:#292f3a; }
+    .member-profile-comment-main { min-width:0;flex:1; }
+    .member-profile-comment-head { display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;font-weight:750;color:#e8ebf1; }
+    .member-profile-comment-time { color:#778191;font-size:9px;font-weight:500; }
+    .member-profile-comment-text { color:#c0c6d0;font-size:11px;line-height:1.5;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .member-profile-comment-delete { border:0;background:transparent;color:#8b94a3;font-size:10px;cursor:pointer;padding:2px 0; }
+    .member-profile-empty { color:#7f8998;font-size:11px;text-align:center;padding:18px 8px; }
     .post-sidebar__name[data-profile-uid], .thread-row [data-profile-uid] { cursor:pointer; }
+    @media(max-width:520px) { #member-profile-modal{padding:10px}.member-profile-card{border-radius:18px}.member-profile-hero{height:145px}.member-profile-content{padding:0 16px 18px}.member-profile-avatar{width:82px;height:82px;flex-basis:82px;border-radius:21px}.member-profile-name{font-size:19px}.member-profile-top{gap:12px}.member-profile-comments{max-height:175px} }
     .post-sidebar__name[data-profile-uid]:hover, .thread-row [data-profile-uid]:hover { text-decoration:underline; }
     /* Final responsive polish: preserve right-aligned actions and prevent badge overflow. */
     .lang-bar { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; gap:12px; }
@@ -1348,20 +1374,37 @@
   </div>
 
   <div id="member-profile-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Member profile">
-    <div class="admin-modal-card member-profile-card">
-      <div class="member-profile-banner" id="member-profile-banner"></div>
+    <section class="admin-modal-card member-profile-card">
+      <div class="member-profile-hero" id="member-profile-banner">
+        <button type="button" class="member-profile-close" id="member-profile-close" aria-label="Close profile">×</button>
+      </div>
       <div class="member-profile-content">
-        <img id="member-profile-avatar" class="member-profile-avatar" src="" alt="Profile avatar" />
-        <div id="member-profile-name" class="member-profile-name">Member</div>
+        <div class="member-profile-top">
+          <img id="member-profile-avatar" class="member-profile-avatar" src="" alt="Profile avatar" />
+          <div class="member-profile-identity">
+            <div id="member-profile-name" class="member-profile-name">Member</div>
+            <div id="member-profile-handle" class="member-profile-handle">Community member</div>
+            <div id="member-profile-badges" class="member-profile-badges"></div>
+          </div>
+        </div>
         <div id="member-profile-bio" class="member-profile-bio"></div>
-        <div class="member-profile-counts"><span><strong id="member-profile-followers">0</strong> followers</span><span><strong id="member-profile-following">0</strong> following</span></div>
+        <div class="member-profile-counts">
+          <div class="member-profile-stat"><strong id="member-profile-followers">0</strong>Followers</div>
+          <div class="member-profile-stat"><strong id="member-profile-following">0</strong>Following</div>
+          <div class="member-profile-stat"><strong id="member-profile-posts">0</strong>Posts</div>
+        </div>
         <div class="member-profile-actions">
           <button type="button" id="member-follow-btn" class="dashboard-link-btn">Follow</button>
           <button type="button" id="member-ignore-btn" class="lang-switch-btn">Ignore</button>
-          <button type="button" id="member-profile-close" class="lang-switch-btn">Close</button>
         </div>
+        <div class="member-profile-section-title">Guestbook <span id="member-profile-comment-count">A little love goes a long way</span></div>
+        <form id="member-profile-comment-form" class="member-profile-comment-form">
+          <textarea id="member-profile-comment-input" maxlength="500" placeholder="Leave a kind message…" aria-label="Write a profile comment" required></textarea>
+          <button type="submit" id="member-profile-comment-submit" class="dashboard-link-btn">Post</button>
+        </form>
+        <div id="member-profile-comments" class="member-profile-comments" aria-live="polite"><div class="member-profile-empty">Loading guestbook…</div></div>
       </div>
-    </div>
+    </section>
   </div>
 
   <!-- Create / Edit Post Modal -->
@@ -2508,7 +2551,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore, collection, query, orderBy, where, getDocs, onSnapshot,
-      doc, deleteDoc, updateDoc, getDoc, setDoc, serverTimestamp, arrayUnion, runTransaction
+      doc, deleteDoc, updateDoc, getDoc, setDoc, addDoc, serverTimestamp, arrayUnion, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
       getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
@@ -3879,40 +3922,83 @@
     const memberProfileBanner = document.getElementById("member-profile-banner");
     const memberProfileAvatar = document.getElementById("member-profile-avatar");
     const memberProfileName = document.getElementById("member-profile-name");
+    const memberProfileHandle = document.getElementById("member-profile-handle");
+    const memberProfileBadges = document.getElementById("member-profile-badges");
     const memberProfileBio = document.getElementById("member-profile-bio");
     const memberProfileFollowers = document.getElementById("member-profile-followers");
     const memberProfileFollowing = document.getElementById("member-profile-following");
+    const memberProfilePosts = document.getElementById("member-profile-posts");
+    const memberProfileComments = document.getElementById("member-profile-comments");
+    const memberProfileCommentForm = document.getElementById("member-profile-comment-form");
+    const memberProfileCommentInput = document.getElementById("member-profile-comment-input");
+    const memberProfileCommentSubmit = document.getElementById("member-profile-comment-submit");
+    const memberProfileCommentCount = document.getElementById("member-profile-comment-count");
     const memberFollowBtn = document.getElementById("member-follow-btn");
     const memberIgnoreBtn = document.getElementById("member-ignore-btn");
     let viewedProfileUid = "";
     const ignoredUserIds = new Set();
 
+    function profileCommentDate(value) {
+      try { const date = value?.toDate ? value.toDate() : (value ? new Date(value) : null); return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString() : "just now"; }
+      catch (_) { return "just now"; }
+    }
+    async function loadMemberProfileComments(uid) {
+      if (!memberProfileComments) return;
+      memberProfileComments.innerHTML = '<div class="member-profile-empty">Loading guestbook…</div>';
+      try {
+        const snap = await getDocs(query(collection(db, "public_profiles", uid, "comments"), orderBy("createdAt", "desc")));
+        if (uid !== viewedProfileUid) return;
+        memberProfileCommentCount.textContent = `${snap.size} ${snap.size === 1 ? "message" : "messages"}`;
+        if (snap.empty) { memberProfileComments.innerHTML = '<div class="member-profile-empty">No messages yet. Be the first to leave a little love.</div>'; return; }
+        memberProfileComments.innerHTML = snap.docs.map((commentDoc) => {
+          const c = commentDoc.data();
+          const avatar = sanitizeImageSrc(c.authorAvatar || "") || FALLBACK_AVATAR;
+          const canDelete = auth.currentUser && (auth.currentUser.uid === c.ownerUid || auth.currentUser.uid === uid || isCurrentUserAdmin());
+          return `<article class="member-profile-comment" data-profile-comment="${escapeHtml(commentDoc.id)}"><img src="${escapeHtml(avatar)}" alt=""><div class="member-profile-comment-main"><div class="member-profile-comment-head"><span>${escapeHtml(c.authorName || "Member")}</span><span class="member-profile-comment-time">${escapeHtml(profileCommentDate(c.createdAt))}</span></div><div class="member-profile-comment-text">${escapeHtml(c.text || "")}</div>${canDelete ? `<button type="button" class="member-profile-comment-delete" data-delete-profile-comment="${escapeHtml(commentDoc.id)}">Delete</button>` : ""}</div></article>`;
+        }).join("");
+      } catch (err) {
+        console.warn("Could not load profile guestbook:", err);
+        memberProfileComments.innerHTML = '<div class="member-profile-empty">Guestbook could not load. Check your Firestore rules.</div>';
+      }
+    }
     async function openMemberProfile(uid) {
       if (!uid || uid === "guest" || !auth.currentUser) return;
       viewedProfileUid = uid;
+      memberProfileModal.classList.add("is-open");
+      memberProfileName.textContent = "Loading profile…";
+      memberProfileBio.textContent = "";
+      memberProfileComments.innerHTML = '<div class="member-profile-empty">Loading guestbook…</div>';
       try {
         const snap = await getDoc(doc(db, "public_profiles", uid));
-        if (!snap.exists()) return;
+        if (!snap.exists() || uid !== viewedProfileUid) { memberProfileName.textContent = "Profile unavailable"; return; }
         const profile = snap.data();
-        const [followingSnap, reverseSnap, followersSnap, followingCountSnap] = await Promise.all([
+        const [followingSnap, reverseSnap, followersSnap, followingCountSnap, postsSnap] = await Promise.all([
           getDoc(doc(db, "user_follows", `${auth.currentUser.uid}_${uid}`)),
           getDoc(doc(db, "user_follows", `${uid}_${auth.currentUser.uid}`)),
           getDocs(query(collection(db, "user_follows"), where("followedUid", "==", uid))),
-          getDocs(query(collection(db, "user_follows"), where("followerUid", "==", uid)))
+          getDocs(query(collection(db, "user_follows"), where("followerUid", "==", uid))),
+          getDocs(query(collection(db, "public_listings"), where("ownerUid", "==", uid)))
         ]);
-        memberProfileBanner.style.backgroundImage = profile.bannerUrl ? `url("${String(profile.bannerUrl).replace(/["\\\\]/g, "")}")` : "";
+        if (uid !== viewedProfileUid) return;
+        const banner = sanitizeImageSrc(profile.bannerUrl || "");
+        memberProfileBanner.style.backgroundImage = banner ? `url("${banner.replace(/["\\]/g, "")}")` : "";
         memberProfileAvatar.src = sanitizeImageSrc(profile.avatarUrl || "") || FALLBACK_AVATAR;
         memberProfileName.textContent = profile.displayName || "Member";
-        memberProfileBio.textContent = profile.bio || "";
+        memberProfileHandle.textContent = profile.accountId ? `Member · ${profile.accountId}` : "Community member";
+        const badges = Array.isArray(profile.equippedBadges) ? profile.equippedBadges : [];
+        memberProfileBadges.innerHTML = badges.slice(0, 6).map((id) => `<span class="prestige-badge" title="${escapeHtml(String(id))}">${escapeHtml(String(id))}</span>`).join("");
+        memberProfileBio.textContent = profile.bio || "This member hasn't written a bio yet.";
         memberProfileFollowers.textContent = String(followersSnap.size);
         memberProfileFollowing.textContent = String(followingCountSnap.size);
+        memberProfilePosts.textContent = String(postsSnap.size);
         const isFollowing = followingSnap.exists();
         memberFollowBtn.textContent = uid === auth.currentUser.uid ? "Your Profile" : (isFollowing ? "Following" : (reverseSnap.exists() ? "Follow Back" : "Follow"));
         memberFollowBtn.disabled = uid === auth.currentUser.uid;
         memberIgnoreBtn.style.display = uid === auth.currentUser.uid ? "none" : "";
         memberIgnoreBtn.textContent = ignoredUserIds.has(uid) ? "Unignore" : "Ignore";
-        memberProfileModal.classList.add("is-open");
-      } catch (err) { console.warn("Could not open member profile:", err); }
+        memberProfileCommentForm.style.display = uid === auth.currentUser.uid ? "none" : "flex";
+        await loadMemberProfileComments(uid);
+      } catch (err) { console.warn("Could not open member profile:", err); memberProfileName.textContent = "Could not load profile"; }
     }
     memberProfileModal?.addEventListener("click", (e) => { if (e.target === memberProfileModal) memberProfileModal.classList.remove("is-open"); });
     document.getElementById("member-profile-close")?.addEventListener("click", () => memberProfileModal?.classList.remove("is-open"));
@@ -3926,21 +4012,58 @@
       const viewer = auth.currentUser;
       const target = viewedProfileUid;
       if (!viewer || !target || viewer.uid === target) return;
-      const followRef = doc(db, "user_follows", `${viewer.uid}_${target}`);
-      const followSnap = await getDoc(followRef);
-      if (followSnap.exists()) await deleteDoc(followRef);
-      else await setDoc(followRef, { followerUid: viewer.uid, followedUid: target, createdAt: serverTimestamp() });
-      await openMemberProfile(target);
+      memberFollowBtn.disabled = true;
+      try {
+        const followRef = doc(db, "user_follows", `${viewer.uid}_${target}`);
+        const followSnap = await getDoc(followRef);
+        if (followSnap.exists()) await deleteDoc(followRef);
+        else await setDoc(followRef, { followerUid: viewer.uid, followedUid: target, createdAt: serverTimestamp() });
+        await openMemberProfile(target);
+      } catch (err) { console.warn("Could not update follow:", err); }
+      finally { memberFollowBtn.disabled = false; }
     });
     memberIgnoreBtn?.addEventListener("click", async () => {
       const viewer = auth.currentUser;
       const target = viewedProfileUid;
       if (!viewer || !target || viewer.uid === target) return;
       const ignoreRef = doc(db, "users", viewer.uid, "ignored", target);
-      if (ignoredUserIds.has(target)) { await deleteDoc(ignoreRef); ignoredUserIds.delete(target); }
-      else { await setDoc(ignoreRef, { uid: target, createdAt: serverTimestamp() }); ignoredUserIds.add(target); }
-      memberProfileModal?.classList.remove("is-open");
-      rebuildPublicListings();
+      try {
+        if (ignoredUserIds.has(target)) { await deleteDoc(ignoreRef); ignoredUserIds.delete(target); }
+        else { await setDoc(ignoreRef, { uid: target, createdAt: serverTimestamp() }); ignoredUserIds.add(target); }
+        memberProfileModal?.classList.remove("is-open");
+        rebuildPublicListings();
+      } catch (err) { console.warn("Could not update ignored users:", err); }
+    });
+    memberProfileCommentForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const viewer = auth.currentUser;
+      const target = viewedProfileUid;
+      const message = (memberProfileCommentInput?.value || "").trim().slice(0, 500);
+      if (!viewer || !target || viewer.uid === target || !message) return;
+      memberProfileCommentSubmit.disabled = true;
+      memberProfileCommentSubmit.textContent = "Posting…";
+      try {
+        await addDoc(collection(db, "public_profiles", target, "comments"), {
+          ownerUid: viewer.uid,
+          authorName: currentProfile.displayName || viewer.email?.split("@")[0] || "Member",
+          authorAvatar: currentProfile.avatarUrl || "",
+          text: message,
+          createdAt: serverTimestamp()
+        });
+        memberProfileCommentInput.value = "";
+        await loadMemberProfileComments(target);
+      } catch (err) {
+        console.error("Could not post profile comment:", err);
+        alert(err?.code === "permission-denied" ? "Firebase denied this comment. Update your Firestore rules." : "Could not post your comment. Please try again.");
+      } finally { memberProfileCommentSubmit.disabled = false; memberProfileCommentSubmit.textContent = "Post"; }
+    });
+    memberProfileComments?.addEventListener("click", async (e) => {
+      const button = e.target.closest("[data-delete-profile-comment]");
+      if (!button || !viewedProfileUid) return;
+      try {
+        await deleteDoc(doc(db, "public_profiles", viewedProfileUid, "comments", button.dataset.deleteProfileComment));
+        await loadMemberProfileComments(viewedProfileUid);
+      } catch (err) { console.warn("Could not delete profile comment:", err); }
     });
 
     watchCommentNotice();
