@@ -768,6 +768,12 @@
     .comments-signin { color:#a3a3a3; font-size:11px; padding:11px 12px; background:#171717; border:1px solid #333; }
     .comment-edit-input { width:100%; min-height:70px; padding:9px; color:#f4f4f5; background:#111; border:1px solid #454545; font:inherit; font-size:12px; resize:vertical; }
     .comments-error { color:#fca5a5; font-size:10.5px; }
+    .comment-replies { display:flex; flex-direction:column; gap:7px; margin-top:9px; padding-left:12px; border-left:1px solid #3b3b3b; }
+    .comment-reply { display:flex; gap:8px; padding:8px; background:#151515; border:1px solid #292929; min-width:0; }
+    .comment-reply-main { flex:1; min-width:0; }
+    .comment-reply-compose { display:flex; gap:7px; align-items:flex-end; margin-top:8px; }
+    .comment-reply-compose textarea { flex:1; min-width:0; min-height:48px; resize:vertical; padding:8px; color:#f4f4f5; background:#111; border:1px solid #363636; font:inherit; font-size:11px; }
+    .comment-reply-area[hidden] { display:none; }
     .post-comment-showcase { display:none; }
     @media(max-width:680px) { .comment-card { padding:10px; } .comment-avatar { width:30px;height:30px;flex-basis:30px; } .comments-heading { align-items:flex-start; } }
 
@@ -1049,6 +1055,31 @@
       .thread-avatar { width: 27px; height: 27px; }
     }
 
+
+    /* Site notification inbox */
+    .lang-bar__right { position: relative; }
+    .site-notification-wrap { position: relative; display: inline-flex; align-items: center; }
+    .site-notification-btn { position: relative; width: 32px; height: 32px; min-width: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: #f4f6f9; cursor: pointer; flex: 0 0 32px; }
+    .site-notification-btn:hover { background: var(--bg-surface-hover); border-color: var(--border-hover); }
+    .site-notification-count { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px !important; background: #e5484d; color: #fff; font-size: 9px; font-weight: 800; border: 2px solid var(--bg-page); }
+    .site-notification-panel { position: fixed !important; z-index: 2147483647 !important; top: 0; left: 0; width: min(390px, calc(100vw - 24px)); max-height: min(570px, calc(100dvh - 24px)); overflow: hidden; background: linear-gradient(160deg, #292a31 0%, #222329 100%); border: 1px solid rgba(255,255,255,.13); border-radius: 14px; box-shadow: 0 24px 80px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.035); text-align: left; isolation: isolate; }
+    .site-notification-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 16px; border-bottom:1px solid #3c3e46; color:#f4f5f7; font-size:15px; }
+    .site-notification-head button { background:transparent; border:0; color:#c4c7ce; font-size:11px; font-weight:700; cursor:pointer; }
+    .site-notification-list { max-height: min(500px, calc(100dvh - 160px)); overflow-y:auto; }
+    .site-notification-item { display:flex; align-items:flex-start; gap:11px; padding:13px 15px; border-bottom:1px solid rgba(255,255,255,.055); cursor:pointer; background:transparent; transition:background .15s ease; }
+    .site-notification-item:hover { background:rgba(255,255,255,.055); }
+    .site-notification-item.is-unread { background:rgba(255,255,255,.065); }
+    .site-notification-avatar { width:34px; height:34px; flex:0 0 34px; object-fit:cover; border-radius:50% !important; background:#383a43; }
+    .site-notification-copy { min-width:0; flex:1; color:#d7d9df; font-size:12px; line-height:1.45; overflow-wrap:anywhere; }
+    .site-notification-copy strong { color:#fff; font-weight:750; }
+    .site-notification-time { display:block; margin-top:4px; color:#90939d; font-size:10px; }
+    .site-notification-dot { width:7px; height:7px; flex:0 0 7px; margin-top:6px; border-radius:50% !important; background:#b8bdc7; }
+    .site-notification-empty { padding:26px 16px; text-align:center; color:#9b9da6; font-size:12px; }
+    @media (max-width:680px) {
+      .site-notification-panel { width:min(390px,calc(100vw - 20px)); max-height:calc(100dvh - 20px); }
+      .site-notification-wrap { position:static; }
+    }
+
     /* Premium public profile card */
     #member-profile-modal { z-index:1200; backdrop-filter:blur(12px); padding:18px; }
     .member-profile-card { width:min(520px,100%); max-width:520px; max-height:min(90vh,820px); overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; padding:0; border:1px solid rgba(255,255,255,.12); border-radius:22px; background:linear-gradient(160deg,#171a20 0%,#101216 62%,#151922 100%); box-shadow:0 28px 100px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.025) inset; }
@@ -1186,6 +1217,16 @@
           <span class="user-badge" id="account-badge">USER</span>
           <button type="button" id="profile-btn" class="lang-switch-btn" style="display:none;">Personalize</button>
           <button type="button" id="users-tab-btn" class="lang-switch-btn" style="display:none;">Users</button>
+          <div class="site-notification-wrap" id="site-notification-wrap">
+            <button type="button" id="site-notification-btn" class="site-notification-btn" aria-label="Notifications" aria-expanded="false" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+              <span id="site-notification-count" class="site-notification-count" hidden>0</span>
+            </button>
+            <section id="site-notification-panel" class="site-notification-panel" hidden aria-label="Notifications">
+              <div class="site-notification-head"><strong>Notifications</strong><button type="button" id="site-notification-mark-read">Mark all read</button></div>
+              <div id="site-notification-list" class="site-notification-list"><div class="site-notification-empty">Sign in to see notifications.</div></div>
+            </section>
+          </div>
           <button type="button" id="new-post-btn" class="dashboard-link-btn">+ Create Thread</button>
           <button type="button" id="account-btn" class="lang-switch-btn">Sign In / Sign Up</button>
         </div>
@@ -1572,7 +1613,8 @@
         { id: 'trusted', label: 'TRUSTED', url: './trusted-small.png', desc: 'Trusted community member' },
         { id: 'mentor', label: 'MENTOR', url: './mentor.gif', desc: 'Community mentor' },
         { id: 'verified', label: 'VERIFIED', url: './verifieduser.gif', desc: 'Verified community member' },
-        { id: 'sanrio', label: 'サンリオ', url: './sanrio.png', desc: 'Sanrio badge' }
+        { id: 'sanrio', label: 'サンリオ', url: './sanrio.png', desc: 'Sanrio badge' },
+        { id: 'catgirl', label: 'CATGIRL', url: './catgirl.gif', desc: 'Catgirl prestige badge' }
       ];
       let searchKeyword = '';
 
@@ -2581,6 +2623,147 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
+    const notificationButton = document.getElementById("site-notification-btn");
+    const notificationPanel = document.getElementById("site-notification-panel");
+    const notificationList = document.getElementById("site-notification-list");
+    const notificationCount = document.getElementById("site-notification-count");
+    const notificationMarkRead = document.getElementById("site-notification-mark-read");
+    let notificationUserUnsub = null;
+    let notificationGlobalUnsub = null;
+    let personalNotifications = [];
+    let globalNotifications = [];
+    let activeNotificationUid = "";
+    function notificationReadStorageKey(uid) { return `illicit_read_site_notifications_${uid}`; }
+    function getReadGlobalNotificationIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(notificationReadStorageKey(activeNotificationUid)) || "[]")); }
+      catch (_) { return new Set(); }
+    }
+    function setReadGlobalNotificationIds(ids) {
+      try { localStorage.setItem(notificationReadStorageKey(activeNotificationUid), JSON.stringify([...ids].slice(-500))); } catch (_) {}
+    }
+    function notificationTime(value) {
+      try { const d = value?.toDate ? value.toDate() : (value ? new Date(value) : null); return d && !Number.isNaN(d.getTime()) ? d.toLocaleString() : "Just now"; }
+      catch (_) { return "Just now"; }
+    }
+    function renderSiteNotifications() {
+      if (!notificationList || !activeNotificationUid) return;
+      const readGlobal = getReadGlobalNotificationIds();
+      const items = [
+        ...personalNotifications.map((item) => ({ ...item, global: false, unread: !item.read })),
+        ...globalNotifications.filter((item) => item.ownerUid !== activeNotificationUid).map((item) => ({ ...item, global: true, unread: !readGlobal.has(item.id) }))
+      ].sort((a,b) => {
+        const at = a.createdAt?.toMillis ? a.createdAt.toMillis() : (a.createdAt?.seconds ? a.createdAt.seconds * 1000 : Number(a.createdAt) || 0);
+        const bt = b.createdAt?.toMillis ? b.createdAt.toMillis() : (b.createdAt?.seconds ? b.createdAt.seconds * 1000 : Number(b.createdAt) || 0);
+        return bt - at;
+      }).slice(0, 80);
+      const unread = items.filter((item) => item.unread).length;
+      notificationCount.textContent = unread > 99 ? "99+" : String(unread);
+      notificationCount.hidden = unread === 0;
+      if (!items.length) {
+        notificationList.innerHTML = '<div class="site-notification-empty">You’re all caught up.</div>';
+        return;
+      }
+      notificationList.innerHTML = items.map((item) => {
+        const actor = escapeHtml(item.fromName || item.authorName || "A member");
+        const avatar = sanitizeImageSrc(item.fromAvatar || item.authorAvatar || "") || FALLBACK_AVATAR;
+        let message = item.body || "";
+        if (!message) {
+          if (item.kind === "follow") message = "started following you.";
+          else if (item.kind === "reply") message = "replied to your comment.";
+          else if (item.kind === "new_post") message = `published a new post: ${item.title || "New post"}`;
+          else message = "sent you a notification.";
+        }
+        return `<button type="button" class="site-notification-item${item.unread ? " is-unread" : ""}" data-notification-id="${escapeHtml(item.id)}" data-notification-global="${item.global ? "1" : "0"}" data-notification-post="${escapeHtml(item.postId || "")}">
+          <img class="site-notification-avatar" src="${escapeHtml(avatar)}" alt="" onerror="this.src='${FALLBACK_AVATAR}'">
+          <span class="site-notification-copy"><strong>${actor}</strong> ${escapeHtml(message)}<span class="site-notification-time">${escapeHtml(notificationTime(item.createdAt))}</span></span>
+          ${item.unread ? '<span class="site-notification-dot"></span>' : ""}
+        </button>`;
+      }).join("");
+    }
+    function stopSiteNotificationListeners() {
+      notificationUserUnsub?.(); notificationGlobalUnsub?.();
+      notificationUserUnsub = null; notificationGlobalUnsub = null;
+      personalNotifications = []; globalNotifications = []; activeNotificationUid = "";
+    }
+    function startSiteNotificationListeners(user) {
+      stopSiteNotificationListeners();
+      if (!user) {
+        if (notificationButton) notificationButton.style.display = "none";
+        if (notificationPanel) notificationPanel.hidden = true;
+        return;
+      }
+      activeNotificationUid = user.uid;
+      if (notificationButton) notificationButton.style.display = "inline-flex";
+      notificationUserUnsub = onSnapshot(query(collection(db, "users", user.uid, "notifications"), orderBy("createdAt", "desc")), (snap) => {
+        personalNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderSiteNotifications();
+      }, (err) => console.warn("Could not load personal notifications:", err));
+      notificationGlobalUnsub = onSnapshot(query(collection(db, "site_notifications"), orderBy("createdAt", "desc")), (snap) => {
+        globalNotifications = snap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((d) => d.kind === "new_post");
+        renderSiteNotifications();
+      }, (err) => console.warn("Could not load new-post notifications:", err));
+    }
+    async function createUserNotification(targetUid, notificationId, data) {
+      if (!targetUid || targetUid === auth.currentUser?.uid) return;
+      await setDoc(doc(db, "users", targetUid, "notifications", notificationId), { ...data, read: false, createdAt: serverTimestamp() });
+    }
+    function positionSiteNotificationPanel() {
+      if (!notificationPanel || notificationPanel.hidden || !notificationButton) return;
+      const rect = notificationButton.getBoundingClientRect();
+      const panelWidth = Math.min(390, window.innerWidth - 20);
+      const left = Math.max(10, Math.min(rect.right - panelWidth, window.innerWidth - panelWidth - 10));
+      const top = Math.max(10, Math.min(rect.bottom + 9, window.innerHeight - 20));
+      notificationPanel.style.left = `${left}px`;
+      notificationPanel.style.top = `${top}px`;
+      notificationPanel.style.right = "auto";
+    }
+    notificationButton?.addEventListener("click", () => {
+      notificationPanel.hidden = !notificationPanel.hidden;
+      notificationButton.setAttribute("aria-expanded", String(!notificationPanel.hidden));
+      if (!notificationPanel.hidden) {
+        if (notificationPanel.parentElement !== document.body) document.body.appendChild(notificationPanel);
+        positionSiteNotificationPanel();
+        renderSiteNotifications();
+      }
+    });
+    window.addEventListener("resize", positionSiteNotificationPanel);
+    window.addEventListener("scroll", positionSiteNotificationPanel, true);
+    document.addEventListener("click", (event) => {
+      if (notificationPanel && !notificationPanel.hidden && !notificationPanel.contains(event.target) && !notificationButton?.contains(event.target)) {
+        notificationPanel.hidden = true;
+        notificationButton?.setAttribute("aria-expanded", "false");
+      }
+    });
+    notificationMarkRead?.addEventListener("click", async () => {
+      const uid = activeNotificationUid;
+      if (!uid) return;
+      const readIds = getReadGlobalNotificationIds();
+      globalNotifications.forEach((item) => readIds.add(item.id));
+      setReadGlobalNotificationIds(readIds);
+      await Promise.allSettled(personalNotifications.filter((item) => !item.read).map((item) => updateDoc(doc(db, "users", uid, "notifications", item.id), { read: true })));
+      personalNotifications = personalNotifications.map((item) => ({ ...item, read: true }));
+      renderSiteNotifications();
+    });
+    notificationList?.addEventListener("click", async (event) => {
+      const item = event.target.closest("[data-notification-id]");
+      if (!item || !activeNotificationUid) return;
+      const id = item.dataset.notificationId;
+      if (item.dataset.notificationGlobal === "1") {
+        const readIds = getReadGlobalNotificationIds(); readIds.add(id); setReadGlobalNotificationIds(readIds);
+      } else {
+        await updateDoc(doc(db, "users", activeNotificationUid, "notifications", id), { read: true }).catch((err) => console.warn("Could not mark notification read:", err));
+      }
+      const postId = item.dataset.notificationPost;
+      if (postId) {
+        notificationPanel.hidden = true;
+        notificationButton?.setAttribute("aria-expanded", "false");
+        const postRow = document.querySelector(`[data-post-id="${CSS.escape(postId)}"], [data-thread-id="${CSS.escape(postId)}"]`);
+        postRow?.scrollIntoView({ behavior: "smooth", block: "center" });
+        postRow?.click();
+      }
+      renderSiteNotifications();
+    });
+
     const EFFECT_OPTIONS = [
       ["none", "None (Solid Color)"], ["pink-glow", "Pink Glow"], ["red-black", "Red & Black Glow"], ["ice-frost", "Ice Frost Glow"],
       ["neon-pink", "Neon Pink"], ["neon-cyan", "Neon Cyan"], ["neon-lime", "Neon Lime"], ["neon-violet", "Neon Violet"],
@@ -2835,13 +3018,24 @@
       const applyProfile = (profile) => {
         const badges = Array.isArray(profile?.equippedBadges) ? profile.equippedBadges.slice(0, 12) : [];
         const html = window.ForumUI?.renderPrestigeBadgesHtml ? window.ForumUI.renderPrestigeBadgesHtml(badges) : "";
-        document.querySelectorAll(`[data-comment-badges="${uid}"]`).forEach((slot) => { slot.innerHTML = html; });
+        document.querySelectorAll("[data-comment-badges]").forEach((slot) => { if (slot.dataset.commentBadges === uid) slot.innerHTML = html; });
+        const name = String(profile?.displayName || "Member").slice(0, 32);
+        const avatar = sanitizeImageSrc(profile?.avatarUrl || "") || FALLBACK_AVATAR;
+        const effect = sanitizeEffect(profile?.effect);
+        const color = window.sanitizeHexColor(profile?.color || "");
+        document.querySelectorAll("[data-comment-author]").forEach((node) => {
+          if (node.dataset.commentAuthor !== uid) return;
+          node.textContent = name;
+          node.className = `comment-author ${window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:name, authorEffect:effect, authorColor:color }) : ""}`.trim();
+          node.style.color = (!effect || effect === "none") && color ? color : "";
+        });
+        document.querySelectorAll("[data-comment-avatar]").forEach((node) => { if (node.dataset.commentAvatar === uid) node.src = avatar; });
       };
       if (profileOverride) applyProfile(profileOverride);
       if (prestigeBadgeProfileListeners.has(uid)) return;
       const unsubscribe = onSnapshot(doc(db, "public_profiles", uid), (profileSnap) => {
         if (profileSnap.exists()) applyProfile(profileSnap.data());
-      }, (error) => console.warn("Could not live-refresh comment prestige badges:", error));
+      }, (error) => console.warn("Could not live-refresh comment profile:", error));
       prestigeBadgeProfileListeners.set(uid, unsubscribe);
     }
 
@@ -2849,70 +3043,94 @@
       const list = root.querySelector('[data-comments-list]');
       const count = root.querySelector('[data-comments-count]');
       if (!list || !count) return;
-      count.textContent = `${docs.length} ${docs.length === 1 ? 'comment' : 'comments'}`;
+      const comments = docs.filter((item) => !item.parentId && item.kind !== "reaction");
+      const replies = docs.filter((item) => Boolean(item.parentId) && item.kind !== "reaction");
+      const reactions = docs.filter((item) => item.kind === "reaction");
+      count.textContent = `${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}`;
       const rowTrigger = root.closest('.thread-block')?.querySelector('.thread-row__replies');
       if (rowTrigger) {
         let miniCount = rowTrigger.querySelector('.comments-count-mini');
         if (!miniCount) { miniCount = document.createElement('span'); miniCount.className = 'comments-count-mini'; rowTrigger.appendChild(miniCount); }
-        miniCount.textContent = String(docs.length);
-        rowTrigger.setAttribute('aria-label', `${docs.length} comments`);
+        miniCount.textContent = String(comments.length + replies.length);
+        rowTrigger.setAttribute('aria-label', `${comments.length + replies.length} comments`);
       }
       const detailCount = root.closest('#thread-view')?.querySelector('#thread-view-replies');
-      if (detailCount) detailCount.textContent = String(docs.length);
-      if (!docs.length) {
-        list.innerHTML = '<div class="comments-empty">No comments yet. Start the conversation.</div>';
-        return;
-      }
-      list.innerHTML = docs.map((item) => {
-        const mine = Boolean(auth.currentUser && item.ownerUid === auth.currentUser.uid);
-        const admin = isCurrentUserAdmin();
-        const canManage = mine || admin;
-        const avatar = sanitizeImageSrc(item.authorAvatar || '') || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23333333%22/%3E%3Ccircle cx=%2220%22 cy=%2215%22 r=%227%22 fill=%22%23888888%22/%3E%3Cpath d=%22M6 40c1-10 7-15 14-15s13 5 14 15%22 fill=%22%23888888%22/%3E%3C/svg%3E';
-        const author = escapeHtml(item.authorName || 'Member');
-        const textValue = escapeHtml(item.text || '');
-        const edited = item.editedAt ? ' · edited' : '';
-        const badges = Array.isArray(item.authorBadges) && window.ForumUI?.renderPrestigeBadgesHtml
-          ? window.ForumUI.renderPrestigeBadgesHtml(item.authorBadges) : '';
-        const authorUid = item.ownerUid && item.ownerUid !== 'guest' ? item.ownerUid : '';
-        const authorClass = window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:item.authorName, authorEffect:item.authorEffect || 'none', authorColor:item.authorColor || '' }) : 'comment-author';
-        const authorStyle = (!item.authorEffect || item.authorEffect === 'none') && item.authorColor ? ` style="color:${escapeHtml(item.authorColor)}"` : '';
-        return `<article class="comment-card" data-comment-id="${escapeHtml(item.id)}">
-          <img class="comment-avatar" src="${escapeHtml(avatar)}" alt="" loading="lazy"${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}"` : ''} onerror="this.style.opacity='.35'">
-          <div class="comment-main"><div class="comment-top"><span class="comment-author ${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ''}>${author}</span><span class="prestige-badge-strip" ${authorUid ? `data-comment-badges="${escapeHtml(authorUid)}"` : ''}>${badges}</span><span class="comment-time">${escapeHtml(commentDate(item.createdAt))}${edited}</span></div>
-          <div class="comment-body">${textValue}</div>
-          ${canManage ? `<div class="comment-actions"><button class="comment-action" type="button" data-comment-edit="${escapeHtml(item.id)}">Edit</button><button class="comment-action danger" type="button" data-comment-delete="${escapeHtml(item.id)}">Delete</button></div>` : ''}</div>
-        </article>`;
-      }).join('');
+      if (detailCount) detailCount.textContent = String(comments.length + replies.length);
+      if (!comments.length) { list.innerHTML = '<div class="comments-empty">No comments yet. Start the conversation.</div>'; return; }
+      const identity = (item) => {
+        const uid = item.ownerUid && item.ownerUid !== "guest" ? item.ownerUid : "";
+        const effect = sanitizeEffect(item.authorEffect || "none");
+        const color = window.sanitizeHexColor(item.authorColor || "");
+        return {
+          uid, avatar:sanitizeImageSrc(item.authorAvatar || "") || FALLBACK_AVATAR,
+          author:escapeHtml(item.authorName || "Member"),
+          badges:Array.isArray(item.authorBadges) && window.ForumUI?.renderPrestigeBadgesHtml ? window.ForumUI.renderPrestigeBadgesHtml(item.authorBadges) : "",
+          authorClass:window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:item.authorName, authorEffect:effect, authorColor:color }) : "",
+          authorStyle:(!effect || effect === "none") && color ? ` style="color:${escapeHtml(color)}"` : ""
+        };
+      };
+      list.innerHTML = comments.map((item) => {
+        const canManage = Boolean(auth.currentUser && (item.ownerUid === auth.currentUser.uid || isCurrentUserAdmin()));
+        const a = identity(item);
+        const childReplies = replies.filter((reply) => reply.parentId === item.id).sort((x,y) => {
+          const tx=x.createdAt?.toMillis ? x.createdAt.toMillis() : new Date(x.createdAt || 0).getTime();
+          const ty=y.createdAt?.toMillis ? y.createdAt.toMillis() : new Date(y.createdAt || 0).getTime();
+          return tx-ty;
+        });
+        const repliesHtml = childReplies.map((reply) => {
+          const r=identity(reply), canDelete=Boolean(auth.currentUser && (reply.ownerUid===auth.currentUser.uid || isCurrentUserAdmin()));
+          return `<div class="comment-reply"><img class="comment-avatar" src="${escapeHtml(r.avatar)}" alt=""${r.uid ? ` data-comment-avatar="${escapeHtml(r.uid)}"` : ""}><div class="comment-reply-main"><div class="comment-top"><span class="comment-author ${escapeHtml(r.authorClass)}"${r.authorStyle}${r.uid ? ` data-profile-uid="${escapeHtml(r.uid)}" data-comment-author="${escapeHtml(r.uid)}" role="button" tabindex="0"` : ""}>${r.author}</span><span class="prestige-badge-strip" ${r.uid ? `data-comment-badges="${escapeHtml(r.uid)}"` : ""}>${r.badges}</span><span class="comment-time">${escapeHtml(commentDate(reply.createdAt))}</span></div><div class="comment-body">${escapeHtml(reply.text || "")}</div>${canDelete ? `<button type="button" class="comment-action danger" data-comment-delete="${escapeHtml(reply.id)}">Delete</button>` : ""}</div></div>`;
+        }).join("");
+        const replyForm = auth.currentUser ? `<form class="comment-reply-compose" data-reply-form="${escapeHtml(item.id)}"><textarea maxlength="${COMMENT_TEXT_LIMIT}" placeholder="Write a reply…" required></textarea><button class="comment-submit" type="submit">Reply</button></form>` : "";
+        return `<article class="comment-card" data-comment-id="${escapeHtml(item.id)}"><img class="comment-avatar" src="${escapeHtml(a.avatar)}" alt="" loading="lazy"${a.uid ? ` data-comment-avatar="${escapeHtml(a.uid)}" data-avatar-uid="${escapeHtml(a.uid)}"` : ""} onerror="this.style.opacity='.35'"><div class="comment-main"><div class="comment-top"><span class="comment-author ${escapeHtml(a.authorClass)}"${a.authorStyle}${a.uid ? ` data-profile-uid="${escapeHtml(a.uid)}" data-comment-author="${escapeHtml(a.uid)}" role="button" tabindex="0"` : ""}>${a.author}</span><span class="prestige-badge-strip" ${a.uid ? `data-comment-badges="${escapeHtml(a.uid)}"` : ""}>${a.badges}</span><span class="comment-time">${escapeHtml(commentDate(item.createdAt))}${item.editedAt ? ' · edited' : ''}</span></div><div class="comment-body">${escapeHtml(item.text || '')}</div><div class="comment-actions"><button class="comment-action" type="button" data-comment-reply-toggle="${escapeHtml(item.id)}">Reply</button>${canManage ? `<button class="comment-action" type="button" data-comment-edit="${escapeHtml(item.id)}">Edit</button><button class="comment-action danger" type="button" data-comment-delete="${escapeHtml(item.id)}">Delete</button>` : ""}</div><div class="comment-replies">${repliesHtml}</div><div class="comment-reply-area" data-reply-area="${escapeHtml(item.id)}" hidden>${replyForm}</div></div></article>`;
+      }).join("");
       hydrateMissingCommentAvatars(list);
-      [...new Set(docs.map((item) => item.ownerUid).filter((uid) => uid && uid !== 'guest'))]
-        .forEach((uid) => refreshPrestigeCommentBadges(list, uid));
+      [...new Set(docs.map((item) => item.ownerUid).filter((uid) => uid && uid !== 'guest'))].forEach((uid) => refreshPrestigeCommentBadges(list, uid));
+      list.querySelectorAll('[data-comment-reply-toggle]').forEach((button) => button.addEventListener('click', () => {
+        const area=list.querySelector(`[data-reply-area="${button.dataset.commentReplyToggle}"]`);
+        if(area){area.hidden=!area.hidden;area.querySelector("textarea")?.focus();}
+      }));
+      list.querySelectorAll('[data-reply-form]').forEach((form) => form.addEventListener('submit', async (event) => {
+        event.preventDefault(); const user=auth.currentUser, textarea=form.querySelector("textarea"), value=textarea.value.trim(), parentId=form.dataset.replyForm;
+        if(!user || !value || value.length>COMMENT_TEXT_LIMIT) return;
+        const button=form.querySelector("button[type=submit]"); button.disabled=true; button.textContent="Sending…";
+        try {
+          const replyRef=doc(collection(db,"public_listings",root.dataset.commentsPost,"comments"));
+          await setDoc(replyRef,{kind:"reply",parentId,ownerUid:user.uid,authorName:String(currentProfile.displayName||user.email?.split("@")[0]||"Member").slice(0,32),authorAvatar:sanitizeImageSrc(currentProfile.avatarUrl||""),authorBadges:Array.isArray(currentProfile.equippedBadges)?currentProfile.equippedBadges.slice(0,12):[],authorEffect:sanitizeEffect(currentProfile.effect),authorColor:window.sanitizeHexColor(currentProfile.color),text:value,createdAt:serverTimestamp()});
+          const parentComment = comments.find((entry) => entry.id === parentId);
+          if (parentComment?.ownerUid && parentComment.ownerUid !== user.uid) {
+            try {
+              await createUserNotification(parentComment.ownerUid, `reply_${replyRef.id}`, {
+                kind: "reply", fromUid: user.uid,
+                fromName: currentProfile.displayName || user.email?.split("@")[0] || "A member",
+                fromAvatar: currentProfile.avatarUrl || "",
+                body: "replied to your comment.", postId: root.dataset.commentsPost
+              });
+            } catch (notificationError) {
+              console.warn("Reply saved, but its notification could not be created:", notificationError);
+            }
+          }
+          textarea.value="";
+        } catch(error){const status=root.querySelector("[data-comments-status]");if(status)status.textContent=error.code==="permission-denied"?"Firebase blocked this reply. Check your comment Firestore rules.":(error.message||"Could not post reply.");}
+        finally{button.disabled=false;button.textContent="Reply";}
+      }));
       list.querySelectorAll('[data-comment-edit]').forEach((button) => button.addEventListener('click', () => {
-        const item = docs.find((entry) => entry.id === button.dataset.commentEdit);
-        const card = button.closest('.comment-card');
-        if (!item || !card) return;
-        const body = card.querySelector('.comment-body');
-        const actions = card.querySelector('.comment-actions');
-        body.innerHTML = `<textarea class="comment-edit-input" maxlength="${COMMENT_TEXT_LIMIT}"></textarea>`;
-        const textarea = body.querySelector('textarea'); textarea.value = item.text || '';
-        actions.innerHTML = '<button class="comment-action" type="button" data-save-edit>Save</button><button class="comment-action" type="button" data-cancel-edit>Cancel</button>';
-        actions.querySelector('[data-cancel-edit]').addEventListener('click', () => renderCommentItems(root, docs));
-        actions.querySelector('[data-save-edit]').addEventListener('click', async (event) => {
-          const save = event.currentTarget; const value = textarea.value.trim();
-          if (!value || value.length > COMMENT_TEXT_LIMIT) return;
-          save.disabled = true; save.textContent = 'Saving…';
-          try {
-            if (!(auth.currentUser && (item.ownerUid === auth.currentUser.uid || isCurrentUserAdmin()))) throw new Error('You cannot edit this comment.');
-            await updateDoc(doc(db, 'public_listings', root.dataset.commentsPost, 'comments', item.id), { text:value, editedAt:serverTimestamp() });
-          } catch (error) { const status=root.querySelector('[data-comments-status]'); if(status) status.textContent=error.message || 'Could not update comment.'; save.disabled=false; save.textContent='Save'; }
+        const item=comments.find((entry)=>entry.id===button.dataset.commentEdit), card=button.closest('.comment-card');if(!item||!card)return;
+        const body=card.querySelector('.comment-body'), actions=card.querySelector('.comment-actions');body.innerHTML=`<textarea class="comment-edit-input" maxlength="${COMMENT_TEXT_LIMIT}"></textarea>`;
+        const textarea=body.querySelector('textarea');textarea.value=item.text||'';
+        actions.innerHTML='<button class="comment-action" type="button" data-save-edit>Save</button><button class="comment-action" type="button" data-cancel-edit>Cancel</button>';
+        actions.querySelector('[data-cancel-edit]').addEventListener('click',()=>renderCommentItems(root,docs));
+        actions.querySelector('[data-save-edit]').addEventListener('click',async(event)=>{
+          const save=event.currentTarget,value=textarea.value.trim();if(!value||value.length>COMMENT_TEXT_LIMIT)return;save.disabled=true;save.textContent='Saving…';
+          try{if(!(auth.currentUser&&(item.ownerUid===auth.currentUser.uid||isCurrentUserAdmin())))throw new Error('You cannot edit this comment.');await updateDoc(doc(db,'public_listings',root.dataset.commentsPost,'comments',item.id),{text:value,editedAt:serverTimestamp()});}
+          catch(error){const status=root.querySelector('[data-comments-status]');if(status)status.textContent=error.message||'Could not update comment.';save.disabled=false;save.textContent='Save';}
         });
       }));
-      list.querySelectorAll('[data-comment-delete]').forEach((button) => button.addEventListener('click', async () => {
-        const item = docs.find((entry) => entry.id === button.dataset.commentDelete);
-        if (!item || !(auth.currentUser && (item.ownerUid === auth.currentUser.uid || isCurrentUserAdmin()))) return;
-        if (!window.confirm('Delete this comment?')) return;
-        button.disabled = true;
-        try { await deleteDoc(doc(db, 'public_listings', root.dataset.commentsPost, 'comments', item.id)); }
-        catch (error) { const status=root.querySelector('[data-comments-status]'); if(status) status.textContent=error.message || 'Could not delete comment.'; button.disabled=false; }
+      list.querySelectorAll('[data-comment-delete]').forEach((button)=>button.addEventListener('click',async()=>{
+        const item=docs.find((entry)=>entry.id===button.dataset.commentDelete);if(!item||!(auth.currentUser&&(item.ownerUid===auth.currentUser.uid||isCurrentUserAdmin())))return;
+        if(!window.confirm('Delete this comment or reply?'))return;button.disabled=true;
+        try{await deleteDoc(doc(db,'public_listings',root.dataset.commentsPost,'comments',item.id));}
+        catch(error){const status=root.querySelector('[data-comments-status]');if(status)status.textContent=error.message||'Could not delete comment.';button.disabled=false;}
       }));
     }
 
@@ -3424,9 +3642,7 @@
         currentProfile = { ...currentProfile, ...nextProfile };
         window.ForumUI.liveProfile = currentProfile;
         // Immediately update every currently visible comment authored by this member.
-        document.querySelectorAll(`[data-comment-badges="${auth.currentUser.uid}"]`).forEach((slot) => {
-          slot.innerHTML = window.ForumUI.renderPrestigeBadgesHtml(currentProfile.equippedBadges || []);
-        });
+        refreshPrestigeCommentBadges(document, auth.currentUser.uid, currentProfile);
         // Keep the author snapshot on every public thread in sync with the canonical profile.
         // Each update is owner-scoped; the live Firestore listener refreshes all visitors.
         try {
@@ -3443,10 +3659,27 @@
             authorBio: currentProfile.bio || "",
             profileUpdatedAt: serverTimestamp()
           };
-          for (let i = 0; i < ownedListings.docs.length; i += 400) {
-            await Promise.all(ownedListings.docs.slice(i, i + 400).map((listing) =>
-              updateDoc(doc(db, "public_listings", listing.id), profilePatch)
-            ));
+          for (let i = 0; i < ownedListings.docs.length; i += 100) {
+            await Promise.all(ownedListings.docs.slice(i, i + 100).map(async (listing) => {
+              await updateDoc(doc(db, "public_listings", listing.id), profilePatch);
+              // Persist the latest profile identity on every existing comment and reply
+              // written by this member, not only on the live profile display.
+              const commentSnap = await getDocs(collection(db, "public_listings", listing.id, "comments"));
+              const authoredComments = commentSnap.docs.filter((commentDoc) => commentDoc.data().ownerUid === auth.currentUser.uid);
+              for (let j = 0; j < authoredComments.length; j += 400) {
+                await Promise.all(authoredComments.slice(j, j + 400).map((commentDoc) =>
+                  updateDoc(doc(db, "public_listings", listing.id, "comments", commentDoc.id), {
+                    authorName: profilePatch.authorName,
+                    authorAvatar: profilePatch.authorAvatar,
+                    authorEffect: profilePatch.authorEffect,
+                    authorColor: profilePatch.authorColor,
+                    authorBadges: profilePatch.authorBadges,
+                    authorAccountId: profilePatch.authorAccountId,
+                    profileUpdatedAt: serverTimestamp()
+                  })
+                ));
+              }
+            }));
           }
         } catch (syncError) {
           console.warn("Profile saved, but one or more public post snapshots could not sync:", syncError);
@@ -3891,12 +4124,26 @@
           // Reuse the same generated document reference after an uncertain network result.
           // This makes retries idempotent instead of creating another copy.
           if (!pendingPostDocRef) pendingPostDocRef = doc(collection(db, "public_listings"));
-          await setDoc(pendingPostDocRef, {
+          const createdPostRef = pendingPostDocRef;
+          await setDoc(createdPostRef, {
             ...payload,
             ownerUid: auth.currentUser.uid,
             submittedAt: Date.now(),
-            clientRequestId: pendingPostDocRef.id
+            clientRequestId: createdPostRef.id
           });
+          try {
+            await setDoc(doc(db, "site_notifications", `post_${createdPostRef.id}`), {
+              kind: "new_post", postId: createdPostRef.id,
+              ownerUid: auth.currentUser.uid,
+              authorName: payload.authorName,
+              authorAvatar: payload.authorAvatar,
+              title: payload.title,
+              body: `published a new post: ${payload.title || "New post"}`,
+              createdAt: serverTimestamp()
+            });
+          } catch (notificationError) {
+            console.warn("Post published, but its site notification could not be created:", notificationError);
+          }
           pendingPostDocRef = null;
         }
         postModal?.classList.remove("is-open");
@@ -4021,7 +4268,7 @@
           const authorClass = `comment-author ${window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:c.authorName, authorEffect:c.authorEffect || "none", authorColor:c.authorColor || "" }) : ""}`.trim();
           const authorStyle = (!c.authorEffect || c.authorEffect === "none") && c.authorColor ? ` style="color:${escapeHtml(c.authorColor)}"` : "";
           const badges = Array.isArray(c.authorBadges) && window.ForumUI?.renderPrestigeBadgesHtml ? window.ForumUI.renderPrestigeBadgesHtml(c.authorBadges) : "";
-          return `<article class="member-profile-comment" data-profile-comment="${escapeHtml(commentDoc.id)}"><img src="${escapeHtml(avatar)}" alt=""${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}"` : ''}><div class="member-profile-comment-main"><div class="member-profile-comment-head"><span class="${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ""}>${escapeHtml(c.authorName || "Member")}</span><span class="prestige-badge-strip" ${authorUid ? `data-comment-badges="${escapeHtml(authorUid)}"` : ''}>${badges}</span><span class="member-profile-comment-time">${escapeHtml(profileCommentDate(c.createdAt))}</span></div><div class="member-profile-comment-text">${escapeHtml(c.text || "")}</div>${canDelete ? `<button type="button" class="member-profile-comment-delete" data-delete-profile-comment="${escapeHtml(commentDoc.id)}">Delete</button>` : ""}</div></article>`;
+          return `<article class="member-profile-comment" data-profile-comment="${escapeHtml(commentDoc.id)}"><img src="${escapeHtml(avatar)}" alt=""${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}" data-comment-avatar="${escapeHtml(authorUid)}"` : ''}><div class="member-profile-comment-main"><div class="member-profile-comment-head"><span class="${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" data-comment-author="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ""}>${escapeHtml(c.authorName || "Member")}</span><span class="prestige-badge-strip" ${authorUid ? `data-comment-badges="${escapeHtml(authorUid)}"` : ''}>${badges}</span><span class="member-profile-comment-time">${escapeHtml(profileCommentDate(c.createdAt))}</span></div><div class="member-profile-comment-text">${escapeHtml(c.text || "")}</div>${canDelete ? `<button type="button" class="member-profile-comment-delete" data-delete-profile-comment="${escapeHtml(commentDoc.id)}">Delete</button>` : ""}</div></article>`;
         }).join("");
         hydrateMissingCommentAvatars(memberProfileComments);
         [...new Set(snap.docs.map((commentDoc) => commentDoc.data().ownerUid).filter((authorUid) => authorUid && authorUid !== "guest"))]
@@ -4113,7 +4360,20 @@
         const followRef = doc(db, "user_follows", `${viewer.uid}_${target}`);
         const followSnap = await getDoc(followRef);
         if (followSnap.exists()) await deleteDoc(followRef);
-        else await setDoc(followRef, { followerUid: viewer.uid, followedUid: target, createdAt: serverTimestamp() });
+        else {
+          await setDoc(followRef, { followerUid: viewer.uid, followedUid: target, createdAt: serverTimestamp() });
+          try {
+            await createUserNotification(target, `follow_${viewer.uid}_${Date.now()}`, {
+              kind: "follow",
+              fromUid: viewer.uid,
+              fromName: currentProfile.displayName || viewer.email?.split("@")[0] || "A member",
+              fromAvatar: currentProfile.avatarUrl || "",
+              body: "started following you."
+            });
+          } catch (notificationError) {
+            console.warn("Follow saved, but its notification could not be created:", notificationError);
+          }
+        }
         await openMemberProfile(target);
       } catch (err) { console.warn("Could not update follow:", err); }
       finally { memberFollowBtn.disabled = false; }
@@ -4172,6 +4432,7 @@
       document.body.classList.toggle("is-signed-in", signedIn);
       if (profileBtn) profileBtn.style.display = signedIn ? "" : "none";
       if (accountBtn) accountBtn.textContent = signedIn ? "Sign Out" : "Sign In / Sign Up";
+      startSiteNotificationListeners(user);
       if (user) {
         storedUserAccountId = null;
         const acctId = `ACC-${user.uid.slice(0, 8).toUpperCase()}`;
