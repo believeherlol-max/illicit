@@ -230,7 +230,8 @@
       70% { opacity: 1; transform: translateY(1px) scale(1.012); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes verifySpin { to { transform: rotate(360deg); } }
+    @keyframes verifySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes verifyRingPulse { 0% { transform: scale(.82); opacity: .65; } 100% { transform: scale(1.28); opacity: 0; } }
 
     /* ==================== ENHANCED, STEADY, GLOW-ENABLED NAME EFFECTS (ZERO SHAKE) ==================== */
     @keyframes fxSweep { 0% { background-position: 0% 50%; } 100% { background-position: 280% 50%; } }
@@ -420,15 +421,23 @@
     #browser-verify.is-hidden { display: none; }
 
     .verify-spinner {
-      position: relative; width: 20px; height: 20px;
-      border: 2px solid rgba(255, 255, 255, 0.16); border-top-color: #ffffff;
-      border-radius: 50% !important; animation: verifySpin 0.72s cubic-bezier(0.4, 0.15, 0.6, 0.85) infinite;
+      position: relative; display: block; flex: 0 0 30px;
+      width: 30px; height: 30px;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #ffffff; border-right-color: rgba(255,255,255,.72);
+      border-radius: 50% !important;
+      animation: verifySpin .72s linear infinite !important;
+      animation-play-state: running !important;
+      transform-origin: 50% 50%; will-change: transform;
       margin-bottom: 4px;
     }
     .verify-spinner::after {
-      content: ''; position: absolute; inset: -5px;
-      border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50% !important;
-      animation: pulseRing 1.4s var(--ease-out-smooth) infinite;
+      content: ''; position: absolute; inset: -8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50% !important;
+      animation: verifyRingPulse 1.35s ease-out infinite !important;
+      animation-play-state: running !important;
+      pointer-events: none;
     }
     .verify-title { font-size: 16px; font-weight: 700; color: #ffffff; letter-spacing: -0.01em; line-height: 1.25; text-align: center; }
     .verify-sub { font-size: 11.5px; font-weight: 400; color: #9ca3af; line-height: 1.3; text-align: center; }
@@ -1101,14 +1110,14 @@
   </div>
 
   <div id="main-site">
-    <main class="forum-wrapper" aria-label="Forum Thread Listing">
+    <main class="forum-wrapper" aria-label="Forum Threads">
       <div class="lang-bar">
 
         <div class="lang-bar__right">
           <span class="user-badge" id="account-badge">USER</span>
           <button type="button" id="profile-btn" class="lang-switch-btn" style="display:none;">Personalize</button>
           <button type="button" id="users-tab-btn" class="lang-switch-btn" style="display:none;">Users</button>
-          <button type="button" id="new-post-btn" class="dashboard-link-btn">+ New Post</button>
+          <button type="button" id="new-post-btn" class="dashboard-link-btn">+ Create Thread</button>
           <button type="button" id="account-btn" class="lang-switch-btn">Sign In / Sign Up</button>
         </div>
       </div>
@@ -1291,7 +1300,7 @@
   <!-- Create / Edit Post Modal -->
   <div id="post-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="post-modal-heading">
     <form id="post-form" class="admin-modal-card">
-      <div id="post-modal-heading" class="admin-modal-title">New Public Post</div>
+      <div id="post-modal-heading" class="admin-modal-title">Create Thread</div>
       <div class="modal-body-scroll">
         <input type="hidden" id="post-edit-id" />
         <label class="guest-toggle-row" for="post-as-guest">
@@ -1300,11 +1309,11 @@
         </label>
         <label class="guest-toggle-row" id="post-pin-permission-row" style="display:none;">
           <input type="checkbox" id="post-is-pinned" />
-          <span><strong>Pin this post</strong> — keep it at the top of the public forum</span>
+          <span><strong>Pin this thread</strong> — keep it at the top of the public forum</span>
         </label>
 
-        <label class="field-label">Listing Type</label>
-        <div class="trade-type-picker" role="group" aria-label="Buying or Selling">
+        <label class="field-label">Thread Type</label>
+        <div id="post-trade-picker" class="trade-type-picker" role="group" aria-label="Buying or Selling">
           <button type="button" id="trade-type-selling" class="trade-type-option is-active--selling">Selling</button>
           <button type="button" id="trade-type-buying" class="trade-type-option">Buying</button>
         </div>
@@ -1313,6 +1322,7 @@
         <div id="selling-fields-group" style="display:flex;flex-direction:column;gap:13px;">
           <label class="field-label" for="post-category">Category</label>
           <select id="post-category" class="admin-input">
+            <option value="general">General</option>
             <option value="telegram">Telegram</option>
             <option value="discord">Discord</option>
             <option value="tiktok">TikTok</option>
@@ -1329,10 +1339,12 @@
           <input id="post-price" type="text" class="admin-input" maxlength="40" placeholder="25" />
         </div>
 
-        <label class="field-label" for="post-contact">Contact (Telegram / Discord / WhatsApp)</label>
-        <input id="post-contact" type="text" class="admin-input" maxlength="80" placeholder="@contact" required />
+        <div id="post-contact-group" style="display:flex;flex-direction:column;gap:8px;">
+          <label class="field-label" for="post-contact">Contact (Telegram / Discord / WhatsApp)</label>
+          <input id="post-contact" type="text" class="admin-input" maxlength="80" placeholder="@contact" />
+        </div>
 
-        <label class="field-label" for="post-details" id="post-details-label">Extra Details</label>
+        <label class="field-label" for="post-details" id="post-details-label">Body</label>
         <textarea id="post-details" class="admin-input details-textarea-lg" maxlength="4000" placeholder="Write full details here..."></textarea>
 
         <div id="selling-extras-group" style="display:flex;flex-direction:column;gap:13px;">
@@ -1346,7 +1358,7 @@
           <div id="post-extra-boxes-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
 
-        <label class="field-label">Post Images & Videos (Multiple Upload / Drop / URLs)</label>
+        <label class="field-label">Images & Videos (Upload / Drop / URL)</label>
         <div class="upload-dropzone" id="post-media-dropzone">
           <input id="post-media-files" type="file" accept="image/*,video/*" multiple style="display:none;" />
           <button type="button" id="post-media-trigger" class="custom-file-btn">+ Add Images / Videos</button>
@@ -1512,7 +1524,7 @@
           stickySection: 'STICKY',
           emptySticky: 'No sticky threads yet',
           publicSection: 'PUBLIC',
-          emptyPublic: 'No public listings yet',
+          emptyPublic: 'No public threads yet',
           byPrefix: 'by',
           infoSection: 'INFORMATION',
           commentsError: 'Comments could not be loaded at this time. Please try refreshing the page or check your connection.',
@@ -1894,8 +1906,8 @@
             const fid = escapeHtml(thread.firestoreId);
             html += `
               <div class="owner-detail-actions">
-                <button type="button" class="owner-edit-btn" onclick="window.ForumUI && window.ForumUI.openEditListing && window.ForumUI.openEditListing('${fid}')">Edit Listing</button>
-                <button type="button" class="admin-delete-btn" onclick="window.ForumUI && window.ForumUI.deletePublicListing && window.ForumUI.deletePublicListing('${fid}')">Delete Listing</button>
+                <button type="button" class="owner-edit-btn" onclick="window.ForumUI && window.ForumUI.openEditListing && window.ForumUI.openEditListing('${fid}')">Edit Thread</button>
+                <button type="button" class="admin-delete-btn" onclick="window.ForumUI && window.ForumUI.deletePublicListing && window.ForumUI.deletePublicListing('${fid}')">Delete Thread</button>
               </div>
             `;
           }
@@ -2174,6 +2186,7 @@
         const isInstagram = !isTikTok && rawCategory === 'instagram';
         const isEpicGames = !isTikTok && !isInstagram && (rawCategory === 'epicgames' || rawCategory === 'fortnite');
         const isDiscord = !isTikTok && !isInstagram && !isEpicGames && rawCategory === 'discord';
+        const isGeneral = rawCategory === 'general';
 
         const submittedAtMs = Number(item.submittedAt) || Date.now();
         const dateStr = new Date(submittedAtMs).toLocaleDateString('en-US');
@@ -2208,7 +2221,8 @@
 
         const rawTitle = typeof item.title === 'string' && item.title.trim() ? item.title.trim() : (item.username || '@unknown');
         let title = rawTitle;
-        if (tradeType === 'selling') {
+        if (isGeneral) title = rawTitle;
+        else if (tradeType === 'selling') {
           if (isTikTok) title = `TikTok Accounts - ${rawTitle}`;
           else if (isInstagram) title = `Instagram Accounts - ${rawTitle}`;
           else if (isDiscord) title = `Discord Accounts - ${rawTitle}`;
@@ -2246,7 +2260,14 @@
 
         const contactVal = item.contactValue || item.contact || '';
         const formattedPrice = item.price ? formatDollarAmount(item.price) : '';
-        const bodyContentHtml = tradeType === 'buying'
+        const bodyContentHtml = isGeneral
+          ? `
+            <div class="post-clean-stack">
+              ${extraDetailsText ? `<div class="post-clean-line">${escapeHtml(extraDetailsText)}</div>` : ''}
+            </div>
+            ${mediaHtml}
+          `
+          : tradeType === 'buying'
           ? `
             <div class="post-clean-stack">
               <div class="post-clean-line">${escapeHtml(extraDetailsText || rawTitle)}</div>
@@ -3032,7 +3053,7 @@
         await setDoc(doc(db, "users", auth.currentUser.uid), nextProfile, { merge: true });
         currentProfile = { ...currentProfile, ...nextProfile };
         window.ForumUI.liveProfile = currentProfile;
-        // Keep the author snapshot on every public listing in sync with the canonical profile.
+        // Keep the author snapshot on every public thread in sync with the canonical profile.
         // Each update is owner-scoped; the live Firestore listener refreshes all visitors.
         try {
           const ownedListings = await getDocs(query(collection(db, "public_listings"), where("ownerUid", "==", auth.currentUser.uid)));
@@ -3120,6 +3141,8 @@
     const sellingExtrasGroup = document.getElementById("selling-extras-group");
     const postDetailsLabel = document.getElementById("post-details-label");
     const postCategory = document.getElementById("post-category");
+    const postTradePicker = document.getElementById("post-trade-picker");
+    const postContactGroup = document.getElementById("post-contact-group");
     const postTitle = document.getElementById("post-title");
     const postPrice = document.getElementById("post-price");
     const postContact = document.getElementById("post-contact");
@@ -3152,13 +3175,32 @@
 
     populateEffectSelect(postAuthorEffect);
 
+    function syncPostCategoryUI() {
+      const isGeneral = (postCategory?.value || "").toLowerCase() === "general";
+      if (postTradePicker) postTradePicker.style.display = isGeneral ? "none" : "flex";
+      if (sellingFieldsGroup) sellingFieldsGroup.style.display = "flex";
+      if (sellingPriceGroup) sellingPriceGroup.style.display = isGeneral ? "none" : sellingPriceGroup.style.display;
+      if (sellingExtrasGroup) sellingExtrasGroup.style.display = isGeneral ? "none" : sellingExtrasGroup.style.display;
+      if (postContactGroup) postContactGroup.style.display = isGeneral ? "none" : "flex";
+      if (postDetailsLabel) postDetailsLabel.textContent = isGeneral ? "Body" : ((postTradeTypeInput?.value || "selling") === "buying" ? "What are you looking for? (Freeform)" : "Extra Details");
+      if (postDetails) {
+        postDetails.placeholder = isGeneral ? "Write your thread here..." : ((postTradeTypeInput?.value || "selling") === "buying" ? "Type anything you're looking for, budget, specs..." : "Write full details here...");
+        postDetails.required = isGeneral;
+      }
+      if (postContact) postContact.required = !isGeneral && (postTradeTypeInput?.value || "selling") === "buying";
+    }
+    postCategory?.addEventListener("change", () => { syncTradeTypeUI(); syncPostCategoryUI(); });
+
     function syncTradeTypeUI() {
+      const isGeneral = (postCategory?.value || "").toLowerCase() === "general";
       const isBuying = (postTradeTypeInput?.value || "selling") === "buying";
       tradeTypeSellingBtn?.classList.toggle("is-active--selling", !isBuying);
       tradeTypeBuyingBtn?.classList.toggle("is-active--buying", isBuying);
-      if (sellingFieldsGroup) sellingFieldsGroup.style.display = isBuying ? "none" : "flex";
-      if (sellingPriceGroup) sellingPriceGroup.style.display = isBuying ? "none" : "flex";
-      if (sellingExtrasGroup) sellingExtrasGroup.style.display = isBuying ? "none" : "flex";
+      if (sellingFieldsGroup) sellingFieldsGroup.style.display = "flex";
+      if (sellingPriceGroup) sellingPriceGroup.style.display = (isGeneral || isBuying) ? "none" : "flex";
+      if (sellingExtrasGroup) sellingExtrasGroup.style.display = (isGeneral || isBuying) ? "none" : "flex";
+      if (postTradePicker) postTradePicker.style.display = isGeneral ? "none" : "flex";
+      if (postContactGroup) postContactGroup.style.display = isGeneral ? "none" : "flex";
       if (postDetailsLabel) postDetailsLabel.textContent = isBuying ? "What are you looking for? (Freeform)" : "Extra Details";
       if (postDetails) postDetails.placeholder = isBuying ? "Type anything you're looking for, budget, specs..." : "Write full details here...";
     }
@@ -3344,9 +3386,10 @@
       if (postAsGuestCheckbox) postAsGuestCheckbox.checked = false;
       if (postTradeTypeInput) postTradeTypeInput.value = "selling";
       syncTradeTypeUI();
-      if (postHeading) postHeading.textContent = "New Public Post";
+      syncPostCategoryUI();
+      if (postHeading) postHeading.textContent = "Create Thread";
       if (postSubmitBtn) postSubmitBtn.textContent = "Publish";
-      if (postCategory) postCategory.value = "telegram";
+      if (postCategory) postCategory.value = "general";
       if (postTitle) postTitle.value = "";
       if (postPrice) postPrice.value = "";
       if (postContact) postContact.value = "";
@@ -3379,7 +3422,8 @@
       if (postAsGuestCheckbox) postAsGuestCheckbox.checked = Boolean(item.isGuest);
       if (postTradeTypeInput) postTradeTypeInput.value = item.tradeType === "buying" ? "buying" : "selling";
       syncTradeTypeUI();
-      if (postHeading) postHeading.textContent = "Edit Public Post";
+      syncPostCategoryUI();
+      if (postHeading) postHeading.textContent = "Edit Thread";
       if (postSubmitBtn) postSubmitBtn.textContent = "Save Changes";
       if (postCategory) postCategory.value = item.category || "telegram";
       if (postTitle) postTitle.value = item.title || item.username || "";
@@ -3430,8 +3474,10 @@
       if (extraUrl && screenshots.length < 9) screenshots.push(extraUrl);
       const editId = (postEditId?.value || "").trim();
       const isGuest = Boolean(postAsGuestCheckbox?.checked);
-      const tradeType = (postTradeTypeInput?.value || "selling") === "buying" ? "buying" : "selling";
-      const extraBoxes = tradeType === "buying"
+      const category = (postCategory?.value || "general").toLowerCase();
+      const isGeneral = category === "general";
+      const tradeType = isGeneral ? "general" : ((postTradeTypeInput?.value || "selling") === "buying" ? "buying" : "selling");
+      const extraBoxes = (tradeType === "buying" || isGeneral)
         ? []
         : postExtraBoxes.map((b) => ({ label: String(b.label || "").trim().slice(0, 40), value: String(b.value || "").trim().slice(0, 1000) })).filter((b) => b.label || b.value);
       const acctId = currentProfile.accountId || `ACC-${auth.currentUser.uid.slice(0, 8).toUpperCase()}`;
@@ -3444,10 +3490,10 @@
       const payload = {
         tradeType,
         isGuest,
-        category: postCategory?.value || "telegram",
+        category,
         title: (postTitle?.value || "").trim().slice(0, 120),
-        price: tradeType === "buying" ? "" : formattedPrice,
-        contactValue: (postContact?.value || "").trim().slice(0, 80),
+        price: (tradeType === "buying" || isGeneral) ? "" : formattedPrice,
+        contactValue: isGeneral ? "" : (postContact?.value || "").trim().slice(0, 80),
         additionalDetails: (postDetails?.value || "").trim().slice(0, 4000),
         extraBoxes,
         screenshots,
@@ -3607,7 +3653,7 @@
         latestDocs.push({ ...snap.data(), id: snap.id, firestoreId: snap.id });
       });
       rebuildPublicListings();
-    }, (err) => console.error("Failed to load public listings:", err));
+    }, (err) => console.error("Failed to load public threads:", err));
   </script>
 
   <script>
