@@ -1045,6 +1045,16 @@
       .thread-avatar { width: 27px; height: 27px; }
     }
 
+    .member-profile-card { max-width:420px; position:relative; }
+    .member-profile-banner { height:132px; background:#292929 center/cover no-repeat; border-bottom:1px solid var(--border-subtle); }
+    .member-profile-content { padding:0 20px 20px; text-align:center; }
+    .member-profile-avatar { width:76px;height:76px;object-fit:cover;border:3px solid #202020;background:#2b313a;margin-top:-38px;position:relative; }
+    .member-profile-name { font-size:18px;font-weight:800;margin-top:10px;overflow-wrap:anywhere; }
+    .member-profile-bio { color:var(--text-secondary);font-size:12px;line-height:1.55;margin:8px auto;white-space:pre-wrap;overflow-wrap:anywhere; }
+    .member-profile-counts,.member-profile-actions { display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--text-muted); }
+    .member-profile-actions { gap:8px; }
+    .post-sidebar__name[data-profile-uid], .thread-row [data-profile-uid] { cursor:pointer; }
+    .post-sidebar__name[data-profile-uid]:hover, .thread-row [data-profile-uid]:hover { text-decoration:underline; }
     /* Final responsive polish: preserve right-aligned actions and prevent badge overflow. */
     .lang-bar { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; gap:12px; }
     .lang-bar__right { margin-left:auto; justify-content:flex-end; min-width:0; }
@@ -1294,6 +1304,13 @@
           <div class="upload-dropzone__meta" id="profile-file-meta">Drop an image here or click to choose (PNG, JPG, WEBP, GIF)</div>
         </div>
 
+        <label class="field-label" for="profile-banner-url">Profile Banner (HTTPS URL or upload)</label>
+        <input id="profile-banner-url" type="url" class="admin-input" placeholder="https://..." />
+        <div class="upload-dropzone" id="profile-banner-dropzone">
+          <input id="profile-banner-file" type="file" accept="image/*" style="display:none;" />
+          <button type="button" id="profile-banner-upload-trigger" class="custom-file-btn">Upload Banner</button>
+          <div class="upload-dropzone__meta" id="profile-banner-meta">Add a wide image to the top of your profile card</div>
+        </div>
         <div style="font-size:11px;color:#888;line-height:1.5;">Your profile changes are saved to your signed-in account and will be restored on your next visit.</div>
         <label class="field-label" for="profile-bio">Profile Bio</label>
         <textarea id="profile-bio" class="admin-input profile-bio-editor" maxlength="120" rows="5" placeholder="A short profile description (120 characters max)"></textarea>
@@ -1330,6 +1347,23 @@
     </form>
   </div>
 
+  <div id="member-profile-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Member profile">
+    <div class="admin-modal-card member-profile-card">
+      <div class="member-profile-banner" id="member-profile-banner"></div>
+      <div class="member-profile-content">
+        <img id="member-profile-avatar" class="member-profile-avatar" src="" alt="Profile avatar" />
+        <div id="member-profile-name" class="member-profile-name">Member</div>
+        <div id="member-profile-bio" class="member-profile-bio"></div>
+        <div class="member-profile-counts"><span><strong id="member-profile-followers">0</strong> followers</span><span><strong id="member-profile-following">0</strong> following</span></div>
+        <div class="member-profile-actions">
+          <button type="button" id="member-follow-btn" class="dashboard-link-btn">Follow</button>
+          <button type="button" id="member-ignore-btn" class="lang-switch-btn">Ignore</button>
+          <button type="button" id="member-profile-close" class="lang-switch-btn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Create / Edit Post Modal -->
   <div id="post-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="post-modal-heading">
     <form id="post-form" class="admin-modal-card">
@@ -1355,12 +1389,7 @@
         <div id="selling-fields-group" style="display:flex;flex-direction:column;gap:13px;">
           <label class="field-label" for="post-category">Category</label>
           <select id="post-category" class="admin-input">
-            <option value="general">General</option>
-            <option value="telegram">Telegram</option>
-            <option value="discord">Discord</option>
-            <option value="tiktok">TikTok</option>
-            <option value="instagram">Instagram</option>
-            <option value="epicgames">Epic Games / Fortnite</option>
+            <option value="general">General Discussion</option>
           </select>
         </div>
 
@@ -1842,7 +1871,8 @@
         const safeColor = (!thread?.isGuest && cls === 'author-name') ? sanitizeHexColor(thread.authorColor) : '';
         const styleAttr = safeColor ? ` style="color:${safeColor};"` : '';
         if (!thread?.isGuest && thread.glowGreenBlackLightning) return `<span class="${cls}"${styleAttr}>${LIGHTNING_SVG}${safeAuthor}${LIGHTNING_SVG}</span>`;
-        return `<span class="${cls}"${styleAttr}>${safeAuthor}</span>`;
+        const uidAttr = (!thread?.isGuest && thread?.ownerUid) ? ` data-profile-uid="${escapeHtml(thread.ownerUid)}"` : '';
+        return `<span class="${cls}"${styleAttr}${uidAttr}>${safeAuthor}</span>`;
       }
 
       function getEffectiveBadges(thread) {
@@ -2314,7 +2344,7 @@
           : `
             <div class="post-clean-stack">
               ${formattedPrice ? `<div class="nitro-price">${escapeHtml(formattedPrice)}</div>` : ''}
-              <div class="post-clean-sub">Category: ${escapeHtml(item.category || 'telegram')}</div>
+              <div class="post-clean-sub">Category: General Discussion</div>
               ${contactVal ? `<div class="post-clean-sub">Contact: ${escapeHtml(contactVal)}</div>` : ''}
               ${extraDetailsText ? `<div class="post-clean-line">${escapeHtml(extraDetailsText)}</div>` : ''}
             </div>
@@ -2351,7 +2381,7 @@
             <div class="post-forum-layout">
               <aside class="post-sidebar">
                 <img class="post-sidebar__avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
-                <div class="post-sidebar__name ${escapeHtml(authorClass)}"${authorStyle}>${escapeHtml(authorName)}</div>
+                <div class="post-sidebar__name ${escapeHtml(authorClass)}"${authorStyle} ${!isGuest && ownerUid !== 'guest' ? `data-profile-uid="${escapeHtml(ownerUid)}"` : ''}>${escapeHtml(authorName)}</div>
                 ${badgesHtml ? `<div class="prestige-badge-strip">${badgesHtml}</div>` : ''}
                 <div class="post-sidebar__meta">
                   <div class="post-sidebar__row"><span>Joined</span><strong>${escapeHtml(joinedLabel)}</strong></div>
@@ -3018,7 +3048,6 @@
           const joinedAt = new Date().toLocaleDateString("en-US");
           const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId);
           const signupDisplayName = email.split("@")[0].slice(0, 32);
-          await claimUsernameForUser(cred.user.uid, "", signupDisplayName);
           await setDoc(doc(db, "users", cred.user.uid), {
             displayName: signupDisplayName, usernameKey: usernameClaimId(signupDisplayName),
             email, accountId: acctId, joinedAt, avatarUrl: "", effect: "none", color: "",
@@ -3041,6 +3070,11 @@
     const profileName = document.getElementById("profile-name");
     const profileBio = document.getElementById("profile-bio");
     const profileAvatarUrl = document.getElementById("profile-avatar-url");
+    const profileBannerUrl = document.getElementById("profile-banner-url");
+    const profileBannerFile = document.getElementById("profile-banner-file");
+    const profileBannerTrigger = document.getElementById("profile-banner-upload-trigger");
+    const profileBannerMeta = document.getElementById("profile-banner-meta");
+    let profileUploadedBannerData = "";
     const profileAvatarFile = document.getElementById("profile-avatar-file");
     const profileUploadTrigger = document.getElementById("profile-upload-trigger");
     const profileRemovePfpBtn = document.getElementById("profile-remove-pfp-btn");
@@ -3192,6 +3226,10 @@
       if (profileName) profileName.value = currentProfile.displayName || "";
       if (profileBio) profileBio.value = currentProfile.bio || "";
       if (profileAvatarUrl) profileAvatarUrl.value = sanitizeUrl(currentProfile.avatarUrl) || "";
+      profileUploadedBannerData = String(currentProfile.bannerUrl || "").startsWith("data:") ? currentProfile.bannerUrl : "";
+      if (profileBannerUrl) profileBannerUrl.value = sanitizeUrl(currentProfile.bannerUrl) || "";
+      if (profileBannerFile) profileBannerFile.value = "";
+      if (profileBannerMeta) profileBannerMeta.textContent = profileUploadedBannerData ? "Saved banner loaded" : "Add a wide image to the top of your profile card";
       if (profileAvatarFile) profileAvatarFile.value = "";
       if (profileFileMeta) profileFileMeta.textContent = profileUploadedAvatarData ? "Uploaded PFP loaded (ready to save)" : "Drop an image here or click to choose (PNG, JPG, WEBP, GIF)";
       if (profileEffect) profileEffect.value = sanitizeEffect(currentProfile.effect);
@@ -3211,6 +3249,17 @@
     profileCancelBtn?.addEventListener("click", () => profileModal?.classList.remove("is-open"));
     profileModal?.addEventListener("click", (e) => { if (e.target === profileModal) profileModal.classList.remove("is-open"); });
     signoutBtn?.addEventListener("click", async () => { await signOut(auth); profileModal?.classList.remove("is-open"); });
+
+    profileBannerTrigger?.addEventListener("click", () => profileBannerFile?.click());
+    profileBannerFile?.addEventListener("change", async () => {
+      const file = profileBannerFile.files?.[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      profileUploadedBannerData = await fileToCompressedDataUrl(file, 1200, 360, 0.78);
+      if (profileBannerUrl) profileBannerUrl.value = "";
+      if (profileBannerMeta) profileBannerMeta.textContent = `${file.name} (ready to save)`;
+      scheduleProfileAutosave();
+    });
+    profileBannerUrl?.addEventListener("input", () => { if (profileBannerUrl.value.trim()) profileUploadedBannerData = ""; });
 
     let profileAutosaveTimer = null;
     let profileSaveInFlight = false;
@@ -3247,23 +3296,13 @@
       const equippedBadges = selectedBadgesDraft.filter((id) => unlocked.includes(id));
       const requestedDisplayName = (profileName?.value || "").trim().slice(0, 32) || "Member";
       const oldDisplayName = String(currentProfile.displayName || "Member");
-      const changingUsername = normalizedUsername(requestedDisplayName) !== normalizedUsername(oldDisplayName);
-      if (changingUsername) {
-        const confirmationKey = `${auth.currentUser.uid}:${normalizedUsername(requestedDisplayName)}`;
-        if (window.__illicitUsernameChangeConfirmation !== confirmationKey) {
-          window.__illicitUsernameChangeConfirmation = confirmationKey;
-          if (profileError) profileError.textContent = "This username will become available for anyone to claim after change. Are you sure you want to do this? If you are sure, please try again.";
-          return false;
-        }
-      } else {
-        window.__illicitUsernameChangeConfirmation = "";
-      }
       const nextProfile = {
         displayName: requestedDisplayName,
         usernameKey: usernameClaimId(requestedDisplayName),
         bio: (profileBio?.value || "").trim().slice(0, 120),
         email: auth.currentUser.email || "",
         accountId: acctId, joinedAt, avatarUrl: avatar,
+        bannerUrl: profileUploadedBannerData || sanitizeUrl(profileBannerUrl?.value || ""),
         effect: sanitizeEffect(profileEffect?.value),
         color: sanitizeHex(profileColorHex?.value || ""),
         equippedBadges,
@@ -3273,9 +3312,13 @@
       if (saveButton) { saveButton.disabled = true; saveButton.textContent = "Saving…"; }
       if (profileError) profileError.textContent = "";
       try {
-        await claimUsernameForUser(auth.currentUser.uid, oldDisplayName, nextProfile.displayName);
         await setDoc(doc(db, "users", auth.currentUser.uid), nextProfile, { merge: true });
-        window.__illicitUsernameChangeConfirmation = "";
+        await setDoc(doc(db, "public_profiles", auth.currentUser.uid), {
+          uid: auth.currentUser.uid, displayName: nextProfile.displayName, avatarUrl: nextProfile.avatarUrl,
+          bannerUrl: nextProfile.bannerUrl, bio: nextProfile.bio, accountId: nextProfile.accountId,
+          joinedAt: nextProfile.joinedAt, effect: nextProfile.effect, color: nextProfile.color,
+          equippedBadges: nextProfile.equippedBadges, updatedAt: serverTimestamp()
+        }, { merge: true });
         currentProfile = { ...currentProfile, ...nextProfile };
         window.ForumUI.liveProfile = currentProfile;
         // Keep the author snapshot on every public thread in sync with the canonical profile.
@@ -3285,6 +3328,7 @@
           const profilePatch = {
             authorName: currentProfile.displayName || "Member",
             authorAvatar: currentProfile.avatarUrl || "",
+            authorBanner: currentProfile.bannerUrl || "",
             authorEffect: sanitizeEffect(currentProfile.effect),
             authorColor: sanitizeHex(currentProfile.color),
             authorAccountId: currentProfile.accountId || acctId,
@@ -3800,7 +3844,7 @@
       if (!window.ForumUI || !window.addPublicListingItem) return;
       window.ForumUI.clearThreads();
       const uniqueDocsByIdentity = new Map();
-      latestDocs.forEach((item) => {
+      latestDocs.filter((item) => !item.ownerUid || !ignoredUserIds.has(item.ownerUid)).forEach((item) => {
         const normalized = (value) => String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
         const media = Array.isArray(item.screenshots) ? item.screenshots.map(normalized).join('|') : normalized(item.screenshot);
         const fingerprint = [
@@ -3831,6 +3875,74 @@
       window.ForumUI.renderAll();
     }
 
+    const memberProfileModal = document.getElementById("member-profile-modal");
+    const memberProfileBanner = document.getElementById("member-profile-banner");
+    const memberProfileAvatar = document.getElementById("member-profile-avatar");
+    const memberProfileName = document.getElementById("member-profile-name");
+    const memberProfileBio = document.getElementById("member-profile-bio");
+    const memberProfileFollowers = document.getElementById("member-profile-followers");
+    const memberProfileFollowing = document.getElementById("member-profile-following");
+    const memberFollowBtn = document.getElementById("member-follow-btn");
+    const memberIgnoreBtn = document.getElementById("member-ignore-btn");
+    let viewedProfileUid = "";
+    const ignoredUserIds = new Set();
+
+    async function openMemberProfile(uid) {
+      if (!uid || uid === "guest" || !auth.currentUser) return;
+      viewedProfileUid = uid;
+      try {
+        const snap = await getDoc(doc(db, "public_profiles", uid));
+        if (!snap.exists()) return;
+        const profile = snap.data();
+        const [followingSnap, reverseSnap, followersSnap, followingCountSnap] = await Promise.all([
+          getDoc(doc(db, "user_follows", `${auth.currentUser.uid}_${uid}`)),
+          getDoc(doc(db, "user_follows", `${uid}_${auth.currentUser.uid}`)),
+          getDocs(query(collection(db, "user_follows"), where("followedUid", "==", uid))),
+          getDocs(query(collection(db, "user_follows"), where("followerUid", "==", uid)))
+        ]);
+        memberProfileBanner.style.backgroundImage = profile.bannerUrl ? `url("${String(profile.bannerUrl).replace(/["\\\\]/g, "")}")` : "";
+        memberProfileAvatar.src = sanitizeImageSrc(profile.avatarUrl || "") || FALLBACK_AVATAR;
+        memberProfileName.textContent = profile.displayName || "Member";
+        memberProfileBio.textContent = profile.bio || "";
+        memberProfileFollowers.textContent = String(followersSnap.size);
+        memberProfileFollowing.textContent = String(followingCountSnap.size);
+        const isFollowing = followingSnap.exists();
+        memberFollowBtn.textContent = uid === auth.currentUser.uid ? "Your Profile" : (isFollowing ? "Following" : (reverseSnap.exists() ? "Follow Back" : "Follow"));
+        memberFollowBtn.disabled = uid === auth.currentUser.uid;
+        memberIgnoreBtn.style.display = uid === auth.currentUser.uid ? "none" : "";
+        memberIgnoreBtn.textContent = ignoredUserIds.has(uid) ? "Unignore" : "Ignore";
+        memberProfileModal.classList.add("is-open");
+      } catch (err) { console.warn("Could not open member profile:", err); }
+    }
+    memberProfileModal?.addEventListener("click", (e) => { if (e.target === memberProfileModal) memberProfileModal.classList.remove("is-open"); });
+    document.getElementById("member-profile-close")?.addEventListener("click", () => memberProfileModal?.classList.remove("is-open"));
+    document.addEventListener("click", (e) => {
+      const author = e.target.closest("[data-profile-uid]");
+      if (!author) return;
+      e.preventDefault(); e.stopPropagation();
+      openMemberProfile(author.dataset.profileUid);
+    }, true);
+    memberFollowBtn?.addEventListener("click", async () => {
+      const viewer = auth.currentUser;
+      const target = viewedProfileUid;
+      if (!viewer || !target || viewer.uid === target) return;
+      const followRef = doc(db, "user_follows", `${viewer.uid}_${target}`);
+      const followSnap = await getDoc(followRef);
+      if (followSnap.exists()) await deleteDoc(followRef);
+      else await setDoc(followRef, { followerUid: viewer.uid, followedUid: target, createdAt: serverTimestamp() });
+      await openMemberProfile(target);
+    });
+    memberIgnoreBtn?.addEventListener("click", async () => {
+      const viewer = auth.currentUser;
+      const target = viewedProfileUid;
+      if (!viewer || !target || viewer.uid === target) return;
+      const ignoreRef = doc(db, "users", viewer.uid, "ignored", target);
+      if (ignoredUserIds.has(target)) { await deleteDoc(ignoreRef); ignoredUserIds.delete(target); }
+      else { await setDoc(ignoreRef, { uid: target, createdAt: serverTimestamp() }); ignoredUserIds.add(target); }
+      memberProfileModal?.classList.remove("is-open");
+      rebuildPublicListings();
+    });
+
     watchCommentNotice();
     onAuthStateChanged(auth, async (user) => {
       const signedIn = Boolean(user);
@@ -3841,17 +3953,38 @@
       if (user) {
         const acctId = `ACC-${user.uid.slice(0, 8).toUpperCase()}`;
         const joinedFallback = user.metadata?.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString("en-US") : new Date().toLocaleDateString("en-US");
-        currentProfile = { displayName: user.email?.split("@")[0] || "Member", email: user.email || "", accountId: acctId, joinedAt: joinedFallback, avatarUrl: "", bio: "", effect: "none", color: "", equippedBadges: [] };
+        currentProfile = { displayName: user.email?.split("@")[0] || "Member", email: user.email || "", accountId: acctId, joinedAt: joinedFallback, avatarUrl: "", bannerUrl: "", bio: "", effect: "none", color: "", equippedBadges: [] };
+        ignoredUserIds.clear();
+        try {
+          const ignoredSnap = await getDocs(collection(db, "users", user.uid, "ignored"));
+          ignoredSnap.forEach((d) => ignoredUserIds.add(d.id));
+        } catch (ignoreErr) { console.warn("Could not load ignored users:", ignoreErr); }
         try {
           const snap = await getDoc(doc(db, "users", user.uid));
           if (snap.exists()) {
             currentProfile = { ...currentProfile, ...snap.data(), accountId: snap.data().accountId || acctId, joinedAt: snap.data().joinedAt || joinedFallback };
-            await claimUsernameForUser(user.uid, "", currentProfile.displayName || "Member");
+
           } else {
-            await claimUsernameForUser(user.uid, "", currentProfile.displayName);
+            await setDoc(doc(db, "public_profiles", user.uid), {
+              uid: user.uid, displayName: currentProfile.displayName, avatarUrl: currentProfile.avatarUrl || "",
+              bannerUrl: currentProfile.bannerUrl || "", bio: currentProfile.bio || "",
+              accountId: currentProfile.accountId, joinedAt: currentProfile.joinedAt,
+              effect: currentProfile.effect || "none", color: currentProfile.color || "",
+              equippedBadges: currentProfile.equippedBadges || [], updatedAt: serverTimestamp()
+            }, { merge: true });
             await setDoc(doc(db, "users", user.uid), { ...currentProfile, usernameKey: usernameClaimId(currentProfile.displayName), updatedAt: serverTimestamp() }, { merge: true });
           }
         } catch (_) {}
+        try {
+          await setDoc(doc(db, "public_profiles", user.uid), {
+            uid: user.uid, displayName: currentProfile.displayName || "Member",
+            avatarUrl: currentProfile.avatarUrl || "", bannerUrl: currentProfile.bannerUrl || "",
+            bio: currentProfile.bio || "", accountId: currentProfile.accountId || acctId,
+            joinedAt: currentProfile.joinedAt || joinedFallback, effect: currentProfile.effect || "none",
+            color: currentProfile.color || "", equippedBadges: currentProfile.equippedBadges || [],
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (publicProfileError) { console.warn("Could not publish profile:", publicProfileError); }
         const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile);
         if (!Array.isArray(currentProfile.equippedBadges)) {
           currentProfile.equippedBadges = [...unlocked];
@@ -3865,7 +3998,8 @@
         refreshPinPermissionUI();
         if (accountBadge) accountBadge.textContent = currentProfile.displayName;
       } else {
-        currentProfile = { displayName: "", avatarUrl: "", bio: "", effect: "none", color: "", accountId: "", joinedAt: "", equippedBadges: [] };
+        ignoredUserIds.clear();
+        currentProfile = { displayName: "", avatarUrl: "", bannerUrl: "", bio: "", effect: "none", color: "", accountId: "", joinedAt: "", equippedBadges: [] };
         window.ForumUI.liveProfile = null;
         window.ForumUI.isAdmin = isCurrentUserAdmin;
         if (usersTabBtn) usersTabBtn.style.display = "none";
