@@ -746,7 +746,9 @@
     .comment-avatar { width:34px; height:34px; flex:0 0 34px; object-fit:cover; background:#303030; border:1px solid #414141; }
     .comment-main { flex:1; min-width:0; }
     .comment-top { display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px; margin-bottom:5px; }
-    .comment-author { color:#f3f4f6; font-size:11.5px; font-weight:800; }
+    .comment-author { font-size:11.5px; font-weight:800; }
+    .comment-author:not(.author-glow-pink):not(.author-glow-red-black):not(.author-glow-ice):not([class*="fx-"]) { color:#f3f4f6; }
+    .comment-author.fx-grad { color:transparent !important; -webkit-text-fill-color:transparent; background-clip:text; -webkit-background-clip:text; }
     [data-profile-uid] { cursor:pointer; }
     [data-profile-uid]:hover { filter:brightness(1.18); text-decoration:underline; text-underline-offset:3px; }
     .comment-time { color:#777; font-size:10px; }
@@ -2675,6 +2677,28 @@
       if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(t) && t.length < 350000) return t;
       return "";
     }
+
+    // Older comments may not contain an avatar snapshot. Resolve it from the
+    // author's public profile so existing comments display the current avatar.
+    async function hydrateMissingCommentAvatars(container) {
+      if (!container) return;
+      const images = Array.from(container.querySelectorAll('img[data-avatar-uid]'));
+      const missing = [...new Set(images.filter((img) => !img.dataset.avatarLoaded).map((img) => img.dataset.avatarUid).filter(Boolean))];
+      await Promise.all(missing.map(async (uid) => {
+        try {
+          const profileSnap = await getDoc(doc(db, 'public_profiles', uid));
+          const avatar = profileSnap.exists() ? sanitizeImageSrc(profileSnap.data().avatarUrl || '') : '';
+          images.filter((img) => img.dataset.avatarUid === uid).forEach((img) => {
+            if (avatar) img.src = avatar;
+            img.dataset.avatarLoaded = 'true';
+          });
+        } catch (error) {
+          images.filter((img) => img.dataset.avatarUid === uid).forEach((img) => { img.dataset.avatarLoaded = 'true'; });
+          console.warn('Could not load comment author avatar:', error);
+        }
+      }));
+    }
+
     function sanitizeMediaSrc(v) {
       if (typeof v !== "string") return "";
       const t = v.trim();
@@ -2833,12 +2857,13 @@
         const authorClass = window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:item.authorName, authorEffect:item.authorEffect || 'none', authorColor:item.authorColor || '' }) : 'comment-author';
         const authorStyle = (!item.authorEffect || item.authorEffect === 'none') && item.authorColor ? ` style="color:${escapeHtml(item.authorColor)}"` : '';
         return `<article class="comment-card" data-comment-id="${escapeHtml(item.id)}">
-          <img class="comment-avatar" src="${escapeHtml(avatar)}" alt="" loading="lazy" onerror="this.style.opacity='.35'">
+          <img class="comment-avatar" src="${escapeHtml(avatar)}" alt="" loading="lazy"${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}"` : ''} onerror="this.style.opacity='.35'">
           <div class="comment-main"><div class="comment-top"><span class="comment-author ${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ''}>${author}</span>${badges}<span class="comment-time">${escapeHtml(commentDate(item.createdAt))}${edited}</span></div>
           <div class="comment-body">${textValue}</div>
           ${canManage ? `<div class="comment-actions"><button class="comment-action" type="button" data-comment-edit="${escapeHtml(item.id)}">Edit</button><button class="comment-action danger" type="button" data-comment-delete="${escapeHtml(item.id)}">Delete</button></div>` : ''}</div>
         </article>`;
       }).join('');
+      hydrateMissingCommentAvatars(list);
       list.querySelectorAll('[data-comment-edit]').forEach((button) => button.addEventListener('click', () => {
         const item = docs.find((entry) => entry.id === button.dataset.commentEdit);
         const card = button.closest('.comment-card');
@@ -3962,11 +3987,12 @@
           const avatar = sanitizeImageSrc(c.authorAvatar || "") || FALLBACK_AVATAR;
           const canDelete = auth.currentUser && (auth.currentUser.uid === c.ownerUid || auth.currentUser.uid === uid || isCurrentUserAdmin());
           const authorUid = c.ownerUid && c.ownerUid !== "guest" ? c.ownerUid : "";
-          const authorClass = window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:c.authorName, authorEffect:c.authorEffect || "none", authorColor:c.authorColor || "" }) : "";
+          const authorClass = `comment-author ${window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:c.authorName, authorEffect:c.authorEffect || "none", authorColor:c.authorColor || "" }) : ""}`.trim();
           const authorStyle = (!c.authorEffect || c.authorEffect === "none") && c.authorColor ? ` style="color:${escapeHtml(c.authorColor)}"` : "";
           const badges = Array.isArray(c.authorBadges) && window.ForumUI?.renderPrestigeBadgesHtml ? window.ForumUI.renderPrestigeBadgesHtml(c.authorBadges) : "";
-          return `<article class="member-profile-comment" data-profile-comment="${escapeHtml(commentDoc.id)}"><img src="${escapeHtml(avatar)}" alt=""><div class="member-profile-comment-main"><div class="member-profile-comment-head"><span class="${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ""}>${escapeHtml(c.authorName || "Member")}</span>${badges}<span class="member-profile-comment-time">${escapeHtml(profileCommentDate(c.createdAt))}</span></div><div class="member-profile-comment-text">${escapeHtml(c.text || "")}</div>${canDelete ? `<button type="button" class="member-profile-comment-delete" data-delete-profile-comment="${escapeHtml(commentDoc.id)}">Delete</button>` : ""}</div></article>`;
+          return `<article class="member-profile-comment" data-profile-comment="${escapeHtml(commentDoc.id)}"><img src="${escapeHtml(avatar)}" alt=""${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}"` : ''}><div class="member-profile-comment-main"><div class="member-profile-comment-head"><span class="${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ""}>${escapeHtml(c.authorName || "Member")}</span>${badges}<span class="member-profile-comment-time">${escapeHtml(profileCommentDate(c.createdAt))}</span></div><div class="member-profile-comment-text">${escapeHtml(c.text || "")}</div>${canDelete ? `<button type="button" class="member-profile-comment-delete" data-delete-profile-comment="${escapeHtml(commentDoc.id)}">Delete</button>` : ""}</div></article>`;
         }).join("");
+        hydrateMissingCommentAvatars(memberProfileComments);
       } catch (err) {
         console.warn("Could not load profile guestbook:", err);
         memberProfileComments.innerHTML = '<div class="member-profile-empty">Guestbook could not load. Check your Firestore rules.</div>';
