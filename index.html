@@ -96,17 +96,6 @@
     .prestige-badge-wrap::before,
     .prestige-badge-wrap::after { display: none !important; content: none !important; }
 
-    .prestige-badge-wrap.badge-image-fallback {
-      min-height: 20px;
-      padding: 3px 7px;
-      border: 1px solid rgba(255,255,255,.22) !important;
-      background: #292929 !important;
-      color: #f4f6f9;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .04em;
-      white-space: nowrap;
-    }
     .prestige-badge-img {
       height: 16px;
       width: auto;
@@ -639,18 +628,18 @@
     .admin-error { font-size: 11.5px; color: #fb7185; min-height: 16px; padding: 0 22px; }
 
     .post-forum-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px; align-items: start; }
-    .post-sidebar { background: linear-gradient(145deg, #1b1b1b, #141414); border: 0; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,.025); }
+    .post-sidebar { background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 14px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
     .post-sidebar__name { font-size: 14.5px; line-height: 1.25; word-break: break-word; }
     .post-sidebar__avatar { width: 112px; height: 112px; object-fit: cover; border: 1px solid var(--border-hover); background: #2b313a; }
-    .post-sidebar__meta { width: 100%; border-top: 0; padding-top: 4px; display: flex; flex-direction: column; gap: 9px; font-size: 11px; text-align: left; }
+    .post-sidebar__meta { width: 100%; border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 11px; text-align: left; }
     .post-sidebar__row { display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted); }
     .post-sidebar__row strong { color: var(--text-primary); font-weight: 600; }
-    .post-main-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; background: linear-gradient(145deg, #191919, #131313); padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.025); }
-    .post-topbar-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 0 2px; border-bottom: 0; font-size: 11px; color: var(--text-muted); }
+    .post-main-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .post-topbar-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle); font-size: 11px; color: var(--text-muted); }
     .post-extra-boxes { display: flex; flex-direction: column; gap: 12px; }
-    .post-extra-box { padding: 12px 14px; background: rgba(255,255,255,.025); }
+    .post-extra-box { padding: 2px 0; }
     .post-extra-box__title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #86efac; margin-bottom: 4px; }
-    .post-extra-box__body { font-size: 13.5px; color: #d0d0d0; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+    .post-extra-box__body { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
 
     @media (max-width: 780px) {
       .post-forum-layout { grid-template-columns: 1fr; }
@@ -702,7 +691,7 @@
     }
 
     .thread-block { display: flex; flex-direction: column; }
-    .thread-block.is-entering { animation: none; }
+    .thread-block.is-entering { animation: rowEnter 420ms var(--ease-snappy) both; }
     .thread-row {
       position: relative; display: flex; align-items: stretch; width: 100%; min-height: 62px;
       background-color: var(--bg-surface); border: 1px solid var(--border-subtle);
@@ -1236,7 +1225,7 @@
         if (savedLang === 'en' || savedLang === 'ru') currentLang = savedLang;
       } catch (_) {}
 
-      const AUTHOR_NAME = 'asfjhgkl';
+      const AUTHOR_NAME = 'ACC-IJH89B3E';
       const CLAIMED_PROFILE = {
         accountId: 'ACC-IJH89B3E',
         displayName: 'asfjhgkl',
@@ -1246,9 +1235,10 @@
       };
 
       const BADGE_CATALOG = [
-        { id: 'trusted', label: 'Trusted', url: 'https://i.ibb.co/SDN3nDBJ/Ffll-LIj.png', desc: 'Elite community trust seal' },
-        { id: 'mentor', label: 'Mentor', url: 'https://i.ibb.co/x865P3kw/Mentor.gif', desc: 'Forum guide & mentor honor' },
-        { id: 'admin', label: 'Admin', url: 'https://i.ibb.co/Jwcxr6k3/Admin.gif', desc: 'Staff administration crest' }
+        { id: 'trusted', label: 'Trusted', url: './trusted-small.png', desc: 'Elite community trust seal' },
+        { id: 'mentor', label: 'Mentor', url: './mentor.gif', desc: 'Forum guide & mentor honor' },
+        { id: 'admin', label: 'Admin', url: './admin.gif', desc: 'Staff administration crest' },
+        { id: 'verified', label: 'Verified', url: './verifieduser.gif', desc: 'Verified community member' }
       ];
       const ADMIN_GRANTED_BADGES_BY_ACCOUNT = {
         'ACC-OVD4DBOP': ['trusted'],
@@ -1539,7 +1529,7 @@
         const granted = new Set(ADMIN_GRANTED_BADGES_BY_ACCOUNT[normalized] || []);
         if (Array.isArray(extraUnlocked)) {
           extraUnlocked.forEach((id) => {
-            if (id !== 'verified' && BADGE_CATALOG.some((b) => b.id === id)) granted.add(id);
+            if (BADGE_CATALOG.some((b) => b.id === id)) granted.add(id);
           });
         }
         return Array.from(granted);
@@ -1547,28 +1537,28 @@
 
       function renderPrestigeBadgesHtml(badgeIds) {
         if (!Array.isArray(badgeIds) || !badgeIds.length) return '';
-        const allowed = new Set(badgeIds.filter((id) => id !== 'verified'));
+        const allowed = new Set(badgeIds);
         return BADGE_CATALOG
           .filter((b) => allowed.has(b.id))
-          .map((b) => `<span class="prestige-badge-wrap" title="${escapeHtml(b.label)}"><img class="prestige-badge-img" src="${escapeHtml(b.url)}" alt="${escapeHtml(b.label)}" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.parentElement.classList.add('badge-image-fallback');this.parentElement.textContent=this.alt;" /></span>`)
+          .map((b) => `<span class="prestige-badge-wrap" title="${escapeHtml(b.label)}"><img class="prestige-badge-img" src="${escapeHtml(b.url)}" alt="${escapeHtml(b.label)}" loading="eager" decoding="async" /></span>`)
           .join('');
       }
 
       function renderRowBigBadgeHtml(badgeIds) {
         if (!Array.isArray(badgeIds) || !badgeIds.length) return '';
-        const filtered = badgeIds.filter((id) => id !== 'verified');
+        const filtered = badgeIds;
         if (!filtered.length) return '';
         const badge = BADGE_CATALOG.find((b) => b.id === filtered[0]);
         if (!badge) return '';
-        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.parentElement.classList.add('badge-image-fallback');this.parentElement.textContent=this.alt;" /></span>`;
+        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" loading="eager" decoding="async" /></span>`;
       }
 
       function renderCommentShowcaseBadgeHtml(badgeIds) {
-        const filtered = Array.isArray(badgeIds) ? badgeIds.filter((id) => id !== 'verified') : [];
+        const filtered = Array.isArray(badgeIds) ? badgeIds : [];
         if (!filtered.length) return '';
         const badge = BADGE_CATALOG.find((b) => b.id === filtered[0]);
         if (!badge) return '';
-        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.parentElement.classList.add('badge-image-fallback');this.parentElement.textContent=this.alt;" /></span>`;
+        return `<span class="prestige-badge-wrap" title="${escapeHtml(badge.label)}"><img class="prestige-badge-img" src="${escapeHtml(badge.url)}" alt="${escapeHtml(badge.label)}" loading="eager" decoding="async" /></span>`;
       }
 
       const EFFECT_CLASS_MAP = {
@@ -1667,7 +1657,7 @@
         return `
           <div class="post-forum-layout">
             <aside class="post-sidebar">
-              <img class="post-sidebar__avatar" src="${escapeHtml(sidebarAvatar)}" alt="${escapeHtml(sidebarName)}" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='${SIMPLE_PFP_SVG}'" />
+              <img class="post-sidebar__avatar" src="${escapeHtml(sidebarAvatar)}" alt="${escapeHtml(sidebarName)}" />
               <div class="post-sidebar__name ${escapeHtml(nameClass)}"${nameStyle}>${escapeHtml(sidebarName)}</div>
               ${badgesHtml ? `<div class="prestige-badge-strip">${badgesHtml}</div>` : ''}
               <div class="post-sidebar__meta">
@@ -1801,7 +1791,7 @@
 
         row.innerHTML = `
           <a href="${escapeHtml(targetUrl)}" ${thread.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : ''} class="thread-row__main" draggable="false">
-            <img class="thread-avatar" src="${escapeHtml(avatarSrc)}" alt="" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='${SIMPLE_PFP_SVG}'" />
+            <img class="thread-avatar" src="${escapeHtml(avatarSrc)}" alt="" onerror="this.src='${SIMPLE_PFP_SVG}'" />
             <div class="thread-content">
               <div class="thread-title-line">
                 ${prefixHtml}
@@ -2055,7 +2045,7 @@
                 return `
                   <div class="media-card" style="opacity: 1;">
                     <div class="media-frame is-revealed" onclick="event.stopPropagation(); const img=this.querySelector('img'); if(img){document.getElementById('lightbox-video').style.display='none'; document.getElementById('lightbox-img').src=img.src; document.getElementById('lightbox-img').style.display='block'; document.getElementById('custom-lightbox').classList.add('is-open');}">
-                      <img src="${escapeHtml(src)}" alt="Proof Media ${i + 1}" loading="eager" decoding="async" fetchpriority="high" />
+                      <img src="${escapeHtml(src)}" alt="Proof Media ${i + 1}" />
                     </div>
                   </div>
                 `;
@@ -2147,7 +2137,7 @@
           contentHtml: `
             <div class="post-forum-layout">
               <aside class="post-sidebar">
-                <img class="post-sidebar__avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='${SIMPLE_PFP_SVG}'" />
+                <img class="post-sidebar__avatar" src="${escapeHtml(authorAvatar)}" alt="${escapeHtml(authorName)}" />
                 <div class="post-sidebar__name ${escapeHtml(authorClass)}"${authorStyle}>${escapeHtml(authorName)}</div>
                 ${badgesHtml ? `<div class="prestige-badge-strip">${badgesHtml}</div>` : ''}
                 <div class="post-sidebar__meta">
@@ -2544,7 +2534,7 @@
         card.className = `badge-vault-card ${isUnlocked ? "is-unlocked" : "is-locked"} ${isSelected ? "is-selected" : ""}`;
         card.innerHTML = `
           <div class="badge-vault-card__top">
-            <img class="badge-vault-card__img" src="${badge.url}" alt="${badge.label}" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<span class=\"badge-image-fallback">'+this.alt+'</span>');" />
+            <img class="badge-vault-card__img" src="${badge.url}" alt="${badge.label}" />
             <span class="badge-vault-card__status ${isUnlocked ? "badge-vault-card__status--unlocked" : "badge-vault-card__status--locked"}">${isUnlocked ? (isSelected ? "Equipped" : "Unlocked") : "Locked"}</span>
           </div>
           <div style="font-size:12px;font-weight:800;color:#f4f6f9;">${badge.label}</div>
