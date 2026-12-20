@@ -1781,6 +1781,8 @@
         const t = val.trim();
         return HEX_RE.test(t) ? t : '';
       }
+      // Expose the shared color sanitizer to the Firebase module script.
+      window.sanitizeHexColor = sanitizeHexColor;
 
       function sanitizeAvatarSrc(src) {
         if (typeof src !== 'string') return SIMPLE_PFP_SVG;
@@ -2914,7 +2916,7 @@
           const signedInUser = auth.currentUser;
           const badges = signedInUser && Array.isArray(currentProfile.equippedBadges) ? currentProfile.equippedBadges.slice(0,12) : [];
           const commentRef = doc(collection(db, 'public_listings', postId, 'comments'));
-          await setDoc(commentRef, { ownerUid:signedInUser?.uid || 'guest', authorName:signedInUser ? String(currentProfile.displayName || signedInUser.email?.split('@')[0] || 'Member').slice(0,32) : 'Member', authorAvatar:signedInUser ? sanitizeImageSrc(currentProfile.avatarUrl || '') : '', authorBadges:badges, authorEffect:signedInUser ? sanitizeEffect(currentProfile.effect) : 'none', authorColor:signedInUser ? sanitizeHexColor(currentProfile.color) : '', text:value, createdAt:serverTimestamp() });
+          await setDoc(commentRef, { ownerUid:signedInUser?.uid || 'guest', authorName:signedInUser ? String(currentProfile.displayName || signedInUser.email?.split('@')[0] || 'Member').slice(0,32) : 'Member', authorAvatar:signedInUser ? sanitizeImageSrc(currentProfile.avatarUrl || '') : '', authorBadges:badges, authorEffect:signedInUser ? sanitizeEffect(currentProfile.effect) : 'none', authorColor:signedInUser ? window.sanitizeHexColor(currentProfile.color) : '', text:value, createdAt:serverTimestamp() });
           form.reset();
         } catch (error) { if(status) status.textContent = error.code === 'permission-denied' ? 'Firebase blocked this comment. Check the comment rules below.' : (error.message || 'Could not post comment.'); }
         finally { button.disabled=false; button.textContent='Post comment'; }
@@ -4086,7 +4088,7 @@
           authorAvatar: currentProfile.avatarUrl || "",
           authorBadges: Array.isArray(currentProfile.equippedBadges) ? currentProfile.equippedBadges.slice(0, 12) : [],
           authorEffect: sanitizeEffect(currentProfile.effect),
-          authorColor: sanitizeHexColor(currentProfile.color),
+          authorColor: window.sanitizeHexColor(currentProfile.color),
           text: message,
           createdAt: serverTimestamp()
         });
