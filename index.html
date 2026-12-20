@@ -1178,6 +1178,11 @@
           <button type="button" id="users-back-btn" class="lang-switch-btn">Back to Posts</button>
         </div>
         <div id="admin-users-status" class="admin-users-status" role="status"></div>
+        <div class="admin-users-heading" style="margin-top:10px;">
+          <div><div class="section-bar__title">GLOBAL NOTICE</div><div class="admin-users-subtitle">Show or hide the contact-information message for everyone.</div></div>
+          <button type="button" id="comment-notice-toggle" class="lang-switch-btn" hidden>Hide message</button>
+        </div>
+        <div id="comment-notice-status" class="admin-users-status" role="status"></div>
         <div id="admin-users-list" class="admin-users-list"></div>
       </section>
 
@@ -2473,7 +2478,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore, collection, query, orderBy, where, getDocs, onSnapshot,
-      doc, deleteDoc, updateDoc, getDoc, setDoc, serverTimestamp, arrayUnion
+      doc, deleteDoc, updateDoc, getDoc, setDoc, serverTimestamp, arrayUnion, runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
       getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
@@ -2678,6 +2683,37 @@
       return accountId === "ACC-IJH89B3E" || role === "admin" || role === "administrator";
     }
 
+    const commentNoticeToggle = document.getElementById("comment-notice-toggle");
+    const commentNoticeStatus = document.getElementById("comment-notice-status");
+    const commentNoticeBanner = document.querySelector(".top-warning-strip");
+    let commentNoticeVisible = true;
+    let commentNoticeUnsubscribe = null;
+    function applyCommentNoticeVisibility(visible) {
+      commentNoticeVisible = visible !== false;
+      if (commentNoticeBanner) commentNoticeBanner.hidden = !commentNoticeVisible;
+      if (commentNoticeToggle) {
+        commentNoticeToggle.hidden = !isCurrentUserAdmin();
+        commentNoticeToggle.textContent = commentNoticeVisible ? "Hide message" : "Show message";
+      }
+    }
+    commentNoticeToggle?.addEventListener("click", async () => {
+      if (!isCurrentUserAdmin()) return;
+      commentNoticeToggle.disabled = true;
+      try {
+        const nextVisible = !commentNoticeVisible;
+        await setDoc(doc(db, "site_settings", "comment_notice"), { visible: nextVisible, updatedAt: serverTimestamp(), updatedBy: auth.currentUser.uid }, { merge: true });
+        if (commentNoticeStatus) commentNoticeStatus.textContent = nextVisible ? "The message is now visible to everyone." : "The message is now hidden from everyone.";
+      } catch (error) {
+        if (commentNoticeStatus) commentNoticeStatus.textContent = error.message || "Could not update the message setting.";
+      } finally { commentNoticeToggle.disabled = false; }
+    });
+    function watchCommentNotice() {
+      if (commentNoticeUnsubscribe) commentNoticeUnsubscribe();
+      commentNoticeUnsubscribe = onSnapshot(doc(db, "site_settings", "comment_notice"), (snap) => {
+        applyCommentNoticeVisibility(snap.exists() ? snap.data().visible !== false : true);
+      }, () => applyCommentNoticeVisibility(true));
+    }
+
     const commentMounts = new WeakMap();
     const commentObservers = new WeakMap();
     const COMMENT_TEXT_LIMIT = 3000;
@@ -2762,26 +2798,22 @@
       root.dataset.commentsMounted = 'true';
       const compose = root.querySelector('[data-comments-compose]');
       const status = root.querySelector('[data-comments-status]');
-      const uid = auth.currentUser?.uid;
-      if (uid) {
-        compose.innerHTML = `<form class="comment-compose"><textarea name="comment" maxlength="${COMMENT_TEXT_LIMIT}" placeholder="Write a thoughtful comment…" required></textarea><div class="comment-compose__bottom"><span class="comment-hint">Be respectful. Up to ${COMMENT_TEXT_LIMIT.toLocaleString()} characters.</span><button class="comment-submit" type="submit">Post comment</button></div></form>`;
-        compose.querySelector('form').addEventListener('submit', async (event) => {
-          event.preventDefault();
-          const form = event.currentTarget; const textarea = form.querySelector('textarea'); const button = form.querySelector('button[type="submit"]');
-          const value = textarea.value.trim();
-          if (!value || value.length > COMMENT_TEXT_LIMIT || !auth.currentUser) return;
-          button.disabled = true; button.textContent = 'Posting…'; if(status) status.textContent='';
-          try {
-            const badges = Array.isArray(currentProfile.equippedBadges) ? currentProfile.equippedBadges.slice(0,12) : [];
-            const commentRef = doc(collection(db, 'public_listings', postId, 'comments'));
-            await setDoc(commentRef, { ownerUid:auth.currentUser.uid, authorName:String(currentProfile.displayName || auth.currentUser.email?.split('@')[0] || 'Member').slice(0,32), authorAvatar:sanitizeImageSrc(currentProfile.avatarUrl || ''), authorBadges:badges, text:value, createdAt:serverTimestamp() });
-            form.reset();
-          } catch (error) { if(status) status.textContent = error.code === 'permission-denied' ? 'Firebase blocked this comment. Check the comment rules below.' : (error.message || 'Could not post comment.'); }
-          finally { button.disabled=false; button.textContent='Post comment'; }
-        });
-      } else {
-        compose.innerHTML = '<div class="comments-signin">Sign in to join the conversation and leave a comment.</div>';
-      }
+      compose.innerHTML = `<form class="comment-compose"><textarea name="comment" maxlength="${COMMENT_TEXT_LIMIT}" placeholder="Write a thoughtful comment…" required></textarea><div class="comment-compose__bottom"><span class="comment-hint">Be respectful. Up to ${COMMENT_TEXT_LIMIT.toLocaleString()} characters.</span><button class="comment-submit" type="submit">Post comment</button></div></form>`;
+      compose.querySelector('form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget; const textarea = form.querySelector('textarea'); const button = form.querySelector('button[type="submit"]');
+        const value = textarea.value.trim();
+        if (!value || value.length > COMMENT_TEXT_LIMIT) return;
+        button.disabled = true; button.textContent = 'Posting…'; if(status) status.textContent='';
+        try {
+          const signedInUser = auth.currentUser;
+          const badges = signedInUser && Array.isArray(currentProfile.equippedBadges) ? currentProfile.equippedBadges.slice(0,12) : [];
+          const commentRef = doc(collection(db, 'public_listings', postId, 'comments'));
+          await setDoc(commentRef, { ownerUid:signedInUser?.uid || 'guest', authorName:signedInUser ? String(currentProfile.displayName || signedInUser.email?.split('@')[0] || 'Member').slice(0,32) : 'Member', authorAvatar:signedInUser ? sanitizeImageSrc(currentProfile.avatarUrl || '') : '', authorBadges:badges, text:value, createdAt:serverTimestamp() });
+          form.reset();
+        } catch (error) { if(status) status.textContent = error.code === 'permission-denied' ? 'Firebase blocked this comment. Check the comment rules below.' : (error.message || 'Could not post comment.'); }
+        finally { button.disabled=false; button.textContent='Post comment'; }
+      });
       const commentsQuery = query(collection(db, 'public_listings', postId, 'comments'), orderBy('createdAt', 'asc'));
       const unsubscribe = onSnapshot(commentsQuery, (snapshot) => {
         const docs = snapshot.docs.map((snap) => ({ id:snap.id, ...snap.data() }));
@@ -2985,8 +3017,10 @@
           const acctId = `ACC-${cred.user.uid.slice(0, 8).toUpperCase()}`;
           const joinedAt = new Date().toLocaleDateString("en-US");
           const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId);
+          const signupDisplayName = email.split("@")[0].slice(0, 32);
+          await claimUsernameForUser(cred.user.uid, "", signupDisplayName);
           await setDoc(doc(db, "users", cred.user.uid), {
-            displayName: email.split("@")[0].slice(0, 32),
+            displayName: signupDisplayName, usernameKey: usernameClaimId(signupDisplayName),
             email, accountId: acctId, joinedAt, avatarUrl: "", effect: "none", color: "",
             equippedBadges: unlocked, updatedAt: serverTimestamp()
           }, { merge: true });
@@ -2995,7 +3029,7 @@
         }
         accountModal?.classList.remove("is-open");
       } catch (err) {
-        if (accountError) accountError.textContent = err?.code || "Authentication failed.";
+        if (accountError) accountError.textContent = err?.message === "unavailable" ? "unavailable" : (err?.code || "Authentication failed.");
       }
     });
 
@@ -3182,6 +3216,26 @@
     let profileSaveInFlight = false;
     let profileSaveQueued = false;
 
+    function normalizedUsername(value) { return String(value || '').trim().toLocaleLowerCase(); }
+    function usernameClaimId(value) { return encodeURIComponent(normalizedUsername(value)); }
+
+    async function claimUsernameForUser(uid, oldName, newName) {
+      const oldKey = normalizedUsername(oldName);
+      const newKey = normalizedUsername(newName);
+      if (!newKey) throw new Error('unavailable');
+      const newRef = doc(db, 'username_claims', usernameClaimId(newName));
+      const oldRef = oldKey ? doc(db, 'username_claims', usernameClaimId(oldName)) : null;
+      await runTransaction(db, async (transaction) => {
+        const newSnap = await transaction.get(newRef);
+        if (newSnap.exists() && newSnap.data().uid !== uid) throw new Error('unavailable');
+        if (oldRef && oldKey !== newKey) {
+          const oldSnap = await transaction.get(oldRef);
+          if (oldSnap.exists() && oldSnap.data().uid === uid) transaction.delete(oldRef);
+        }
+        transaction.set(newRef, { uid, username: String(newName).trim(), updatedAt: serverTimestamp() });
+      });
+    }
+
     async function saveProfileChanges() {
       if (!auth.currentUser) return false;
       if (profileSaveInFlight) { profileSaveQueued = true; return false; }
@@ -3191,8 +3245,22 @@
       const joinedAt = currentProfile.joinedAt || new Date().toLocaleDateString("en-US");
       const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId, currentProfile);
       const equippedBadges = selectedBadgesDraft.filter((id) => unlocked.includes(id));
+      const requestedDisplayName = (profileName?.value || "").trim().slice(0, 32) || "Member";
+      const oldDisplayName = String(currentProfile.displayName || "Member");
+      const changingUsername = normalizedUsername(requestedDisplayName) !== normalizedUsername(oldDisplayName);
+      if (changingUsername) {
+        const confirmationKey = `${auth.currentUser.uid}:${normalizedUsername(requestedDisplayName)}`;
+        if (window.__illicitUsernameChangeConfirmation !== confirmationKey) {
+          window.__illicitUsernameChangeConfirmation = confirmationKey;
+          if (profileError) profileError.textContent = "This username will become available for anyone to claim after change. Are you sure you want to do this? If you are sure, please try again.";
+          return false;
+        }
+      } else {
+        window.__illicitUsernameChangeConfirmation = "";
+      }
       const nextProfile = {
-        displayName: (profileName?.value || "").trim().slice(0, 32) || "Member",
+        displayName: requestedDisplayName,
+        usernameKey: usernameClaimId(requestedDisplayName),
         bio: (profileBio?.value || "").trim().slice(0, 120),
         email: auth.currentUser.email || "",
         accountId: acctId, joinedAt, avatarUrl: avatar,
@@ -3205,7 +3273,9 @@
       if (saveButton) { saveButton.disabled = true; saveButton.textContent = "Saving…"; }
       if (profileError) profileError.textContent = "";
       try {
+        await claimUsernameForUser(auth.currentUser.uid, oldDisplayName, nextProfile.displayName);
         await setDoc(doc(db, "users", auth.currentUser.uid), nextProfile, { merge: true });
+        window.__illicitUsernameChangeConfirmation = "";
         currentProfile = { ...currentProfile, ...nextProfile };
         window.ForumUI.liveProfile = currentProfile;
         // Keep the author snapshot on every public thread in sync with the canonical profile.
@@ -3236,7 +3306,7 @@
         if (profileFileMeta) profileFileMeta.textContent = "Profile saved";
         return true;
       } catch (err) {
-        if (profileError) profileError.textContent = `Could not save profile: ${err?.message || "Please try again."}`;
+        if (profileError) profileError.textContent = err?.message === "unavailable" ? "unavailable" : `Could not save profile: ${err?.message || "Please try again."}`;
         return false;
       } finally {
         profileSaveInFlight = false;
@@ -3761,6 +3831,7 @@
       window.ForumUI.renderAll();
     }
 
+    watchCommentNotice();
     onAuthStateChanged(auth, async (user) => {
       const signedIn = Boolean(user);
       window.ForumUI.currentUid = user ? user.uid : null;
@@ -3773,8 +3844,13 @@
         currentProfile = { displayName: user.email?.split("@")[0] || "Member", email: user.email || "", accountId: acctId, joinedAt: joinedFallback, avatarUrl: "", bio: "", effect: "none", color: "", equippedBadges: [] };
         try {
           const snap = await getDoc(doc(db, "users", user.uid));
-          if (snap.exists()) currentProfile = { ...currentProfile, ...snap.data(), accountId: snap.data().accountId || acctId, joinedAt: snap.data().joinedAt || joinedFallback };
-          else await setDoc(doc(db, "users", user.uid), { ...currentProfile, updatedAt: serverTimestamp() }, { merge: true });
+          if (snap.exists()) {
+            currentProfile = { ...currentProfile, ...snap.data(), accountId: snap.data().accountId || acctId, joinedAt: snap.data().joinedAt || joinedFallback };
+            await claimUsernameForUser(user.uid, "", currentProfile.displayName || "Member");
+          } else {
+            await claimUsernameForUser(user.uid, "", currentProfile.displayName);
+            await setDoc(doc(db, "users", user.uid), { ...currentProfile, usernameKey: usernameClaimId(currentProfile.displayName), updatedAt: serverTimestamp() }, { merge: true });
+          }
         } catch (_) {}
         const unlocked = window.ForumUI.getUnlockedBadgesForAccount(currentProfile.accountId, currentProfile);
         if (!Array.isArray(currentProfile.equippedBadges)) {
@@ -3785,6 +3861,7 @@
         window.ForumUI.liveProfile = currentProfile;
         window.ForumUI.isAdmin = isCurrentUserAdmin;
         if (usersTabBtn) usersTabBtn.style.display = isCurrentUserAdmin() ? "" : "none";
+        applyCommentNoticeVisibility(commentNoticeVisible);
         refreshPinPermissionUI();
         if (accountBadge) accountBadge.textContent = currentProfile.displayName;
       } else {
@@ -3792,6 +3869,7 @@
         window.ForumUI.liveProfile = null;
         window.ForumUI.isAdmin = isCurrentUserAdmin;
         if (usersTabBtn) usersTabBtn.style.display = "none";
+        applyCommentNoticeVisibility(commentNoticeVisible);
         showPostsView();
         refreshPinPermissionUI();
       }
