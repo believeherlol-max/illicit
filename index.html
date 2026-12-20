@@ -1051,7 +1051,7 @@
 
     /* Premium public profile card */
     #member-profile-modal { z-index:1200; backdrop-filter:blur(12px); padding:18px; }
-    .member-profile-card { width:min(520px,100%); max-width:520px; max-height:min(90vh,820px); overflow:hidden; padding:0; border:1px solid rgba(255,255,255,.12); border-radius:22px; background:linear-gradient(160deg,#171a20 0%,#101216 62%,#151922 100%); box-shadow:0 28px 100px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.025) inset; }
+    .member-profile-card { width:min(520px,100%); max-width:520px; max-height:min(90vh,820px); overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; padding:0; border:1px solid rgba(255,255,255,.12); border-radius:22px; background:linear-gradient(160deg,#171a20 0%,#101216 62%,#151922 100%); box-shadow:0 28px 100px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.025) inset; }
     .member-profile-hero { height:178px; position:relative; overflow:hidden; background:radial-gradient(ellipse at 18% 5%,rgba(94,128,190,.52),transparent 48%),radial-gradient(ellipse at 82% 80%,rgba(100,75,150,.36),transparent 48%),linear-gradient(125deg,#222b3a,#171b25 58%,#292337); background-position:center;background-size:cover; }
     .member-profile-hero:after { content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(8,10,14,.08) 42%,rgba(12,14,18,.72));pointer-events:none; }
     .member-profile-close { position:absolute;z-index:2;right:13px;top:13px;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(10,12,16,.55);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px); }
@@ -1083,8 +1083,8 @@
     .member-profile-comment-text { color:#c0c6d0;font-size:11px;line-height:1.5;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere; }
     .member-profile-comment-delete { border:0;background:transparent;color:#8b94a3;font-size:10px;cursor:pointer;padding:2px 0; }
     .member-profile-empty { color:#7f8998;font-size:11px;text-align:center;padding:18px 8px; }
-    .post-sidebar__name[data-profile-uid], .thread-row [data-profile-uid] { cursor:pointer; }
-    @media(max-width:520px) { #member-profile-modal{padding:10px}.member-profile-card{border-radius:18px}.member-profile-hero{height:145px}.member-profile-content{padding:0 16px 18px}.member-profile-avatar{width:82px;height:82px;flex-basis:82px;border-radius:21px}.member-profile-name{font-size:19px}.member-profile-top{gap:12px}.member-profile-comments{max-height:175px} }
+    .post-sidebar__name[data-profile-uid], .thread-row [data-profile-uid], .comment-author[data-profile-uid], .member-profile-comment-head [data-profile-uid] { cursor:pointer; pointer-events:auto; touch-action:manipulation; -webkit-tap-highlight-color:rgba(255,255,255,.12); }
+    @media(max-width:520px) { #member-profile-modal{padding:10px;align-items:flex-start}.member-profile-card{width:100%;max-height:calc(100dvh - 20px);margin:auto 0;border-radius:18px}.member-profile-hero{height:145px}.member-profile-content{padding:0 16px 18px}.member-profile-avatar{width:82px;height:82px;flex-basis:82px;border-radius:21px}.member-profile-name{font-size:19px}.member-profile-top{gap:12px}.member-profile-comments{max-height:175px} }
     .post-sidebar__name[data-profile-uid]:hover, .thread-row [data-profile-uid]:hover { text-decoration:underline; }
     /* Final responsive polish: preserve right-aligned actions and prevent badge overflow. */
     .lang-bar { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; gap:12px; }
@@ -1571,7 +1571,8 @@
         { id: 'admin', label: 'ADMIN', url: './admin.gif', desc: 'Forum administrator' },
         { id: 'trusted', label: 'TRUSTED', url: './trusted-small.png', desc: 'Trusted community member' },
         { id: 'mentor', label: 'MENTOR', url: './mentor.gif', desc: 'Community mentor' },
-        { id: 'verified', label: 'VERIFIED', url: './verifieduser.gif', desc: 'Verified community member' }
+        { id: 'verified', label: 'VERIFIED', url: './verifieduser.gif', desc: 'Verified community member' },
+        { id: 'sanrio', label: 'サンリオ', url: './sanrio.png', desc: 'Sanrio badge' }
       ];
       let searchKeyword = '';
 
@@ -2765,6 +2766,7 @@
     const accountBadge = document.getElementById("account-badge");
     let authMode = "signin";
     let currentProfile = { displayName: "", avatarUrl: "", bio: "", effect: "none", color: "", accountId: "", joinedAt: "", equippedBadges: [] };
+    let storedUserAccountId = null;
     let selectedBadgesDraft = [];
     let latestDocs = [];
     const usersTabBtn = document.getElementById("users-tab-btn");
@@ -3122,6 +3124,7 @@
         if (authMode === "signup") {
           const cred = await createUserWithEmailAndPassword(auth, email, pass);
           const acctId = `ACC-${cred.user.uid.slice(0, 8).toUpperCase()}`;
+          storedUserAccountId = acctId;
           const joinedAt = new Date().toLocaleDateString("en-US");
           const unlocked = window.ForumUI.getUnlockedBadgesForAccount(acctId);
           const signupDisplayName = email.split("@")[0].slice(0, 32);
@@ -3389,7 +3392,11 @@
       if (saveButton) { saveButton.disabled = true; saveButton.textContent = "Saving…"; }
       if (profileError) profileError.textContent = "";
       try {
-        await setDoc(doc(db, "users", auth.currentUser.uid), nextProfile, { merge: true });
+        const userProfileUpdate = { ...nextProfile };
+        // Existing member account IDs are immutable; legacy accounts without one
+        // keep the generated fallback on their public profile only.
+        if (storedUserAccountId === null) delete userProfileUpdate.accountId;
+        await setDoc(doc(db, "users", auth.currentUser.uid), userProfileUpdate, { merge: true });
         await setDoc(doc(db, "public_profiles", auth.currentUser.uid), {
           uid: auth.currentUser.uid, displayName: nextProfile.displayName, avatarUrl: nextProfile.avatarUrl,
           bannerUrl: nextProfile.bannerUrl, bio: nextProfile.bio, accountId: nextProfile.accountId,
@@ -4042,7 +4049,16 @@
     memberProfileModal?.addEventListener("click", (e) => { if (e.target === memberProfileModal) memberProfileModal.classList.remove("is-open"); });
     document.getElementById("member-profile-close")?.addEventListener("click", () => memberProfileModal?.classList.remove("is-open"));
     document.addEventListener("click", (e) => {
-      const author = e.target.closest("[data-profile-uid]");
+      const target = e.target instanceof Element ? e.target : e.target?.parentElement;
+      const author = target?.closest("[data-profile-uid]");
+      if (!author) return;
+      e.preventDefault(); e.stopPropagation();
+      openMemberProfile(author.dataset.profileUid);
+    }, true);
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const target = e.target instanceof Element ? e.target : e.target?.parentElement;
+      const author = target?.closest("[data-profile-uid]");
       if (!author) return;
       e.preventDefault(); e.stopPropagation();
       openMemberProfile(author.dataset.profileUid);
@@ -4116,6 +4132,7 @@
       if (profileBtn) profileBtn.style.display = signedIn ? "" : "none";
       if (accountBtn) accountBtn.textContent = signedIn ? "Sign Out" : "Sign In / Sign Up";
       if (user) {
+        storedUserAccountId = null;
         const acctId = `ACC-${user.uid.slice(0, 8).toUpperCase()}`;
         const joinedFallback = user.metadata?.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString("en-US") : new Date().toLocaleDateString("en-US");
         currentProfile = { displayName: user.email?.split("@")[0] || "Member", email: user.email || "", accountId: acctId, joinedAt: joinedFallback, avatarUrl: "", bannerUrl: "", bio: "", effect: "none", color: "", equippedBadges: [] };
@@ -4127,7 +4144,8 @@
         try {
           const snap = await getDoc(doc(db, "users", user.uid));
           if (snap.exists()) {
-            currentProfile = { ...currentProfile, ...snap.data(), accountId: snap.data().accountId || acctId, joinedAt: snap.data().joinedAt || joinedFallback };
+            storedUserAccountId = typeof snap.data().accountId === "string" && snap.data().accountId ? snap.data().accountId : null;
+            currentProfile = { ...currentProfile, ...snap.data(), accountId: storedUserAccountId || acctId, joinedAt: snap.data().joinedAt || joinedFallback };
 
           } else {
             await setDoc(doc(db, "public_profiles", user.uid), {
@@ -4138,6 +4156,7 @@
               equippedBadges: currentProfile.equippedBadges || [], updatedAt: serverTimestamp()
             }, { merge: true });
             await setDoc(doc(db, "users", user.uid), { ...currentProfile, usernameKey: usernameClaimId(currentProfile.displayName), updatedAt: serverTimestamp() }, { merge: true });
+            storedUserAccountId = acctId;
           }
         } catch (_) {}
         try {
@@ -4163,6 +4182,7 @@
         refreshPinPermissionUI();
         if (accountBadge) accountBadge.textContent = currentProfile.displayName;
       } else {
+        storedUserAccountId = null;
         ignoredUserIds.clear();
         currentProfile = { displayName: "", avatarUrl: "", bannerUrl: "", bio: "", effect: "none", color: "", accountId: "", joinedAt: "", equippedBadges: [] };
         window.ForumUI.liveProfile = null;
