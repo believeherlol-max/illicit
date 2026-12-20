@@ -2829,6 +2829,22 @@
       return date.toLocaleString(undefined, { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' });
     }
 
+    const prestigeBadgeProfileListeners = new Map();
+    function refreshPrestigeCommentBadges(root, uid, profileOverride = null) {
+      if (!root || !uid || uid === "guest") return;
+      const applyProfile = (profile) => {
+        const badges = Array.isArray(profile?.equippedBadges) ? profile.equippedBadges.slice(0, 12) : [];
+        const html = window.ForumUI?.renderPrestigeBadgesHtml ? window.ForumUI.renderPrestigeBadgesHtml(badges) : "";
+        document.querySelectorAll(`[data-comment-badges="${uid}"]`).forEach((slot) => { slot.innerHTML = html; });
+      };
+      if (profileOverride) applyProfile(profileOverride);
+      if (prestigeBadgeProfileListeners.has(uid)) return;
+      const unsubscribe = onSnapshot(doc(db, "public_profiles", uid), (profileSnap) => {
+        if (profileSnap.exists()) applyProfile(profileSnap.data());
+      }, (error) => console.warn("Could not live-refresh comment prestige badges:", error));
+      prestigeBadgeProfileListeners.set(uid, unsubscribe);
+    }
+
     function renderCommentItems(root, docs) {
       const list = root.querySelector('[data-comments-list]');
       const count = root.querySelector('[data-comments-count]');
@@ -2862,12 +2878,14 @@
         const authorStyle = (!item.authorEffect || item.authorEffect === 'none') && item.authorColor ? ` style="color:${escapeHtml(item.authorColor)}"` : '';
         return `<article class="comment-card" data-comment-id="${escapeHtml(item.id)}">
           <img class="comment-avatar" src="${escapeHtml(avatar)}" alt="" loading="lazy"${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}"` : ''} onerror="this.style.opacity='.35'">
-          <div class="comment-main"><div class="comment-top"><span class="comment-author ${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ''}>${author}</span>${badges}<span class="comment-time">${escapeHtml(commentDate(item.createdAt))}${edited}</span></div>
+          <div class="comment-main"><div class="comment-top"><span class="comment-author ${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ''}>${author}</span><span class="prestige-badge-strip" ${authorUid ? `data-comment-badges="${escapeHtml(authorUid)}"` : ''}>${badges}</span><span class="comment-time">${escapeHtml(commentDate(item.createdAt))}${edited}</span></div>
           <div class="comment-body">${textValue}</div>
           ${canManage ? `<div class="comment-actions"><button class="comment-action" type="button" data-comment-edit="${escapeHtml(item.id)}">Edit</button><button class="comment-action danger" type="button" data-comment-delete="${escapeHtml(item.id)}">Delete</button></div>` : ''}</div>
         </article>`;
       }).join('');
       hydrateMissingCommentAvatars(list);
+      [...new Set(docs.map((item) => item.ownerUid).filter((uid) => uid && uid !== 'guest'))]
+        .forEach((uid) => refreshPrestigeCommentBadges(list, uid));
       list.querySelectorAll('[data-comment-edit]').forEach((button) => button.addEventListener('click', () => {
         const item = docs.find((entry) => entry.id === button.dataset.commentEdit);
         const card = button.closest('.comment-card');
@@ -3405,6 +3423,10 @@
         }, { merge: true });
         currentProfile = { ...currentProfile, ...nextProfile };
         window.ForumUI.liveProfile = currentProfile;
+        // Immediately update every currently visible comment authored by this member.
+        document.querySelectorAll(`[data-comment-badges="${auth.currentUser.uid}"]`).forEach((slot) => {
+          slot.innerHTML = window.ForumUI.renderPrestigeBadgesHtml(currentProfile.equippedBadges || []);
+        });
         // Keep the author snapshot on every public thread in sync with the canonical profile.
         // Each update is owner-scoped; the live Firestore listener refreshes all visitors.
         try {
@@ -3999,9 +4021,11 @@
           const authorClass = `comment-author ${window.ForumUI?.getAuthorClass ? window.ForumUI.getAuthorClass({ author:c.authorName, authorEffect:c.authorEffect || "none", authorColor:c.authorColor || "" }) : ""}`.trim();
           const authorStyle = (!c.authorEffect || c.authorEffect === "none") && c.authorColor ? ` style="color:${escapeHtml(c.authorColor)}"` : "";
           const badges = Array.isArray(c.authorBadges) && window.ForumUI?.renderPrestigeBadgesHtml ? window.ForumUI.renderPrestigeBadgesHtml(c.authorBadges) : "";
-          return `<article class="member-profile-comment" data-profile-comment="${escapeHtml(commentDoc.id)}"><img src="${escapeHtml(avatar)}" alt=""${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}"` : ''}><div class="member-profile-comment-main"><div class="member-profile-comment-head"><span class="${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ""}>${escapeHtml(c.authorName || "Member")}</span>${badges}<span class="member-profile-comment-time">${escapeHtml(profileCommentDate(c.createdAt))}</span></div><div class="member-profile-comment-text">${escapeHtml(c.text || "")}</div>${canDelete ? `<button type="button" class="member-profile-comment-delete" data-delete-profile-comment="${escapeHtml(commentDoc.id)}">Delete</button>` : ""}</div></article>`;
+          return `<article class="member-profile-comment" data-profile-comment="${escapeHtml(commentDoc.id)}"><img src="${escapeHtml(avatar)}" alt=""${authorUid ? ` data-avatar-uid="${escapeHtml(authorUid)}"` : ''}><div class="member-profile-comment-main"><div class="member-profile-comment-head"><span class="${escapeHtml(authorClass)}"${authorStyle}${authorUid ? ` data-profile-uid="${escapeHtml(authorUid)}" role="button" tabindex="0"` : ""}>${escapeHtml(c.authorName || "Member")}</span><span class="prestige-badge-strip" ${authorUid ? `data-comment-badges="${escapeHtml(authorUid)}"` : ''}>${badges}</span><span class="member-profile-comment-time">${escapeHtml(profileCommentDate(c.createdAt))}</span></div><div class="member-profile-comment-text">${escapeHtml(c.text || "")}</div>${canDelete ? `<button type="button" class="member-profile-comment-delete" data-delete-profile-comment="${escapeHtml(commentDoc.id)}">Delete</button>` : ""}</div></article>`;
         }).join("");
         hydrateMissingCommentAvatars(memberProfileComments);
+        [...new Set(snap.docs.map((commentDoc) => commentDoc.data().ownerUid).filter((authorUid) => authorUid && authorUid !== "guest"))]
+          .forEach((authorUid) => refreshPrestigeCommentBadges(memberProfileComments, authorUid));
       } catch (err) {
         console.warn("Could not load profile guestbook:", err);
         memberProfileComments.innerHTML = '<div class="member-profile-empty">Guestbook could not load. Check your Firestore rules.</div>';
