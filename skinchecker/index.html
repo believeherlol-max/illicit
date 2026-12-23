@@ -1,0 +1,494 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>locker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; border-radius: 0 !important; }
+    body {
+      background: #2a2a2f;
+      color: #f0f0f3;
+      font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+      text-align: center;
+      padding: 14px;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    .controls { max-width: 460px; margin: 0 auto 8px; }
+    .row { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-bottom: 4px; }
+    input, select, textarea {
+      background: #38383f;
+      color: #f0f0f3;
+      border: 1px solid #55555f;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+      outline: none;
+      user-select: text;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #d6ab00; }
+    input[type="text"] { width: 210px; }
+    select { width: 180px; }
+    textarea { width: 100%; height: 112px; resize: vertical; line-height: 1.3; }
+    .actions { margin: 6px 0 2px; }
+    button {
+      background: #d6ab00;
+      color: #141416;
+      font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      border: 1px solid #141416;
+      padding: 6px 14px;
+      cursor: pointer;
+      margin: 0 2px;
+    }
+    button.secondary { background: #3b3b42; color: #f0f0f3; border: 1px solid #5c5c66; }
+    button:active { transform: translateY(1px); }
+    #status { font-size: 12px; color: #c4c4cc; min-height: 16px; margin-top: 4px; }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      margin-top: 10px;
+      display: block;
+      margin: 10px auto 0;
+      border: 1px solid #55555f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <div class="row">
+      <input id="username" type="text" placeholder="username" value="OG">
+      <select id="nameEffect">
+        <option value="none">Name Effect: None</option>
+        <option value="gold">Name Effect: Gold Glow</option>
+        <option value="neon">Name Effect: Neon Cyan</option>
+        <option value="fire">Name Effect: Fire Shadow</option>
+        <option value="outline">Name Effect: Crisp Outline</option>
+        <option value="gradient">Name Effect: Gold Gradient</option>
+      </select>
+    </div>
+    <textarea id="input">OG Ghoul Trooper
+OG Skull Trooper
+OG Renegade Raider
+Blue Squire
+Blue Striker
+Sparkle Specialist
+Blue Team Leader
+Rogue Agent
+Black Knight
+Sub Commander
+Warpaint
+Havoc
+Rose Team Leader
+Royale Knight
+Elite Agent
+The Reaper
+AC/DC pickaxe
+Ol' Woody pickaxe
+Reaper pickaxe
+Floss emote
+Take The L emote
+Rambunctious emote
+Orange Justice emote
+Blue Streak glider
+Mako glider
+Battle Bus banner</textarea>
+    <div class="actions">
+      <button onclick="generate()">Generate</button>
+      <button class="secondary" onclick="generate(true)">Refresh</button>
+      <button class="secondary" onclick="download()">PNG</button>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const statusEl = document.getElementById('status');
+
+  const DISPLAY_FONT = '"Oswald", "Arial Narrow", Arial, sans-serif';
+  const BODY_FONT = '"Oswald", "Arial Narrow", Arial, sans-serif';
+  const RENDER_SCALE = 2;
+
+  let exportBox = { x: 0, y: 0, w: 0, h: 0 };
+
+  const MYTHIC = ['#dfb200', '#cfa500'];
+
+  const OG_IMAGES = {
+    'ghoul trooper': '',
+    'skull trooper': '',
+    'renegade raider': '',
+    'aerial assault trooper': '',
+    'recon expert': '',
+  };
+
+  const OG_STYLE_HINTS = {
+    'ghoul trooper': ['pink', 'og', 'zombie'],
+    'skull trooper': ['purple', 'og', 'glow'],
+    'renegade raider': ['og', 'gold', 'fire', 'exclusive'],
+  };
+
+  let bannersCache = null;
+  const cosmeticCache = new Map();
+
+  async function getBanners() {
+    if (bannersCache) return bannersCache;
+    try {
+      const r = await fetch('https://fortnite-api.com/v1/banners');
+      const j = await r.json();
+      bannersCache = Array.isArray(j?.data) ? j.data : [];
+    } catch { bannersCache = []; }
+    return bannersCache;
+  }
+
+  function matchBanner(banners, query) {
+    const q = query.toLowerCase().trim();
+    if (!q) return null;
+    if (q === 'battle bus' || q === 'og battle bus') {
+      return banners.find(b => (b.id || '').toLowerCase() === 'brseason01')
+          || banners.find(b => (b.devName || '').toLowerCase().includes('season01'))
+          || banners.find(b => (b.name || '').toLowerCase() === 'battle bus');
+    }
+    return banners.find(b => (b.name || '').toLowerCase() === q)
+        || banners.find(b => (b.id || '').toLowerCase() === q)
+        || banners.find(b => (b.name || '').toLowerCase().includes(q))
+        || banners.find(b => (b.devName || '').toLowerCase().includes(q))
+        || banners.find(b => (b.id || '').toLowerCase().includes(q));
+  }
+
+  function parseLine(line) {
+    const clean = line.trim();
+    const m = clean.match(/^(.*?)\s+(pickaxe|glider|emote|wrap|backpack|backbling|banner|loadingscreen|spray|contrail|music|jamtrack|car|instrument|shoe|kick)s?$/i);
+    let base = clean;
+    let forcedType = null;
+
+    if (m) {
+      base = m[1].trim();
+      const t = m[2].toLowerCase();
+      const map = {
+        pickaxe: 'pickaxe', glider: 'glider', emote: 'emote', wrap: 'wrap',
+        backpack: 'backpack', backbling: 'backpack', banner: 'banner',
+        loadingscreen: 'loadingscreen', spray: 'spray', contrail: 'contrail',
+        music: 'music', jamtrack: 'jamtrack', car: 'car', instrument: 'instrument',
+        shoe: 'shoe', kick: 'shoe',
+      };
+      forcedType = map[t] || null;
+    }
+
+    const ogMatch = base.match(/^og\s+(.+)$/i);
+    const isOG = Boolean(ogMatch);
+    const query = isOG ? ogMatch[1].trim() : base;
+    return { raw: clean, query, label: base, isOG, forcedType };
+  }
+
+  function findOGVariantImage(item, query) {
+    if (!item || !Array.isArray(item.variants)) return '';
+    const hints = OG_STYLE_HINTS[query.toLowerCase()] || ['og', 'pink', 'purple', 'gold', 'exclusive'];
+    const allOptions = [];
+    for (const group of item.variants) {
+      for (const opt of (group?.options || [])) {
+        if (opt?.image) {
+          allOptions.push({
+            image: opt.image,
+            text: `${group?.channel || ''} ${group?.name || ''} ${opt?.tag || ''} ${opt?.name || ''}`.toLowerCase(),
+          });
+        }
+      }
+    }
+    for (const hint of hints) {
+      const hit = allOptions.find(o => o.text.includes(hint));
+      if (hit) return hit.image;
+    }
+    return '';
+  }
+
+  async function loadImg(url) {
+    if (!url) return null;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = url;
+    try {
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+      return img;
+    } catch { return null; }
+  }
+
+  async function fetchCosmetic(rawLine) {
+    const cacheKey = rawLine.toLowerCase();
+    if (cosmeticCache.has(cacheKey)) return cosmeticCache.get(cacheKey);
+
+    const { query, label, isOG, forcedType } = parseLine(rawLine);
+    const ogOverrideUrl = isOG ? (OG_IMAGES[query.toLowerCase()] || '') : '';
+
+    let result;
+    if (forcedType === 'banner') {
+      const banners = await getBanners();
+      const hit = matchBanner(banners, rawLine) || matchBanner(banners, query);
+      const url = ogOverrideUrl || hit?.images?.icon || hit?.images?.smallIcon;
+      result = { name: hit?.name || label, type: 'banner', rarity: 'mythic', isOG, img: await loadImg(url) };
+    } else {
+      try {
+        const params = new URLSearchParams({ name: query, matchMethod: 'full' });
+        const res = await fetch(`https://fortnite-api.com/v2/cosmetics/br/search/all?${params}`);
+        const json = await res.json();
+        let list = Array.isArray(json?.data) ? json.data : [];
+        if (!list.length) {
+          const res2 = await fetch(`https://fortnite-api.com/v2/cosmetics/br/search?name=${encodeURIComponent(query)}`);
+          const json2 = await res2.json();
+          if (json2?.data) list = [json2.data];
+        }
+        let item = list[0];
+        if (forcedType && list.length) {
+          const match = list.find(d => (d?.type?.backendValue || '').toLowerCase().includes(forcedType)
+                                || (d?.type?.value || '').toLowerCase() === forcedType);
+          if (match) item = match;
+        }
+        if (!item) {
+          const allRes = await fetch(`https://fortnite-api.com/v2/cosmetics/search?name=${encodeURIComponent(query)}`);
+          const allJson = await allRes.json();
+          const d = allJson?.data;
+          if (d) item = d.br || d.tracks || d.instruments || d.cars || d.beans;
+        }
+        const itemType = (item?.type?.value || forcedType || '').toLowerCase();
+        const itemName = item?.name || query;
+        const variantUrl = isOG ? findOGVariantImage(item, query) : '';
+        const url = ogOverrideUrl || variantUrl || item?.images?.icon || item?.images?.smallIcon;
+        result = {
+          name: isOG ? `OG ${itemName}` : (item?.name || label),
+          type: itemType,
+          rarity: 'mythic',
+          isOG,
+          img: await loadImg(url),
+        };
+      } catch {
+        result = { name: label, type: forcedType || '', rarity: 'mythic', isOG, img: ogOverrideUrl ? await loadImg(ogOverrideUrl) : null };
+      }
+    }
+
+    cosmeticCache.set(cacheKey, result);
+    return result;
+  }
+
+  function getAutoCols(count) {
+    if (count <= 5) return Math.max(1, count);
+    if (count <= 25) return 5;
+    if (count <= 48) return 6;
+    if (count <= 77) return 7;
+    return 8;
+  }
+
+  function drawIconFit(img, x, y, tile, type) {
+    if (!img) return;
+    const barH = 12;
+    const availH = tile - barH;
+    const t = (type || '').toLowerCase();
+    const isBanner = t.includes('banner');
+    const isWide = t.includes('glider') || t.includes('pickaxe') || t.includes('wrap');
+
+    if (!isBanner && !isWide) {
+      const scale = Math.max(tile / img.width, availH / img.height);
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const dx = Math.round(x + (tile - drawW) / 2);
+      const dy = Math.round(y + Math.min(0, (availH - drawH) * 0.25));
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, tile, availH);
+      ctx.clip();
+      ctx.drawImage(img, dx, dy, Math.round(drawW), Math.round(drawH));
+      ctx.restore();
+      return;
+    }
+
+    const pad = isBanner ? 9 : 4;
+    const boxX = x + pad;
+    const boxY = y + pad;
+    const boxW = tile - pad * 2;
+    const boxH = availH - pad * 1.2;
+    const scale = Math.min(boxW / img.width, boxH / img.height);
+    const drawW = Math.round(img.width * scale);
+    const drawH = Math.round(img.height * scale);
+    const dx = Math.round(boxX + (boxW - drawW) / 2);
+    const dy = Math.round(boxY + (boxH - drawH) / 2);
+    ctx.drawImage(img, dx, dy, drawW, drawH);
+  }
+
+  function drawStyledName(text, x, y, align, effect) {
+    ctx.save();
+    ctx.font = `600 10px ${BODY_FONT}`;
+    ctx.textAlign = align;
+    if (effect === 'gold') { ctx.shadowColor = 'rgba(255,200,30,0.75)'; ctx.shadowBlur = 3; ctx.fillStyle = '#ffe680'; }
+    else if (effect === 'neon') { ctx.shadowColor = 'rgba(0,238,255,0.8)'; ctx.shadowBlur = 3; ctx.fillStyle = '#c9fbff'; }
+    else if (effect === 'fire') { ctx.shadowColor = 'rgba(255,82,20,0.8)'; ctx.shadowBlur = 3; ctx.fillStyle = '#ffd29d'; }
+    else if (effect === 'outline') { ctx.lineWidth = 2; ctx.strokeStyle = '#000'; ctx.strokeText(text, x, y); ctx.fillStyle = '#fff'; }
+    else if (effect === 'gradient') {
+      const grad = ctx.createLinearGradient(0, y - 10, 0, y + 2);
+      grad.addColorStop(0, '#fff3b0'); grad.addColorStop(1, '#ebb400');
+      ctx.fillStyle = grad;
+    } else { ctx.fillStyle = '#e6e6ec'; }
+    ctx.fillText(text, Math.round(x), Math.round(y));
+    ctx.restore();
+  }
+
+  function drawSubtleGrain(w, h) {
+    ctx.save();
+    ctx.globalAlpha = 0.035;
+    for (let y = 0; y < h; y += 2) {
+      for (let x = (y % 4 === 0 ? 0 : 1); x < w; x += 3) {
+        const v = ((x * 73856093) ^ (y * 19349663)) & 255;
+        ctx.fillStyle = v > 127 ? '#ffffff' : '#000000';
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+    ctx.restore();
+  }
+
+  async function generate(forceRefresh = false) {
+    if (forceRefresh) { cosmeticCache.clear(); bannersCache = null; }
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+    const lines = document.getElementById('input').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const username = (document.getElementById('username').value || 'OG').trim();
+    const nameEffect = document.getElementById('nameEffect').value;
+    statusEl.textContent = `${lines.length} items`;
+
+    const cols = getAutoCols(lines.length);
+    const rows = Math.max(1, Math.ceil(lines.length / cols));
+
+    const tile = 68;
+    const gap = 1;
+    const outerPad = 3;
+    const innerPad = 5;
+    const headerH = 22;
+    const footerH = 19;
+
+    const gridW = cols * tile + (cols - 1) * gap;
+    const gridH = rows * tile + (rows - 1) * gap;
+    const logicalW = (outerPad + innerPad) * 2 + gridW;
+    const logicalH = outerPad * 2 + headerH + gridH + footerH + 3;
+
+    canvas.width = logicalW * RENDER_SCALE;
+    canvas.height = logicalH * RENDER_SCALE;
+    canvas.style.width = `${logicalW}px`;
+    canvas.style.height = `${logicalH}px`;
+
+    ctx.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    ctx.fillStyle = '#34343b';
+    ctx.fillRect(0, 0, logicalW, logicalH);
+
+    const cardX = outerPad, cardY = outerPad;
+    const cardW = logicalW - outerPad * 2;
+    const cardH = logicalH - outerPad * 2;
+    exportBox = { x: cardX, y: cardY, w: cardW, h: cardH };
+
+    ctx.fillStyle = '#2c2c32';
+    ctx.fillRect(cardX, cardY, cardW, cardH);
+    ctx.strokeStyle = '#585862';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(cardX + 0.5, cardY + 0.5, cardW - 1, cardH - 1);
+
+    const items = await Promise.all(lines.map(fetchCosmetic));
+
+    ctx.fillStyle = '#f2f2f6';
+    ctx.font = `700 12px ${DISPLAY_FONT}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(`LOCKER (${items.length})`, cardX + innerPad, cardY + 6);
+    ctx.textBaseline = 'alphabetic';
+
+    const startX = cardX + innerPad;
+    const startY = cardY + headerH;
+    const [topCol, botCol] = MYTHIC;
+
+    for (let i = 0; i < items.length; i++) {
+      const r = Math.floor(i / cols);
+      const c = i % cols;
+      const x = startX + c * (tile + gap);
+      const y = startY + r * (tile + gap);
+      const item = items[i];
+
+      const tileGrad = ctx.createLinearGradient(x, y, x, y + tile);
+      tileGrad.addColorStop(0, topCol);
+      tileGrad.addColorStop(1, botCol);
+      ctx.fillStyle = tileGrad;
+      ctx.fillRect(x, y, tile, tile);
+
+      drawIconFit(item.img, x, y, tile, item.type);
+
+      const barGrad = ctx.createLinearGradient(x, y + tile - 14, x, y + tile);
+      barGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      barGrad.addColorStop(0.35, 'rgba(0,0,0,0.72)');
+      barGrad.addColorStop(1, 'rgba(0,0,0,0.88)');
+      ctx.fillStyle = barGrad;
+      ctx.fillRect(x, y + tile - 14, tile, 14);
+
+      ctx.font = `500 8px ${BODY_FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f7f7fa';
+      ctx.fillText(item.name.toUpperCase(), Math.round(x + tile / 2), y + tile - 3, tile - 4);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.strokeRect(x + 1.5, y + 1.5, tile - 3, tile - 3);
+
+      ctx.strokeStyle = '#242429';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, tile - 1, tile - 1);
+    }
+
+    const divY = startY + gridH + 3;
+    ctx.strokeStyle = '#52525c';
+    ctx.beginPath();
+    ctx.moveTo(startX, divY + 0.5);
+    ctx.lineTo(cardX + cardW - innerPad, divY + 0.5);
+    ctx.stroke();
+
+    const fy = divY + 13;
+    drawStyledName(`Submitted by: ${username}`, cardX + cardW - innerPad, fy, 'right', nameEffect);
+
+    drawSubtleGrain(logicalW, logicalH);
+
+    statusEl.textContent = `${items.length}  |  ${cols}x${rows}`;
+  }
+
+  function download() {
+    const { x, y, w, h } = exportBox;
+    if (!w || !h) return;
+    const crop = document.createElement('canvas');
+    crop.width = w * RENDER_SCALE;
+    crop.height = h * RENDER_SCALE;
+    const cctx = crop.getContext('2d');
+    cctx.imageSmoothingEnabled = false;
+    cctx.drawImage(
+      canvas,
+      x * RENDER_SCALE,
+      y * RENDER_SCALE,
+      w * RENDER_SCALE,
+      h * RENDER_SCALE,
+      0,
+      0,
+      crop.width,
+      crop.height
+    );
+
+    const a = document.createElement('a');
+    a.download = 'mythic-locker.png';
+    a.href = crop.toDataURL('image/png');
+    a.click();
+  }
+
+  generate();
+</script>
+</body>
+</html>
